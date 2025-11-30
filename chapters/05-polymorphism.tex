@@ -1,0 +1,1330 @@
+\chapter{Polymorphism}
+
+\section{Understanding Polymorphism}
+
+\concept{Polymorphism} is a fundamental object-oriented programming principle that allows objects of different types to be treated as objects of a common superclass. The word "polymorphism" comes from Greek and means "many forms" - the ability to present the same interface for differing underlying forms (data types).
+
+\subsection{Types of Polymorphism}
+
+In Java, there are two main types of polymorphism:
+
+\begin{enumerate}
+    \item \textbf{Compile-time Polymorphism} (Static Binding): Achieved through method overloading
+    \item \textbf{Runtime Polymorphism} (Dynamic Binding): Achieved through method overriding
+\end{enumerate}
+
+\begin{example}[Real-World Polymorphism]
+Think of a remote control that can operate different devices:
+\begin{itemize}
+    \item The same "power" button works on TV, DVD player, and air conditioner
+    \item Each device responds differently to the same command
+    \item The remote doesn't need to know the specific device type
+\end{itemize}
+This is polymorphism - same interface (button press), different behaviors based on the actual object.
+\end{example}
+
+\section{Compile-Time Polymorphism (Method Overloading)}
+
+Method overloading allows multiple methods with the same name but different parameters in the same class.
+
+\subsection{Basic Method Overloading}
+
+\begin{lstlisting}[language=Java, caption=Method Overloading Examples, breakable]
+public class Calculator {
+    
+    // Overloaded methods for addition
+    public int add(int a, int b) {
+        System.out.println("Adding two integers");
+        return a + b;
+    }
+    
+    public double add(double a, double b) {
+        System.out.println("Adding two doubles");
+        return a + b;
+    }
+    
+    public int add(int a, int b, int c) {
+        System.out.println("Adding three integers");
+        return a + b + c;
+    }
+    
+    // Overloaded methods for multiplication
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+    
+    public double multiply(double a, double b) {
+        return a * b;
+    }
+    
+    public int multiply(int a, int b, int c) {
+        return a * b * c;
+    }
+    
+    // Overloaded methods with different parameter types
+    public String concatenate(String str1, String str2) {
+        return str1 + str2;
+    }
+    
+    public String concatenate(String str1, String str2, String str3) {
+        return str1 + str2 + str3;
+    }
+    
+    public String concatenate(String str, int num) {
+        return str + num;
+    }
+    
+    // Overloaded methods with varargs
+    public int sum(int... numbers) {
+        int total = 0;
+        for (int num : numbers) {
+            total += num;
+        }
+        return total;
+    }
+    
+    public double sum(double... numbers) {
+        double total = 0.0;
+        for (double num : numbers) {
+            total += num;
+        }
+        return total;
+    }
+    
+    // Demonstration
+    public static void main(String[] args) {
+        Calculator calc = new Calculator();
+        
+        // Different add methods called based on parameters
+        System.out.println(calc.add(5, 3));           // Calls add(int, int)
+        System.out.println(calc.add(5.5, 3.2));       // Calls add(double, double)
+        System.out.println(calc.add(1, 2, 3));        // Calls add(int, int, int)
+        
+        // Different concatenate methods
+        System.out.println(calc.concatenate("Hello", "World"));
+        System.out.println(calc.concatenate("Num: ", 42));
+        
+        // Varargs methods
+        System.out.println(calc.sum(1, 2, 3, 4, 5));
+        System.out.println(calc.sum(1.1, 2.2, 3.3));
+    }
+}
+\end{lstlisting}
+
+\subsection{Overloading Rules and Edge Cases}
+
+\begin{lstlisting}[language=Java, caption=Method Overloading Rules and Edge Cases, breakable]
+public class OverloadingRules {
+    
+    // Valid overloads - different parameter types
+    public void process(int num) {
+        System.out.println("Processing integer: " + num);
+    }
+    
+    public void process(double num) {
+        System.out.println("Processing double: " + num);
+    }
+    
+    public void process(String str) {
+        System.out.println("Processing string: " + str);
+    }
+    
+    // Valid overloads - different number of parameters
+    public void display(String name) {
+        System.out.println("Name: " + name);
+    }
+    
+    public void display(String name, int age) {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+    
+    public void display(String name, int age, String city) {
+        System.out.println("Name: " + name + ", Age: " + age + ", City: " + city);
+    }
+    
+    // Valid overloads - different parameter order
+    public void print(String text, int number) {
+        System.out.println("Text: " + text + ", Number: " + number);
+    }
+    
+    public void print(int number, String text) {
+        System.out.println("Number: " + number + ", Text: " + text);
+    }
+    
+    // Edge case: Type promotion and widening
+    public void calculate(int x) {
+        System.out.println("Integer version: " + x);
+    }
+    
+    public void calculate(long x) {
+        System.out.println("Long version: " + x);
+    }
+    
+    public void calculate(double x) {
+        System.out.println("Double version: " + x);
+    }
+    
+    // Edge case: Varargs and regular parameters
+    public void process(String... items) {
+        System.out.println("Varargs version");
+        for (String item : items) {
+            System.out.println("  " + item);
+        }
+    }
+    
+    public void process(String item) {
+        System.out.println("Single parameter version: " + item);
+    }
+    
+    // Demonstration of method resolution
+    public static void demonstrateMethodResolution() {
+        OverloadingRules obj = new OverloadingRules();
+        
+        // Type promotion examples
+        obj.calculate(10);        // Calls calculate(int)
+        obj.calculate(10L);       // Calls calculate(long)
+        obj.calculate(10.5);      // Calls calculate(double)
+        obj.calculate('A');       // Calls calculate(int) - char promoted to int
+        
+        // Ambiguity issues
+        // obj.process(10);        // Error: ambiguous between process(int) and process(long)
+        
+        // Varargs vs regular parameters
+        obj.process("Hello");     // Calls process(String) - more specific
+        obj.process("Hello", "World"); // Calls process(String...)
+    }
+}
+\end{lstlisting}
+
+\section{Runtime Polymorphism (Method Overriding)}
+
+Runtime polymorphism occurs when a subclass provides a specific implementation of a method that is already defined in its superclass.
+
+\subsection{Basic Method Overriding}
+
+\begin{lstlisting}[language=Java, caption=Method Overriding Examples, breakable]
+public class Animal {
+    protected String name;
+    protected int age;
+    
+    public Animal(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    // Method to be overridden
+    public void makeSound() {
+        System.out.println(name + " makes a generic animal sound");
+    }
+    
+    // Method to be overridden
+    public void move() {
+        System.out.println(name + " moves in a generic way");
+    }
+    
+    // Method to be overridden
+    public void eat() {
+        System.out.println(name + " eats food");
+    }
+    
+    // Non-overridable method
+    public final void sleep() {
+        System.out.println(name + " is sleeping");
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public int getAge() { return age; }
+}
+
+public class Dog extends Animal {
+    private String breed;
+    
+    public Dog(String name, int age, String breed) {
+        super(name, age);
+        this.breed = breed;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " barks: Woof! Woof!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " runs on four legs");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats dog food");
+    }
+    
+    // Dog-specific method
+    public void wagTail() {
+        System.out.println(name + " wags its tail happily");
+    }
+    
+    public String getBreed() { return breed; }
+}
+
+public class Cat extends Animal {
+    private boolean isIndoor;
+    
+    public Cat(String name, int age, boolean isIndoor) {
+        super(name, age);
+        this.isIndoor = isIndoor;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " meows: Meow! Meow!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " walks gracefully");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats cat food");
+    }
+    
+    // Cat-specific method
+    public void purr() {
+        System.out.println(name + " purrs contentedly");
+    }
+    
+    public boolean isIndoor() { return isIndoor; }
+}
+
+public class Bird extends Animal {
+    private double wingspan;
+    
+    public Bird(String name, int age, double wingspan) {
+        super(name, age);
+        this.wingspan = wingspan;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " chirps: Tweet! Tweet!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " flies in the sky");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats seeds and insects");
+    }
+    
+    // Bird-specific method
+    public void fly() {
+        System.out.println(name + " soars through the air");
+    }
+    
+    public double getWingspan() { return wingspan; }
+}
+\end{lstlisting}
+
+\subsection{Polymorphic Behavior Demonstration}
+
+\begin{lstlisting}[language=Java, caption=Runtime Polymorphism in Action, breakable]
+public class PolymorphismDemo {
+    
+    public static void demonstratePolymorphism() {
+        // Polymorphic references - superclass reference to subclass objects
+        Animal animal1 = new Dog("Buddy", 3, "Golden Retriever");
+        Animal animal2 = new Cat("Whiskers", 2, true);
+        Animal animal3 = new Bird("Tweety", 1, 0.5);
+        
+        // Array of different animals
+        Animal[] animals = {
+            new Dog("Max", 5, "Labrador"),
+            new Cat("Luna", 3, false),
+            new Bird("Sky", 2, 0.8),
+            new Dog("Bella", 4, "Poodle")
+        };
+        
+        // Polymorphic method calls
+        System.out.println("=== Individual Animal Actions ===");
+        animal1.makeSound();  // Calls Dog's makeSound
+        animal2.makeSound();  // Calls Cat's makeSound
+        animal3.makeSound();  // Calls Bird's makeSound
+        
+        System.out.println("\n=== Array of Animals ===");
+        for (Animal animal : animals) {
+            animal.makeSound();  // Each calls its own implementation
+            animal.move();      // Polymorphic behavior
+            animal.eat();       // Polymorphic behavior
+            animal.sleep();     // Calls final method from Animal
+            System.out.println();
+        }
+        
+        // Type checking and casting
+        System.out.println("=== Type-Specific Operations ===");
+        for (Animal animal : animals) {
+            // Check actual type before type-specific operations
+            if (animal instanceof Dog) {
+                Dog dog = (Dog) animal;
+                dog.wagTail();
+                System.out.println("Breed: " + dog.getBreed());
+            } else if (animal instanceof Cat) {
+                Cat cat = (Cat) animal;
+                cat.purr();
+                System.out.println("Indoor: " + cat.isIndoor());
+            } else if (animal instanceof Bird) {
+                Bird bird = (Bird) animal;
+                bird.fly();
+                System.out.println("Wingspan: " + bird.getWingspan());
+            }
+        }
+    }
+    
+    // Polymorphic method parameter
+    public static void makeAnimalPerform(Animal animal) {
+        System.out.println("Making " + animal.getName() + " perform:");
+        animal.makeSound();
+        animal.move();
+        System.out.println();
+    }
+    
+    // Polymorphic return type
+    public static Animal createRandomAnimal() {
+        Random random = new Random();
+        int choice = random.nextInt(3);
+        
+        switch (choice) {
+            case 0:
+                return new Dog("Random Dog", random.nextInt(10) + 1, "Mixed");
+            case 1:
+                return new Cat("Random Cat", random.nextInt(10) + 1, random.nextBoolean());
+            case 2:
+                return new Bird("Random Bird", random.nextInt(5) + 1, random.nextDouble() + 0.5);
+            default:
+                return new Animal("Generic Animal", 5);
+        }
+    }
+    
+    public static void main(String[] args) {
+        demonstratePolymorphism();
+        
+        System.out.println("=== Polymorphic Method Calls ===");
+        makeAnimalPerform(new Dog("Rex", 4, "German Shepherd"));
+        makeAnimalPerform(new Cat("Mittens", 2, true));
+        
+        System.out.println("=== Random Animals ===");
+        for (int i = 0; i < 3; i++) {
+            Animal randomAnimal = createRandomAnimal();
+            makeAnimalPerform(randomAnimal);
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Abstract Classes and Polymorphism}
+
+Abstract classes provide a base for polymorphic hierarchies.
+
+\begin{lstlisting}[language=Java, caption=Abstract Classes and Polymorphism, breakable]
+public abstract class Shape {
+    protected String name;
+    protected String color;
+    
+    public Shape(String name, String color) {
+        this.name = name;
+        this.color = color;
+    }
+    
+    // Abstract methods must be overridden by subclasses
+    public abstract double getArea();
+    public abstract double getPerimeter();
+    
+    // Concrete method - can be used as-is or overridden
+    public void displayInfo() {
+        System.out.println("Shape: " + name);
+        System.out.println("Color: " + color);
+        System.out.println("Area: " + getArea());
+        System.out.println("Perimeter: " + getPerimeter());
+    }
+    
+    // Template method - defines algorithm structure
+    public final void draw() {
+        System.out.println("Starting to draw " + name);
+        prepareCanvas();
+        drawShape();
+        addDetails();
+        finishDrawing();
+    }
+    
+    protected void prepareCanvas() {
+        System.out.println("Preparing canvas");
+    }
+    
+    protected abstract void drawShape();  // Must be implemented
+    
+    protected void addDetails() {
+        System.out.println("Adding details to " + name);
+    }
+    
+    protected void finishDrawing() {
+        System.out.println("Finished drawing " + name);
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+}
+
+public class Circle extends Shape {
+    private double radius;
+    
+    public Circle(double radius, String color) {
+        super("Circle", color);
+        this.radius = radius;
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+    
+    @Override
+    protected void drawShape() {
+        System.out.println("Drawing a circle with radius " + radius);
+    }
+    
+    @Override
+    protected void addDetails() {
+        super.addDetails();
+        System.out.println("Adding center point and radius markings");
+    }
+    
+    public double getRadius() { return radius; }
+    public void setRadius(double radius) { this.radius = radius; }
+}
+
+public class Rectangle extends Shape {
+    protected double width;
+    protected double height;
+    
+    public Rectangle(double width, double height, String color) {
+        super("Rectangle", color);
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+    
+    @Override
+    protected void drawShape() {
+        System.out.println("Drawing a rectangle " + width + " x " + height);
+    }
+    
+    @Override
+    protected void addDetails() {
+        super.addDetails();
+        System.out.println("Adding corner measurements");
+    }
+    
+    // Getters and setters
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+    public void setWidth(double width) { this.width = width; }
+    public void setHeight(double height) { this.height = height; }
+}
+
+public class Triangle extends Shape {
+    private double side1;
+    private double side2;
+    private double side3;
+    
+    public Triangle(double side1, double side2, double side3, String color) {
+        super("Triangle", color);
+        if (isValidTriangle(side1, side2, side3)) {
+            this.side1 = side1;
+            this.side2 = side2;
+            this.side3 = side3;
+        } else {
+            throw new IllegalArgumentException("Invalid triangle sides");
+        }
+    }
+    
+    private boolean isValidTriangle(double a, double b, double c) {
+        return a + b > c && a + c > b && b + c > a;
+    }
+    
+    @Override
+    public double getArea() {
+        double s = getPerimeter() / 2;
+        return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return side1 + side2 + side3;
+    }
+    
+    @Override
+    protected void drawShape() {
+        System.out.println("Drawing a triangle with sides " + 
+                          side1 + ", " + side2 + ", " + side3);
+    }
+    
+    @Override
+    protected void addDetails() {
+        super.addDetails();
+        System.out.println("Adding angle measurements");
+    }
+    
+    // Getters
+    public double getSide1() { return side1; }
+    public double getSide2() { return side2; }
+    public double getSide3() { return side3; }
+}
+
+public class ShapePolymorphismDemo {
+    public static void main(String[] args) {
+        // Polymorphic array of shapes
+        Shape[] shapes = {
+            new Circle(5.0, "Red"),
+            new Rectangle(4.0, 6.0, "Blue"),
+            new Triangle(3.0, 4.0, 5.0, "Green"),
+            new Circle(3.5, "Yellow"),
+            new Rectangle(2.0, 8.0, "Purple")
+        };
+        
+        // Polymorphic operations
+        System.out.println("=== Shape Information ===");
+        for (Shape shape : shapes) {
+            shape.displayInfo();
+            System.out.println();
+        }
+        
+        System.out.println("=== Drawing Shapes ===");
+        for (Shape shape : shapes) {
+            shape.draw();  // Template method with polymorphic behavior
+            System.out.println();
+        }
+        
+        // Calculate total area
+        double totalArea = 0;
+        for (Shape shape : shapes) {
+            totalArea += shape.getArea();  // Polymorphic method call
+        }
+        System.out.println("Total area of all shapes: " + totalArea);
+    }
+}
+\end{lstlisting}
+
+\section{Interfaces and Polymorphism}
+
+Interfaces enable polymorphism by defining contracts that multiple classes can implement.
+
+\begin{lstlisting}[language=Java, caption=Interfaces and Polymorphism, breakable]
+public interface Drawable {
+    void draw();
+    void erase();
+    void resize(double factor);
+    String getDescription();
+}
+
+public interface Movable {
+    void move(double deltaX, double deltaY);
+    void setPosition(double x, double y);
+    double[] getPosition();
+}
+
+public interface Colorable {
+    void setColor(String color);
+    String getColor();
+    void makeTransparent();
+    void makeOpaque();
+}
+
+// Class implementing multiple interfaces
+public class GraphicObject implements Drawable, Movable, Colorable {
+    protected double x, y;
+    protected String color;
+    protected boolean isTransparent;
+    protected String name;
+    
+    public GraphicObject(String name, double x, double y, String color) {
+        this.name = name;
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.isTransparent = false;
+    }
+    
+    // Drawable interface implementation
+    @Override
+    public void draw() {
+        System.out.println("Drawing " + name + " at (" + x + ", " + y + ") in " + color);
+    }
+    
+    @Override
+    public void erase() {
+        System.out.println("Erasing " + name);
+    }
+    
+    @Override
+    public void resize(double factor) {
+        System.out.println("Resizing " + name + " by factor " + factor);
+    }
+    
+    @Override
+    public String getDescription() {
+        return name + " at (" + x + ", " + y + "), color: " + color;
+    }
+    
+    // Movable interface implementation
+    @Override
+    public void move(double deltaX, double deltaY) {
+        this.x += deltaX;
+        this.y += deltaY;
+        System.out.println("Moved " + name + " to (" + x + ", " + y + ")");
+    }
+    
+    @Override
+    public void setPosition(double x, double y) {
+        this.x = x;
+        this.y = y;
+        System.out.println("Set " + name + " position to (" + x + ", " + y + ")");
+    }
+    
+    @Override
+    public double[] getPosition() {
+        return new double[]{x, y};
+    }
+    
+    // Colorable interface implementation
+    @Override
+    public void setColor(String color) {
+        this.color = color;
+        System.out.println("Changed " + name + " color to " + color);
+    }
+    
+    @Override
+    public String getColor() {
+        return color;
+    }
+    
+    @Override
+    public void makeTransparent() {
+        this.isTransparent = true;
+        System.out.println(name + " is now transparent");
+    }
+    
+    @Override
+    public void makeOpaque() {
+        this.isTransparent = false;
+        System.out.println(name + " is now opaque");
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public boolean isTransparent() { return isTransparent; }
+}
+
+public class Circle extends GraphicObject {
+    private double radius;
+    
+    public Circle(double x, double y, double radius, String color) {
+        super("Circle", x, y, color);
+        this.radius = radius;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing circle with radius " + radius + 
+                          " at (" + x + ", " + y + ") in " + color);
+    }
+    
+    @Override
+    public void resize(double factor) {
+        radius *= factor;
+        System.out.println("Resized circle radius to " + radius);
+    }
+    
+    @Override
+    public String getDescription() {
+        return super.getDescription() + ", radius: " + radius;
+    }
+    
+    public double getRadius() { return radius; }
+}
+
+public class Rectangle extends GraphicObject {
+    private double width;
+    private double height;
+    
+    public Rectangle(double x, double y, double width, double height, String color) {
+        super("Rectangle", x, y, color);
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing rectangle " + width + "x" + height + 
+                          " at (" + x + ", " + y + ") in " + color);
+    }
+    
+    @Override
+    public void resize(double factor) {
+        width *= factor;
+        height *= factor;
+        System.out.println("Resized rectangle to " + width + "x" + height);
+    }
+    
+    @Override
+    public String getDescription() {
+        return super.getDescription() + ", size: " + width + "x" + height;
+    }
+    
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+}
+
+public class InterfacePolymorphismDemo {
+    public static void main(String[] args) {
+        // Polymorphic references through interfaces
+        Drawable drawable1 = new Circle(10, 20, 5.0, "Red");
+        Drawable drawable2 = new Rectangle(30, 40, 8.0, 6.0, "Blue");
+        
+        Movable movable1 = new Circle(50, 60, 3.0, "Green");
+        Movable movable2 = new Rectangle(70, 80, 10.0, 4.0, "Yellow");
+        
+        Colorable colorable1 = new Circle(90, 100, 7.0, "Purple");
+        Colorable colorable2 = new Rectangle(110, 120, 5.0, 8.0, "Orange");
+        
+        // Interface polymorphism in action
+        System.out.println("=== Drawable Interface Polymorphism ===");
+        Drawable[] drawables = {drawable1, drawable2};
+        for (Drawable drawable : drawables) {
+            drawable.draw();
+            drawable.resize(1.5);
+            System.out.println("Description: " + drawable.getDescription());
+            System.out.println();
+        }
+        
+        System.out.println("=== Movable Interface Polymorphism ===");
+        Movable[] movables = {movable1, movable2};
+        for (Movable movable : movables) {
+            movable.move(10, 15);
+            double[] pos = movable.getPosition();
+            System.out.println("New position: (" + pos[0] + ", " + pos[1] + ")");
+            System.out.println();
+        }
+        
+        System.out.println("=== Colorable Interface Polymorphism ===");
+        Colorable[] colorables = {colorable1, colorable2};
+        for (Colorable colorable : colorables) {
+            colorable.makeTransparent();
+            colorable.setColor("Black");
+            colorable.makeOpaque();
+            System.out.println();
+        }
+        
+        // Polymorphic method parameters
+        System.out.println("=== Polymorphic Method Parameters ===");
+        processDrawable(new Circle(0, 0, 10.0, "Cyan"));
+        processDrawable(new Rectangle(0, 0, 15.0, 10.0, "Magenta"));
+    }
+    
+    // Method accepting interface type
+    public static void processDrawable(Drawable drawable) {
+        System.out.println("Processing drawable:");
+        drawable.draw();
+        drawable.resize(0.8);
+        drawable.erase();
+        System.out.println();
+    }
+}
+\end{lstlisting}
+
+\section{Advanced Polymorphism Concepts}
+
+\subsection{Covariant Return Types}
+
+\begin{lstlisting}[language=Java, caption=Covariant Return Types, breakable]
+public class Animal {
+    protected String name;
+    
+    public Animal(String name) {
+        this.name = name;
+    }
+    
+    // Returns Animal type
+    public Animal reproduce() {
+        System.out.println(name + " reproduces");
+        return new Animal("Baby " + name);
+    }
+    
+    public String getName() { return name; }
+}
+
+public class Dog extends Animal {
+    private String breed;
+    
+    public Dog(String name, String breed) {
+        super(name);
+        this.breed = breed;
+    }
+    
+    // Covariant return type - returns Dog instead of Animal
+    @Override
+    public Dog reproduce() {
+        System.out.println(name + " (Dog) reproduces");
+        return new Dog("Puppy " + name, breed);
+    }
+    
+    public String getBreed() { return breed; }
+}
+
+public class Cat extends Animal {
+    private boolean isIndoor;
+    
+    public Cat(String name, boolean isIndoor) {
+        super(name);
+        this.isIndoor = isIndoor;
+    }
+    
+    // Covariant return type - returns Cat instead of Animal
+    @Override
+    public Cat reproduce() {
+        System.out.println(name + " (Cat) reproduces");
+        return new Cat("Kitten " + name, isIndoor);
+    }
+    
+    public boolean isIndoor() { return isIndoor; }
+}
+
+public class CovariantReturnDemo {
+    public static void main(String[] args) {
+        Animal animal = new Animal("Generic");
+        Dog dog = new Dog("Buddy", "Golden Retriever");
+        Cat cat = new Cat("Whiskers", true);
+        
+        // Covariant return types in action
+        Animal babyAnimal = animal.reproduce();  // Returns Animal
+        Dog babyDog = dog.reproduce();           // Returns Dog
+        Cat babyCat = cat.reproduce();            // Returns Cat
+        
+        System.out.println("Baby animal: " + babyAnimal.getName());
+        System.out.println("Baby dog: " + babyDog.getName() + ", breed: " + babyDog.getBreed());
+        System.out.println("Baby cat: " + babyCat.getName() + ", indoor: " + babyCat.isIndoor());
+    }
+}
+\end{lstlisting}
+
+\subsection{Dynamic Method Dispatch}
+
+\begin{lstlisting}[language=Java, caption=Dynamic Method Dispatch, breakable]
+public class PaymentProcessor {
+    
+    // Method that demonstrates dynamic method dispatch
+    public void processPayment(PaymentMethod paymentMethod, double amount) {
+        System.out.println("Processing payment of $" + amount);
+        
+        // Dynamic method dispatch - actual method called depends on runtime object
+        paymentMethod.validatePayment();
+        boolean success = paymentMethod.processAmount(amount);
+        
+        if (success) {
+            paymentMethod.sendConfirmation();
+            System.out.println("Payment processed successfully");
+        } else {
+            System.out.println("Payment failed");
+        }
+        System.out.println();
+    }
+    
+    public static void main(String[] args) {
+        PaymentProcessor processor = new PaymentProcessor();
+        
+        // Different payment methods - same interface, different behaviors
+        PaymentMethod[] methods = {
+            new CreditCard("1234-5678-9012-3456"),
+            new PayPal("user@example.com"),
+            new BankTransfer("ACC123456"),
+            new Cryptocurrency("BTC", "1A2b3C4d5E6f7G8h9I")
+        };
+        
+        double amount = 100.0;
+        for (PaymentMethod method : methods) {
+            processor.processPayment(method, amount);
+        }
+    }
+}
+
+abstract class PaymentMethod {
+    protected String identifier;
+    
+    public PaymentMethod(String identifier) {
+        this.identifier = identifier;
+    }
+    
+    // Abstract methods to be implemented by subclasses
+    public abstract void validatePayment();
+    public abstract boolean processAmount(double amount);
+    public abstract void sendConfirmation();
+    
+    public String getIdentifier() { return identifier; }
+}
+
+class CreditCard extends PaymentMethod {
+    public CreditCard(String cardNumber) {
+        super(cardNumber);
+    }
+    
+    @Override
+    public void validatePayment() {
+        System.out.println("Validating credit card: ****-****-****-" + 
+                          identifier.substring(identifier.length() - 4));
+    }
+    
+    @Override
+    public boolean processAmount(double amount) {
+        System.out.println("Processing credit card payment of $" + amount);
+        // Simulate processing
+        return Math.random() > 0.1;  // 90% success rate
+    }
+    
+    @Override
+    public void sendConfirmation() {
+        System.out.println("Credit card confirmation sent to cardholder");
+    }
+}
+
+class PayPal extends PaymentMethod {
+    public PayPal(String email) {
+        super(email);
+    }
+    
+    @Override
+    public void validatePayment() {
+        System.out.println("Validating PayPal account: " + identifier);
+    }
+    
+    @Override
+    public boolean processAmount(double amount) {
+        System.out.println("Processing PayPal payment of $" + amount);
+        return Math.random() > 0.05;  // 95% success rate
+    }
+    
+    @Override
+    public void sendConfirmation() {
+        System.out.println("PayPal confirmation sent to " + identifier);
+    }
+}
+
+class BankTransfer extends PaymentMethod {
+    public BankTransfer(String accountNumber) {
+        super(accountNumber);
+    }
+    
+    @Override
+    public void validatePayment() {
+        System.out.println("Validating bank account: " + identifier);
+    }
+    
+    @Override
+    public boolean processAmount(double amount) {
+        System.out.println("Processing bank transfer of $" + amount);
+        return Math.random() > 0.15;  // 85% success rate
+    }
+    
+    @Override
+    public void sendConfirmation() {
+        System.out.println("Bank transfer confirmation sent to account holder");
+    }
+}
+
+class Cryptocurrency extends PaymentMethod {
+    private String currency;
+    
+    public Cryptocurrency(String currency, String address) {
+        super(address);
+        this.currency = currency;
+    }
+    
+    @Override
+    public void validatePayment() {
+        System.out.println("Validating " + currency + " address: " + identifier);
+    }
+    
+    @Override
+    public boolean processAmount(double amount) {
+        System.out.println("Processing " + currency + " payment of $" + amount);
+        return Math.random() > 0.2;  // 80% success rate
+    }
+    
+    @Override
+    public void sendConfirmation() {
+        System.out.println(currency + " transaction confirmed on blockchain");
+    }
+}
+\end{lstlisting}
+
+\section{Polymorphism Best Practices}
+
+\begin{bestpractice}{Program to Interfaces, Not Implementations}
+Code against interfaces rather than concrete classes to maximize flexibility.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Programming to Interfaces, breakable]
+// Good: Programming to interface
+public class DataProcessor {
+    private List<String> data;  // Interface reference
+    
+    public DataProcessor() {
+        this.data = new ArrayList<>();  // Concrete implementation
+    }
+    
+    public void processData(Processor processor) {  // Interface parameter
+        processor.process(data);
+    }
+}
+
+// Bad: Programming to implementation
+public class DataProcessorBad {
+    private ArrayList<String> data;  // Concrete reference
+    
+    public DataProcessorBad() {
+        this.data = new ArrayList<>();
+    }
+    
+    public void processData(SpecificProcessor processor) {  // Concrete parameter
+        processor.process(data);
+    }
+}
+
+interface Processor {
+    void process(List<String> data);
+}
+
+class SpecificProcessor implements Processor {
+    @Override
+    public void process(List<String> data) {
+        // Processing logic
+    }
+}
+\end{lstlisting}
+
+\begin{bestpractice}{Use Polymorphism to Eliminate Conditionals}
+Replace type-checking conditionals with polymorphic method calls.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Replacing Conditionals with Polymorphism, breakable]
+// Bad: Using conditionals
+public class ShapeRendererBad {
+    public void render(Object shape) {
+        if (shape instanceof Circle) {
+            Circle circle = (Circle) shape;
+            System.out.println("Rendering circle with radius " + circle.getRadius());
+        } else if (shape instanceof Rectangle) {
+            Rectangle rectangle = (Rectangle) shape;
+            System.out.println("Rendering rectangle " + rectangle.getWidth() + "x" + rectangle.getHeight());
+        } else if (shape instanceof Triangle) {
+            Triangle triangle = (Triangle) shape;
+            System.out.println("Rendering triangle");
+        }
+    }
+}
+
+// Good: Using polymorphism
+public class ShapeRenderer {
+    public void render(Shape shape) {
+        shape.render();  // Polymorphic method call
+    }
+}
+
+abstract class Shape {
+    public abstract void render();
+}
+
+class Circle extends Shape {
+    private double radius;
+    
+    @Override
+    public void render() {
+        System.out.println("Rendering circle with radius " + radius);
+    }
+    
+    public double getRadius() { return radius; }
+}
+
+class Rectangle extends Shape {
+    private double width;
+    private double height;
+    
+    @Override
+    public void render() {
+        System.out.println("Rendering rectangle " + width + "x" + height);
+    }
+    
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+}
+
+class Triangle extends Shape {
+    @Override
+    public void render() {
+        System.out.println("Rendering triangle");
+    }
+}
+\end{lstlisting}
+
+\section{Common Polymorphism Pitfalls}
+
+\begin{warning}{Hiding Methods}
+Be careful not to accidentally hide static methods when overriding instance methods.
+\end{warning}
+
+\begin{lstlisting}[language=Java, caption=Common Polymorphism Pitfalls, breakable]
+public class PolymorphismPitfalls {
+    
+    // Pitfall 1: Method hiding vs overriding
+    public static class Parent {
+        public static void staticMethod() {
+            System.out.println("Parent static method");
+        }
+        
+        public void instanceMethod() {
+            System.out.println("Parent instance method");
+        }
+    }
+    
+    public static class Child extends Parent {
+        // This hides, not overrides
+        public static void staticMethod() {
+            System.out.println("Child static method");
+        }
+        
+        // This properly overrides
+        @Override
+        public void instanceMethod() {
+            System.out.println("Child instance method");
+        }
+    }
+    
+    // Pitfall 2: Access level reduction
+    public static class ParentClass {
+        public void publicMethod() {
+            System.out.println("Public method");
+        }
+        
+        protected void protectedMethod() {
+            System.out.println("Protected method");
+        }
+    }
+    
+    // This would cause compilation error
+    /*
+    public static class ChildClass extends ParentClass {
+        @Override
+        protected void publicMethod() {  // Error: Cannot reduce visibility
+            System.out.println("Protected method");
+        }
+    }
+    */
+    
+    // Pitfall 3: Exception handling in overriding
+    public static class ParentException {
+        public void method() throws IOException {
+            System.out.println("Parent method");
+        }
+    }
+    
+    public static class ChildException extends ParentException {
+        @Override
+        public void method() throws FileNotFoundException {  // OK: More specific exception
+            System.out.println("Child method");
+        }
+        
+        // This would cause compilation error
+        /*
+        @Override
+        public void method() throws Exception {  // Error: Broader exception
+            System.out.println("Child method");
+        }
+        */
+    }
+    
+    // Pitfall 4: Final methods cannot be overridden
+    public static class FinalParent {
+        public final void finalMethod() {
+            System.out.println("Final method");
+        }
+    }
+    
+    public static class FinalChild extends FinalParent {
+        // This would cause compilation error
+        /*
+        @Override
+        public void finalMethod() {  // Error: Cannot override final method
+            System.out.println("Attempted override");
+        }
+        */
+    }
+    
+    // Pitfall 5: Private methods are not visible for overriding
+    public static class PrivateParent {
+        private void privateMethod() {
+            System.out.println("Private method");
+        }
+        
+        public void callPrivate() {
+            privateMethod();  // Always calls Parent's private method
+        }
+    }
+    
+    public static class PrivateChild extends PrivateParent {
+        // This is not overriding - it's a new method
+        private void privateMethod() {
+            System.out.println("Child private method");
+        }
+        
+        // This doesn't override Parent's private method
+        public void callPrivate() {
+            privateMethod();  // Calls Child's private method
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Summary}
+
+In this chapter, we explored polymorphism in detail:
+
+\begin{itemize}
+    \item Polymorphism allows objects of different types to be treated uniformly
+    \item Compile-time polymorphism is achieved through method overloading
+    \item Runtime polymorphism is achieved through method overriding
+    \item Abstract classes and interfaces enable powerful polymorphic designs
+    \item Dynamic method dispatch determines which method to call at runtime
+    \item Following best practices helps create flexible and maintainable code
+    \item Understanding common pitfalls helps avoid polymorphism-related bugs
+\end{itemize}
+
+\note{Polymorphism is one of the most powerful features of object-oriented programming. It enables flexible, extensible, and maintainable code. The next chapter will explore abstraction, which works closely with polymorphism to create clean, well-designed object-oriented systems.}

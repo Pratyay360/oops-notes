@@ -1,0 +1,2686 @@
+\chapter{Design Patterns}
+
+\section{Introduction to Design Patterns}
+
+\concept{Design Patterns} are reusable solutions to commonly occurring problems in software design. They represent best practices and provide a shared vocabulary for developers to communicate complex design concepts.
+
+\subsection{Why Use Design Patterns?}
+
+\begin{itemize}
+    \item \textbf{Proven Solutions}: Patterns are tested and proven solutions
+    \item \textbf{Reusability}: Patterns can be applied across different projects
+    \item \textbf{Communication}: Provide common vocabulary for developers
+    \item \textbf{Quality}: Lead to more maintainable and readable code
+    \item \textbf{Efficiency}: Save time by not reinventing solutions
+\end{itemize}
+
+\subsection{Categories of Design Patterns}
+
+The Gang of Four (GoF) categorized patterns into three main types:
+
+\begin{enumerate}
+    \item \textbf{Creational Patterns}: Deal with object creation mechanisms
+    \item \textbf{Structural Patterns}: Deal with object composition and relationships
+    \item \textbf{Behavioral Patterns}: Deal with object communication and responsibility assignment
+\end{enumerate}
+
+\begin{example}[Real-World Design Patterns]
+Think of building a house:
+\begin{itemize}
+    \item \textbf{Blueprint} (Factory Pattern): Standard way to create different house types
+    \item \textbf{Building Blocks} (Builder Pattern): Step-by-step construction
+    \item \textbf{Modular Design} (Composite Pattern): Rooms within floors within house
+    \item \textbf{Electrical System} (Observer Pattern): Switches notify lights
+    \item \textbf{Remote Control} (Command Pattern): Buttons encapsulate actions
+\end{itemize}
+\end{example}
+
+\section{Creational Design Patterns}
+
+Creational patterns provide various object creation mechanisms, which increase flexibility and reuse of existing code.
+
+\subsection{Singleton Pattern}
+
+The \concept{Singleton Pattern} ensures a class has only one instance and provides a global point of access to it.
+
+\begin{lstlisting}[language=Java, caption=Singleton Pattern Implementation]
+// Basic Singleton implementation
+public class DatabaseConnection {
+    private static DatabaseConnection instance;
+    private Connection connection;
+    
+    // Private constructor to prevent instantiation
+    private DatabaseConnection() {
+        try {
+            // Initialize database connection
+            connection = DriverManager.getConnection("jdbc:mysql://localhost/mydb", "user", "pass");
+            System.out.println("Database connection established");
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to connect to database", e);
+        }
+    }
+    
+    // Global access point
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+    
+    public Connection getConnection() {
+        return connection;
+    }
+    
+    public void executeQuery(String sql) {
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+            // Process results
+            System.out.println("Query executed: " + sql);
+        } catch (SQLException e) {
+            System.err.println("Query failed: " + e.getMessage());
+        }
+    }
+    
+    public void close() {
+        try {
+            if (connection != null && !connection.isClosed()) {
+                connection.close();
+                System.out.println("Database connection closed");
+            }
+        } catch (SQLException e) {
+            System.err.println("Failed to close connection: " + e.getMessage());
+        }
+    }
+}
+
+// Thread-safe Singleton implementation
+public class Logger {
+    private static volatile Logger instance;
+    private List<String> logMessages;
+    
+    private Logger() {
+        logMessages = new ArrayList<>();
+        System.out.println("Logger initialized");
+    }
+    
+    // Double-checked locking for thread safety
+    public static Logger getInstance() {
+        if (instance == null) {
+            synchronized (Logger.class) {
+                if (instance == null) {
+                    instance = new Logger();
+                }
+            }
+        }
+        return instance;
+    }
+    
+    public void log(String message) {
+        String timestamp = java.time.LocalDateTime.now().toString();
+        String logEntry = "[" + timestamp + "] " + message;
+        logMessages.add(logEntry);
+        System.out.println(logEntry);
+    }
+    
+    public void logError(String error) {
+        log("ERROR: " + error);
+    }
+    
+    public void logWarning(String warning) {
+        log("WARNING: " + warning);
+    }
+    
+    public List<String> getLogMessages() {
+        return new ArrayList<>(logMessages);
+    }
+    
+    public void clearLog() {
+        logMessages.clear();
+        System.out.println("Log cleared");
+    }
+}
+
+// Enum-based Singleton (recommended approach)
+public enum ConfigurationManager {
+    INSTANCE;
+    
+    private Properties properties;
+    
+    ConfigurationManager() {
+        properties = new Properties();
+        loadConfiguration();
+    }
+    
+    private void loadConfiguration() {
+        try (FileInputStream fis = new FileInputStream("config.properties")) {
+            properties.load(fis);
+            System.out.println("Configuration loaded");
+        } catch (IOException e) {
+            System.err.println("Failed to load configuration: " + e.getMessage());
+            setDefaultConfiguration();
+        }
+    }
+    
+    private void setDefaultConfiguration() {
+        properties.setProperty("database.url", "jdbc:mysql://localhost:3306/mydb");
+        properties.setProperty("database.user", "default_user");
+        properties.setProperty("database.password", "default_pass");
+        properties.setProperty("app.name", "MyApplication");
+        properties.setProperty("app.version", "1.0.0");
+        System.out.println("Default configuration set");
+    }
+    
+    public String getProperty(String key) {
+        return properties.getProperty(key);
+    }
+    
+    public String getProperty(String key, String defaultValue) {
+        return properties.getProperty(key, defaultValue);
+    }
+    
+    public void setProperty(String key, String value) {
+        properties.setProperty(key, value);
+    }
+    
+    public void saveConfiguration() {
+        try (FileOutputStream fos = new FileOutputStream("config.properties")) {
+            properties.store(fos, "Application Configuration");
+            System.out.println("Configuration saved");
+        } catch (IOException e) {
+            System.err.println("Failed to save configuration: " + e.getMessage());
+        }
+    }
+    
+    public void printConfiguration() {
+        System.out.println("Current Configuration:");
+        properties.forEach((key, value) -> 
+            System.out.println(key + " = " + value));
+    }
+}
+
+// Usage examples
+public class SingletonDemo {
+    public static void main(String[] args) {
+        // Database connection singleton
+        DatabaseConnection db1 = DatabaseConnection.getInstance();
+        DatabaseConnection db2 = DatabaseConnection.getInstance();
+        
+        System.out.println("Same instance: " + (db1 == db2)); // true
+        
+        db1.executeQuery("SELECT * FROM users");
+        db2.executeQuery("SELECT * FROM products");
+        
+        // Logger singleton
+        Logger logger1 = Logger.getInstance();
+        Logger logger2 = Logger.getInstance();
+        
+        System.out.println("Same logger instance: " + (logger1 == logger2)); // true
+        
+        logger1.log("Application started");
+        logger2.logError("Database connection failed");
+        
+        // Configuration manager singleton
+        ConfigurationManager config = ConfigurationManager.INSTANCE;
+        System.out.println("App name: " + config.getProperty("app.name"));
+        System.out.println("App version: " + config.getProperty("app.version"));
+        
+        config.printConfiguration();
+    }
+}
+\end{lstlisting}
+
+\subsection{Factory Pattern}
+
+The \concept{Factory Pattern} defines an interface for creating an object but lets subclasses decide which class to instantiate.
+
+\begin{lstlisting}[language=Java, caption=Factory Pattern Implementation]
+// Product interface
+public interface Shape {
+    void draw();
+    double getArea();
+    double getPerimeter();
+}
+
+// Concrete products
+public class Circle implements Shape {
+    private double radius;
+    
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing circle with radius " + radius);
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+    
+    public double getRadius() {
+        return radius;
+    }
+}
+
+public class Rectangle implements Shape {
+    private double width;
+    private double height;
+    
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing rectangle " + width + " x " + height);
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+    
+    public double getWidth() {
+        return width;
+    }
+    
+    public double getHeight() {
+        return height;
+    }
+}
+
+public class Triangle implements Shape {
+    private double side1;
+    private double side2;
+    private double side3;
+    
+    public Triangle(double side1, double side2, double side3) {
+        this.side1 = side1;
+        this.side2 = side2;
+        this.side3 = side3;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing triangle with sides " + side1 + ", " + side2 + ", " + side3);
+    }
+    
+    @Override
+    public double getArea() {
+        double s = getPerimeter() / 2;
+        return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return side1 + side2 + side3;
+    }
+    
+    public double getSide1() {
+        return side1;
+    }
+    
+    public double getSide2() {
+        return side2;
+    }
+    
+    public double getSide3() {
+        return side3;
+    }
+}
+
+// Simple Factory
+public class ShapeFactory {
+    
+    public static Shape createShape(String shapeType) {
+        if (shapeType == null || shapeType.isEmpty()) {
+            return null;
+        }
+        
+        switch (shapeType.toUpperCase()) {
+            case "CIRCLE":
+                return new Circle(5.0); // Default radius
+            case "RECTANGLE":
+                return new Rectangle(4.0, 6.0); // Default dimensions
+            case "TRIANGLE":
+                return new Triangle(3.0, 4.0, 5.0); // Default sides
+            default:
+                throw new IllegalArgumentException("Unknown shape type: " + shapeType);
+        }
+    }
+    
+    public static Shape createShape(String shapeType, double... parameters) {
+        if (shapeType == null || shapeType.isEmpty()) {
+            return null;
+        }
+        
+        switch (shapeType.toUpperCase()) {
+            case "CIRCLE":
+                if (parameters.length >= 1) {
+                    return new Circle(parameters[0]);
+                }
+                return new Circle(5.0);
+            case "RECTANGLE":
+                if (parameters.length >= 2) {
+                    return new Rectangle(parameters[0], parameters[1]);
+                }
+                return new Rectangle(4.0, 6.0);
+            case "TRIANGLE":
+                if (parameters.length >= 3) {
+                    return new Triangle(parameters[0], parameters[1], parameters[2]);
+                }
+                return new Triangle(3.0, 4.0, 5.0);
+            default:
+                throw new IllegalArgumentException("Unknown shape type: " + shapeType);
+        }
+    }
+}
+
+// Factory Method Pattern
+public abstract class AnimalFactory {
+    
+    // Factory method
+    public abstract Animal createAnimal();
+    
+    public void processAnimal() {
+        Animal animal = createAnimal();
+        animal.makeSound();
+        animal.move();
+        animal.eat();
+    }
+}
+
+public class DogFactory extends AnimalFactory {
+    
+    @Override
+    public Animal createAnimal() {
+        return new Dog("Buddy", "Golden Retriever");
+    }
+}
+
+public class CatFactory extends AnimalFactory {
+    
+    @Override
+    public Animal createAnimal() {
+        return new Cat("Whiskers", true);
+    }
+}
+
+// Abstract Factory Pattern
+public interface GUIFactory {
+    Button createButton();
+    Checkbox createCheckbox();
+    TextField createTextField();
+}
+
+public class WindowsFactory implements GUIFactory {
+    
+    @Override
+    public Button createButton() {
+        return new WindowsButton();
+    }
+    
+    @Override
+    public Checkbox createCheckbox() {
+        return new WindowsCheckbox();
+    }
+    
+    @Override
+    public TextField createTextField() {
+        return new WindowsTextField();
+    }
+}
+
+public class MacFactory implements GUIFactory {
+    
+    @Override
+    public Button createButton() {
+        return new MacButton();
+    }
+    
+    @Override
+    public Checkbox createCheckbox() {
+        return new MacCheckbox();
+    }
+    
+    @Override
+    public TextField createTextField() {
+        return new MacTextField();
+    }
+}
+
+// GUI components
+public interface Button {
+    void paint();
+    void click();
+}
+
+public interface Checkbox {
+    void paint();
+    void check();
+    void uncheck();
+}
+
+public interface TextField {
+    void paint();
+    void setText(String text);
+    String getText();
+}
+
+public class WindowsButton implements Button {
+    
+    @Override
+    public void paint() {
+        System.out.println("Rendering Windows button with rectangular border");
+    }
+    
+    @Override
+    public void click() {
+        System.out.println("Windows button clicked - showing Windows-style dialog");
+    }
+}
+
+public class MacButton implements Button {
+    
+    @Override
+    public void paint() {
+        System.out.println("Rendering Mac button with rounded corners");
+    }
+    
+    @Override
+    public void click() {
+        System.out.println("Mac button clicked - showing Mac-style dialog");
+    }
+}
+
+public class WindowsCheckbox implements Checkbox {
+    private boolean checked = false;
+    
+    @Override
+    public void paint() {
+        System.out.println("Rendering Windows checkbox with square check box");
+    }
+    
+    @Override
+    public void check() {
+        checked = true;
+        System.out.println("Windows checkbox checked");
+    }
+    
+    @Override
+    public void uncheck() {
+        checked = false;
+        System.out.println("Windows checkbox unchecked");
+    }
+}
+
+public class MacCheckbox implements Checkbox {
+    private boolean checked = false;
+    
+    @Override
+    public void paint() {
+        System.out.println("Rendering Mac checkbox with rounded check box");
+    }
+    
+    @Override
+    public void check() {
+        checked = true;
+        System.out.println("Mac checkbox checked");
+    }
+    
+    @Override
+    public void uncheck() {
+        checked = false;
+        System.out.println("Mac checkbox unchecked");
+    }
+}
+
+public class WindowsTextField implements TextField {
+    private String text = "";
+    
+    @Override
+    public void paint() {
+        System.out.println("Rendering Windows text field with rectangular border");
+    }
+    
+    @Override
+    public void setText(String text) {
+        this.text = text;
+        System.out.println("Windows text field text set to: " + text);
+    }
+    
+    @Override
+    public String getText() {
+        return text;
+    }
+}
+
+public class MacTextField implements TextField {
+    private String text = "";
+    
+    @Override
+    public void paint() {
+        System.out.println("Rendering Mac text field with rounded border");
+    }
+    
+    @Override
+    public void setText(String text) {
+        this.text = text;
+        System.out.println("Mac text field text set to: " + text);
+    }
+    
+    @Override
+    public String getText() {
+        return text;
+    }
+}
+
+// Supporting classes
+abstract class Animal {
+    protected String name;
+    
+    public Animal(String name) {
+        this.name = name;
+    }
+    
+    public abstract void makeSound();
+    public abstract void move();
+    public abstract void eat();
+    
+    public String getName() {
+        return name;
+    }
+}
+
+class Dog extends Animal {
+    private String breed;
+    
+    public Dog(String name, String breed) {
+        super(name);
+        this.breed = breed;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " barks: Woof! Woof!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " runs on four legs");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats dog food");
+    }
+    
+    public String getBreed() {
+        return breed;
+    }
+}
+
+class Cat extends Animal {
+    private boolean isIndoor;
+    
+    public Cat(String name, boolean isIndoor) {
+        super(name);
+        this.isIndoor = isIndoor;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " meows: Meow! Meow!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " walks gracefully");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats cat food");
+    }
+    
+    public boolean isIndoor() {
+        return isIndoor;
+    }
+}
+
+// Usage examples
+public class FactoryDemo {
+    public static void main(String[] args) {
+        // Simple Factory demo
+        System.out.println("=== Simple Factory Demo ===");
+        Shape circle = ShapeFactory.createShape("CIRCLE", 3.0);
+        Shape rectangle = ShapeFactory.createShape("RECTANGLE", 5.0, 4.0);
+        Shape triangle = ShapeFactory.createShape("TRIANGLE", 3.0, 4.0, 5.0);
+        
+        circle.draw();
+        rectangle.draw();
+        triangle.draw();
+        
+        System.out.println("Circle area: " + circle.getArea());
+        System.out.println("Rectangle area: " + rectangle.getArea());
+        System.out.println("Triangle area: " + triangle.getArea());
+        
+        // Factory Method demo
+        System.out.println("\n=== Factory Method Demo ===");
+        AnimalFactory dogFactory = new DogFactory();
+        AnimalFactory catFactory = new CatFactory();
+        
+        dogFactory.processAnimal();
+        catFactory.processAnimal();
+        
+        // Abstract Factory demo
+        System.out.println("\n=== Abstract Factory Demo ===");
+        
+        // Create Windows GUI
+        GUIFactory windowsFactory = new WindowsFactory();
+        createGUI(windowsFactory, "Windows");
+        
+        // Create Mac GUI
+        GUIFactory macFactory = new MacFactory();
+        createGUI(macFactory, "Mac");
+    }
+    
+    private static void createGUI(GUIFactory factory, String osType) {
+        System.out.println("\nCreating " + osType + " GUI:");
+        
+        Button button = factory.createButton();
+        Checkbox checkbox = factory.createCheckbox();
+        TextField textField = factory.createTextField();
+        
+        button.paint();
+        checkbox.paint();
+        textField.paint();
+        
+        button.click();
+        checkbox.check();
+        textField.setText("Hello " + osType + "!");
+    }
+}
+\end{lstlisting}
+
+\subsection{Builder Pattern}
+
+The \concept{Builder Pattern} separates the construction of a complex object from its representation, allowing the same construction process to create different representations.
+
+\begin{lstlisting}[language=Java, caption=Builder Pattern Implementation]
+// Product class
+public class Computer {
+    private String cpu;
+    private String ram;
+    private String storage;
+    private String graphicsCard;
+    private String operatingSystem;
+    private boolean hasWiFi;
+    private boolean hasBluetooth;
+    private String powerSupply;
+    private String caseType;
+    
+    // Private constructor to enforce builder usage
+    private Computer(Builder builder) {
+        this.cpu = builder.cpu;
+        this.ram = builder.ram;
+        this.storage = builder.storage;
+        this.graphicsCard = builder.graphicsCard;
+        this.operatingSystem = builder.operatingSystem;
+        this.hasWiFi = builder.hasWiFi;
+        this.hasBluetooth = builder.hasBluetooth;
+        this.powerSupply = builder.powerSupply;
+        this.caseType = builder.caseType;
+    }
+    
+    // Getters
+    public String getCpu() { return cpu; }
+    public String getRam() { return ram; }
+    public String getStorage() { return storage; }
+    public String getGraphicsCard() { return graphicsCard; }
+    public String getOperatingSystem() { return operatingSystem; }
+    public boolean hasWiFi() { return hasWiFi; }
+    public boolean hasBluetooth() { return hasBluetooth; }
+    public String getPowerSupply() { return powerSupply; }
+    public String getCaseType() { return caseType; }
+    
+    @Override
+    public String toString() {
+        return "Computer Specifications:\n" +
+               "  CPU: " + cpu + "\n" +
+               "  RAM: " + ram + "\n" +
+               "  Storage: " + storage + "\n" +
+               "  Graphics Card: " + graphicsCard + "\n" +
+               "  Operating System: " + operatingSystem + "\n" +
+               "  WiFi: " + (hasWiFi ? "Yes" : "No") + "\n" +
+               "  Bluetooth: " + (hasBluetooth ? "Yes" : "No") + "\n" +
+               "  Power Supply: " + powerSupply + "\n" +
+               "  Case Type: " + caseType;
+    }
+    
+    // Builder class
+    public static class Builder {
+        private String cpu;
+        private String ram;
+        private String storage;
+        private String graphicsCard;
+        private String operatingSystem = "Windows 10";
+        private boolean hasWiFi = true;
+        private boolean hasBluetooth = true;
+        private String powerSupply = "500W";
+        private String caseType = "Tower";
+        
+        public Builder(String cpu, String ram, String storage) {
+            this.cpu = cpu;
+            this.ram = ram;
+            this.storage = storage;
+        }
+        
+        public Builder graphicsCard(String graphicsCard) {
+            this.graphicsCard = graphicsCard;
+            return this;
+        }
+        
+        public Builder operatingSystem(String operatingSystem) {
+            this.operatingSystem = operatingSystem;
+            return this;
+        }
+        
+        public Builder hasWiFi(boolean hasWiFi) {
+            this.hasWiFi = hasWiFi;
+            return this;
+        }
+        
+        public Builder hasBluetooth(boolean hasBluetooth) {
+            this.hasBluetooth = hasBluetooth;
+            return this;
+        }
+        
+        public Builder powerSupply(String powerSupply) {
+            this.powerSupply = powerSupply;
+            return this;
+        }
+        
+        public Builder caseType(String caseType) {
+            this.caseType = caseType;
+            return this;
+        }
+        
+        public Computer build() {
+            validate();
+            return new Computer(this);
+        }
+        
+        private void validate() {
+            if (cpu == null || cpu.trim().isEmpty()) {
+                throw new IllegalStateException("CPU is required");
+            }
+            if (ram == null || ram.trim().isEmpty()) {
+                throw new IllegalStateException("RAM is required");
+            }
+            if (storage == null || storage.trim().isEmpty()) {
+                throw new IllegalStateException("Storage is required");
+            }
+        }
+    }
+}
+
+// Another Builder example for complex objects
+public class Pizza {
+    private String dough;
+    private String sauce;
+    private List<String> toppings;
+    private String cheese;
+    private boolean hasExtraCheese;
+    private String size;
+    private boolean isGlutenFree;
+    private String cookingStyle;
+    
+    private Pizza(Builder builder) {
+        this.dough = builder.dough;
+        this.sauce = builder.sauce;
+        this.toppings = new ArrayList<>(builder.toppings);
+        this.cheese = builder.cheese;
+        this.hasExtraCheese = builder.hasExtraCheese;
+        this.size = builder.size;
+        this.isGlutenFree = builder.isGlutenFree;
+        this.cookingStyle = builder.cookingStyle;
+    }
+    
+    public static class Builder {
+        private String dough;
+        private String sauce;
+        private List<String> toppings = new ArrayList<>();
+        private String cheese = "Mozzarella";
+        private boolean hasExtraCheese = false;
+        private String size = "Medium";
+        private boolean isGlutenFree = false;
+        private String cookingStyle = "Wood-fired";
+        
+        public Builder(String dough, String sauce) {
+            this.dough = dough;
+            this.sauce = sauce;
+        }
+        
+        public Builder addTopping(String topping) {
+            this.toppings.add(topping);
+            return this;
+        }
+        
+        public Builder addToppings(List<String> toppings) {
+            this.toppings.addAll(toppings);
+            return this;
+        }
+        
+        public Builder cheese(String cheese) {
+            this.cheese = cheese;
+            return this;
+        }
+        
+        public Builder extraCheese(boolean hasExtraCheese) {
+            this.hasExtraCheese = hasExtraCheese;
+            return this;
+        }
+        
+        public Builder size(String size) {
+            this.size = size;
+            return this;
+        }
+        
+        public Builder glutenFree(boolean isGlutenFree) {
+            this.isGlutenFree = isGlutenFree;
+            return this;
+        }
+        
+        public Builder cookingStyle(String cookingStyle) {
+            this.cookingStyle = cookingStyle;
+            return this;
+        }
+        
+        public Pizza build() {
+            validate();
+            return new Pizza(this);
+        }
+        
+        private void validate() {
+            if (dough == null || dough.trim().isEmpty()) {
+                throw new IllegalStateException("Dough is required");
+            }
+            if (sauce == null || sauce.trim().isEmpty()) {
+                throw new IllegalStateException("Sauce is required");
+            }
+        }
+    }
+    
+    @Override
+    public String toString() {
+        return "Pizza Details:\n" +
+               "  Dough: " + dough + "\n" +
+               "  Sauce: " + sauce + "\n" +
+               "  Cheese: " + cheese + (hasExtraCheese ? " (Extra)" : "") + "\n" +
+               "  Toppings: " + String.join(", ", toppings) + "\n" +
+               "  Size: " + size + "\n" +
+               "  Gluten Free: " + (isGlutenFree ? "Yes" : "No") + "\n" +
+               "  Cooking Style: " + cookingStyle;
+    }
+}
+
+// Director class for common configurations
+public class ComputerDirector {
+    
+    public static Computer buildGamingComputer() {
+        return new Computer.Builder("Intel i9-12900K", "32GB DDR4", "1TB NVMe SSD")
+                .graphicsCard("NVIDIA RTX 4080")
+                .operatingSystem("Windows 11")
+                .powerSupply("850W")
+                .caseType("Gaming Tower")
+                .hasWiFi(true)
+                .hasBluetooth(true)
+                .build();
+    }
+    
+    public static Computer buildOfficeComputer() {
+        return new Computer.Builder("Intel i5-12400", "16GB DDR4", "512GB SSD")
+                .graphicsCard("Integrated Intel UHD")
+                .operatingSystem("Windows 10")
+                .powerSupply("450W")
+                .caseType("Mini Tower")
+                .hasWiFi(true)
+                .hasBluetooth(false)
+                .build();
+    }
+    
+    public static Computer buildDeveloperComputer() {
+        return new Computer.Builder("AMD Ryzen 9 5900X", "64GB DDR4", "2TB NVMe SSD")
+                .graphicsCard("NVIDIA RTX 3070")
+                .operatingSystem("Ubuntu 22.04")
+                .powerSupply("750W")
+                .caseType("Mid Tower")
+                .hasWiFi(true)
+                .hasBluetooth(true)
+                .build();
+    }
+}
+
+public class PizzaDirector {
+    
+    public static Pizza buildMargherita() {
+        return new Pizza.Builder("Thin Crust", "Tomato")
+                .cheese("Mozzarella")
+                .extraCheese(true)
+                .cookingStyle("Wood-fired")
+                .build();
+    }
+    
+    public static Pizza buildPepperoni() {
+        return new Pizza.Builder("Thick Crust", "Tomato")
+                .addTopping("Pepperoni")
+                .addTopping("Mushrooms")
+                .cheese("Mozzarella")
+                .extraCheese(false)
+                .cookingStyle("Pan")
+                .build();
+    }
+    
+    public static Pizza buildVegetarian() {
+        return new Pizza.Builder("Whole Wheat", "Tomato")
+                .addToppings(List.of("Bell Peppers", "Onions", "Olives", "Mushrooms"))
+                .cheese("Vegan Mozzarella")
+                .glutenFree(true)
+                .cookingStyle("Stone-fired")
+                .build();
+    }
+}
+
+// Usage examples
+public class BuilderDemo {
+    public static void main(String[] args) {
+        // Custom computer build
+        System.out.println("=== Custom Computer Build ===");
+        Computer customComputer = new Computer.Builder("AMD Ryzen 7 5800X", "32GB DDR4", "1TB SSD")
+                .graphicsCard("NVIDIA RTX 3060")
+                .operatingSystem("Windows 11")
+                .hasWiFi(true)
+                .hasBluetooth(true)
+                .powerSupply("650W")
+                .caseType("Mid Tower")
+                .build();
+        
+        System.out.println(customComputer);
+        
+        // Pre-configured computers
+        System.out.println("\n=== Gaming Computer ===");
+        Computer gamingComputer = ComputerDirector.buildGamingComputer();
+        System.out.println(gamingComputer);
+        
+        System.out.println("\n=== Office Computer ===");
+        Computer officeComputer = ComputerDirector.buildOfficeComputer();
+        System.out.println(officeComputer);
+        
+        // Custom pizza build
+        System.out.println("\n=== Custom Pizza ===");
+        Pizza customPizza = new Pizza.Builder("Thin Crust", "Tomato")
+                .addTopping("Pepperoni")
+                .addTopping("Mushrooms")
+                .addTopping("Olives")
+                .cheese("Mozzarella")
+                .extraCheese(true)
+                .size("Large")
+                .glutenFree(false)
+                .cookingStyle("Wood-fired")
+                .build();
+        
+        System.out.println(customPizza);
+        
+        // Pre-configured pizzas
+        System.out.println("\n=== Margherita Pizza ===");
+        Pizza margherita = PizzaDirector.buildMargherita();
+        System.out.println(margherita);
+        
+        System.out.println("\n=== Vegetarian Pizza ===");
+        Pizza vegetarian = PizzaDirector.buildVegetarian();
+        System.out.println(vegetarian);
+    }
+}
+\end{lstlisting}
+
+\section{Structural Design Patterns}
+
+Structural patterns explain how to assemble objects and classes into larger structures while keeping these structures flexible and efficient.
+
+\subsection{Adapter Pattern}
+
+The \concept{Adapter Pattern} allows incompatible interfaces to work together by wrapping an object with an adapter that makes it compatible.
+
+\begin{lstlisting}[language=Java, caption=Adapter Pattern Implementation]
+// Target interface
+public interface MediaPlayer {
+    void play(String audioType, String fileName);
+}
+
+// Adaptee classes with incompatible interfaces
+public class Mp3Player {
+    
+    public void playMp3(String fileName) {
+        System.out.println("Playing MP3 file: " + fileName);
+    }
+}
+
+public class Mp4Player {
+    
+    public void playMp4(String fileName) {
+        System.out.println("Playing MP4 file: " + fileName);
+    }
+}
+
+public class VlcPlayer {
+    
+    public void playVlc(String fileName) {
+        System.out.println("Playing VLC file: " + fileName);
+    }
+}
+
+// Adapter classes
+public class Mp3Adapter implements MediaPlayer {
+    private Mp3Player mp3Player;
+    
+    public Mp3Adapter() {
+        this.mp3Player = new Mp3Player();
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("mp3".equalsIgnoreCase(audioType)) {
+            mp3Player.playMp3(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+public class Mp4Adapter implements MediaPlayer {
+    private Mp4Player mp4Player;
+    
+    public Mp4Adapter() {
+        this.mp4Player = new Mp4Player();
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("mp4".equalsIgnoreCase(audioType)) {
+            mp4Player.playMp4(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+public class VlcAdapter implements MediaPlayer {
+    private VlcPlayer vlcPlayer;
+    
+    public VlcAdapter() {
+        this.vlcPlayer = new VlcPlayer();
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("vlc".equalsIgnoreCase(audioType)) {
+            vlcPlayer.playVlc(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+// Another adapter example with different interfaces
+public interface AdvancedMediaPlayer {
+    void playVlc(String fileName);
+    void playMp4(String fileName);
+}
+
+public class AdvancedMediaPlayerImpl implements AdvancedMediaPlayer {
+    
+    @Override
+    public void playVlc(String fileName) {
+        System.out.println("Playing VLC file: " + fileName);
+    }
+    
+    @Override
+    public void playMp4(String fileName) {
+        System.out.println("Playing MP4 file: " + fileName);
+    }
+}
+
+// Media adapter that uses advanced media player
+public class MediaAdapter implements MediaPlayer {
+    private AdvancedMediaPlayer advancedMediaPlayer;
+    
+    public MediaAdapter(String audioType) {
+        if ("vlc".equalsIgnoreCase(audioType) || "mp4".equalsIgnoreCase(audioType)) {
+            advancedMediaPlayer = new AdvancedMediaPlayerImpl();
+        }
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("vlc".equalsIgnoreCase(audioType)) {
+            advancedMediaPlayer.playVlc(fileName);
+        } else if ("mp4".equalsIgnoreCase(audioType)) {
+            advancedMediaPlayer.playMp4(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+// Client class
+public class AudioPlayer implements MediaPlayer {
+    private List<MediaPlayer> mediaPlayers;
+    
+    public AudioPlayer() {
+        mediaPlayers = new ArrayList<>();
+        // Add all available media players
+        mediaPlayers.add(new Mp3Adapter());
+        mediaPlayers.add(new Mp4Adapter());
+        mediaPlayers.add(new VlcAdapter());
+        mediaPlayers.add(new MediaAdapter("vlc"));
+        mediaPlayers.add(new MediaAdapter("mp4"));
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        boolean played = false;
+        
+        for (MediaPlayer player : mediaPlayers) {
+            try {
+                player.play(audioType, fileName);
+                played = true;
+                break;
+            } catch (Exception e) {
+                // Try next player
+            }
+        }
+        
+        if (!played) {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+// Real-world adapter example
+public interface PaymentProcessor {
+    boolean processPayment(double amount, String currency);
+}
+
+// Legacy payment system
+public class LegacyPaymentSystem {
+    
+    public boolean makePayment(int cents, String currencyCode) {
+        System.out.println("Legacy system processing payment: " + cents + " cents in " + currencyCode);
+        return true; // Simplified
+    }
+}
+
+// Adapter for legacy system
+public class LegacyPaymentAdapter implements PaymentProcessor {
+    private LegacyPaymentSystem legacySystem;
+    
+    public LegacyPaymentAdapter() {
+        this.legacySystem = new LegacyPaymentSystem();
+    }
+    
+    @Override
+    public boolean processPayment(double amount, String currency) {
+        // Convert dollars to cents and currency to code
+        int cents = (int) (amount * 100);
+        String currencyCode = convertCurrencyToCode(currency);
+        
+        return legacySystem.makePayment(cents, currencyCode);
+    }
+    
+    private String convertCurrencyToCode(String currency) {
+        switch (currency.toLowerCase()) {
+            case "usd": return "USD";
+            case "eur": return "EUR";
+            case "gbp": return "GBP";
+            default: return currency.toUpperCase();
+        }
+    }
+}
+
+// Modern payment system
+public class ModernPaymentSystem implements PaymentProcessor {
+    
+    @Override
+    public boolean processPayment(double amount, String currency) {
+        System.out.println("Modern system processing payment: " + amount + " " + currency);
+        return true; // Simplified
+    }
+}
+
+// Usage examples
+public class AdapterDemo {
+    public static void main(String[] args) {
+        // Audio player example
+        System.out.println("=== Audio Player Demo ===");
+        AudioPlayer audioPlayer = new AudioPlayer();
+        
+        audioPlayer.play("mp3", "song.mp3");
+        audioPlayer.play("mp4", "video.mp4");
+        audioPlayer.play("vlc", "movie.vlc");
+        audioPlayer.play("avi", "video.avi"); // Unsupported
+        
+        // Payment system example
+        System.out.println("\n=== Payment System Demo ===");
+        
+        PaymentProcessor modernProcessor = new ModernPaymentSystem();
+        PaymentProcessor legacyAdapter = new LegacyPaymentAdapter();
+        
+        System.out.println("Using modern payment system:");
+        modernProcessor.processPayment(99.99, "USD");
+        
+        System.out.println("\nUsing legacy payment system via adapter:");
+        legacyAdapter.processPayment(99.99, "USD");
+        legacyAdapter.processPayment(49.50, "EUR");
+    }
+}
+\end{lstlisting}
+
+\subsection{Decorator Pattern}
+
+The \concept{Decorator Pattern} allows adding new functionality to an object dynamically without altering its structure.
+
+\begin{lstlisting}[language=Java, caption=Decorator Pattern Implementation]
+// Component interface
+public interface Coffee {
+    String getDescription();
+    double getCost();
+}
+
+// Concrete component
+public class SimpleCoffee implements Coffee {
+    
+    @Override
+    public String getDescription() {
+        return "Simple Coffee";
+    }
+    
+    @Override
+    public double getCost() {
+        return 2.0;
+    }
+}
+
+public class Espresso implements Coffee {
+    
+    @Override
+    public String getDescription() {
+        return "Espresso";
+    }
+    
+    @Override
+    public double getCost() {
+        return 2.5;
+    }
+}
+
+public class Cappuccino implements Coffee {
+    
+    @Override
+    public String getDescription() {
+        return "Cappuccino";
+    }
+    
+    @Override
+    public double getCost() {
+        return 3.0;
+    }
+}
+
+// Decorator abstract class
+public abstract class CoffeeDecorator implements Coffee {
+    protected Coffee coffee;
+    
+    public CoffeeDecorator(Coffee coffee) {
+        this.coffee = coffee;
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription();
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost();
+    }
+}
+
+// Concrete decorators
+public class MilkDecorator extends CoffeeDecorator {
+    
+    public MilkDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Milk";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.5;
+    }
+}
+
+public class SugarDecorator extends CoffeeDecorator {
+    
+    public SugarDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Sugar";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.2;
+    }
+}
+
+public class VanillaDecorator extends CoffeeDecorator {
+    
+    public VanillaDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Vanilla";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.7;
+    }
+}
+
+public class CaramelDecorator extends CoffeeDecorator {
+    
+    public CaramelDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Caramel";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.8;
+    }
+}
+
+public class WhippedCreamDecorator extends CoffeeDecorator {
+    
+    public WhippedCreamDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Whipped Cream";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.6;
+    }
+}
+
+// Another decorator example for notifications
+public interface Notification {
+    String getMessage();
+    void send(String recipient);
+}
+
+public class BasicNotification implements Notification {
+    private String message;
+    
+    public BasicNotification(String message) {
+        this.message = message;
+    }
+    
+    @Override
+    public String getMessage() {
+        return message;
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Sending to " + recipient + ": " + message);
+    }
+}
+
+public abstract class NotificationDecorator implements Notification {
+    protected Notification notification;
+    
+    public NotificationDecorator(Notification notification) {
+        this.notification = notification;
+    }
+    
+    @Override
+    public String getMessage() {
+        return notification.getMessage();
+    }
+    
+    @Override
+    public void send(String recipient) {
+        notification.send(recipient);
+    }
+}
+
+public class EmailNotificationDecorator extends NotificationDecorator {
+    private String emailAddress;
+    
+    public EmailNotificationDecorator(Notification notification, String emailAddress) {
+        super(notification);
+        this.emailAddress = emailAddress;
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Sending via Email to " + emailAddress);
+        super.send(emailAddress);
+    }
+}
+
+public class SMSNotificationDecorator extends NotificationDecorator {
+    private String phoneNumber;
+    
+    public SMSNotificationDecorator(Notification notification, String phoneNumber) {
+        super(notification);
+        this.phoneNumber = phoneNumber;
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Sending via SMS to " + phoneNumber);
+        super.send(phoneNumber);
+    }
+}
+
+public class UrgentNotificationDecorator extends NotificationDecorator {
+    
+    public UrgentNotificationDecorator(Notification notification) {
+        super(notification);
+    }
+    
+    @Override
+    public String getMessage() {
+        return "URGENT: " + super.getMessage();
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Marking as URGENT");
+        super.send(recipient);
+    }
+}
+
+public class TimestampNotificationDecorator extends NotificationDecorator {
+    
+    public TimestampNotificationDecorator(Notification notification) {
+        super(notification);
+    }
+    
+    @Override
+    public String getMessage() {
+        String timestamp = java.time.LocalDateTime.now().toString();
+        return "[" + timestamp + "] " + super.getMessage();
+    }
+    
+    @Override
+    public void send(String recipient) {
+        super.send(recipient);
+    }
+}
+
+// Usage examples
+public class DecoratorDemo {
+    public static void main(String[] args) {
+        // Coffee decorator example
+        System.out.println("=== Coffee Decorator Demo ===");
+        
+        Coffee simpleCoffee = new SimpleCoffee();
+        System.out.println(simpleCoffee.getDescription() + " $" + simpleCoffee.getCost());
+        
+        Coffee milkCoffee = new MilkDecorator(simpleCoffee);
+        System.out.println(milkCoffee.getDescription() + " $" + milkCoffee.getCost());
+        
+        Coffee sweetMilkCoffee = new SugarDecorator(milkCoffee);
+        System.out.println(sweetMilkCoffee.getDescription() + " $" + sweetMilkCoffee.getCost());
+        
+        Coffee fancyCoffee = new WhippedCreamDecorator(
+                                new CaramelDecorator(
+                                    new VanillaDecorator(sweetMilkCoffee)));
+        System.out.println(fancyCoffee.getDescription() + " $" + fancyCoffee.getCost());
+        
+        // Espresso with multiple decorators
+        Coffee espresso = new Espresso();
+        Coffee espressoWithMilk = new MilkDecorator(espresso);
+        Coffee espressoWithMilkAndSugar = new SugarDecorator(espressoWithMilk);
+        Coffee fancyEspresso = new WhippedCreamDecorator(espressoWithMilkAndSugar);
+        
+        System.out.println("\nEspresso variations:");
+        System.out.println(espresso.getDescription() + " $" + espresso.getCost());
+        System.out.println(fancyEspresso.getDescription() + " $" + fancyEspresso.getCost());
+        
+        // Notification decorator example
+        System.out.println("\n=== Notification Decorator Demo ===");
+        
+        Notification basicNotification = new BasicNotification("Meeting at 3 PM");
+        Notification emailNotification = new EmailNotificationDecorator(basicNotification, "user@example.com");
+        Notification urgentEmailNotification = new UrgentNotificationDecorator(emailNotification);
+        Notification timestampedUrgentEmail = new TimestampNotificationDecorator(urgentEmailNotification);
+        
+        timestampedUrgentEmail.send("John Doe");
+        
+        // SMS notification
+        Notification smsNotification = new SMSNotificationDecorator(
+                                    new UrgentNotificationDecorator(
+                                        new BasicNotification("Server down!")), 
+                                    "+1234567890");
+        smsNotification.send("Admin");
+    }
+}
+\end{lstlisting}
+
+\section{Behavioral Design Patterns}
+
+Behavioral patterns are concerned with algorithms and the assignment of responsibilities between objects.
+
+\subsection{Observer Pattern}
+
+The \concept{Observer Pattern} defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+
+\begin{lstlisting}[language=Java, caption=Observer Pattern Implementation]
+import java.util.ArrayList;
+import java.util.List;
+
+// Subject interface
+public interface Subject {
+    void registerObserver(Observer observer);
+    void removeObserver(Observer observer);
+    void notifyObservers();
+}
+
+// Observer interface
+public interface Observer {
+    void update(String message);
+    String getName();
+}
+
+// Concrete subject
+public class WeatherStation implements Subject {
+    private List<Observer> observers;
+    private float temperature;
+    private float humidity;
+    private float pressure;
+    
+    public WeatherStation() {
+        this.observers = new ArrayList<>();
+        this.temperature = 0.0f;
+        this.humidity = 0.0f;
+        this.pressure = 0.0f;
+    }
+    
+    @Override
+    public void registerObserver(Observer observer) {
+        if (!observers.contains(observer)) {
+            observers.add(observer);
+            System.out.println("Observer registered: " + observer.getName());
+        }
+    }
+    
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+        System.out.println("Observer removed: " + observer.getName());
+    }
+    
+    @Override
+    public void notifyObservers() {
+        String message = String.format("Weather Update - Temp: %.1f°C, Humidity: %.1f%%, Pressure: %.1f hPa", 
+                                     temperature, humidity, pressure);
+        
+        for (Observer observer : observers) {
+            observer.update(message);
+        }
+    }
+    
+    // Weather data update methods
+    public void setTemperature(float temperature) {
+        this.temperature = temperature;
+        measurementsChanged();
+    }
+    
+    public void setHumidity(float humidity) {
+        this.humidity = humidity;
+        measurementsChanged();
+    }
+    
+    public void setPressure(float pressure) {
+        this.pressure = pressure;
+        measurementsChanged();
+    }
+    
+    public void setMeasurements(float temperature, float humidity, float pressure) {
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.pressure = pressure;
+        measurementsChanged();
+    }
+    
+    private void measurementsChanged() {
+        notifyObservers();
+    }
+    
+    // Getters
+    public float getTemperature() { return temperature; }
+    public float getHumidity() { return humidity; }
+    public float getPressure() { return pressure; }
+}
+
+// Concrete observers
+public class TemperatureDisplay implements Observer {
+    private String name;
+    private float lastTemperature;
+    
+    public TemperatureDisplay(String name) {
+        this.name = name;
+        this.lastTemperature = 0.0f;
+    }
+    
+    @Override
+    public void update(String message) {
+        System.out.println(name + " received: " + message);
+        // Extract temperature from message (simplified)
+        String[] parts = message.split("Temp: ");
+        if (parts.length > 1) {
+            String tempStr = parts[1].split("°")[0];
+            lastTemperature = Float.parseFloat(tempStr);
+            displayTemperature();
+        }
+    }
+    
+    private void displayTemperature() {
+        System.out.println(name + " displaying temperature: " + lastTemperature + "°C");
+        
+        if (lastTemperature > 30.0f) {
+            System.out.println(name + " WARNING: High temperature!");
+        } else if (lastTemperature < 0.0f) {
+            System.out.println(name + " WARNING: Freezing temperature!");
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+public class HumidityDisplay implements Observer {
+    private String name;
+    private float lastHumidity;
+    
+    public HumidityDisplay(String name) {
+        this.name = name;
+        this.lastHumidity = 0.0f;
+    }
+    
+    @Override
+    public void update(String message) {
+        System.out.println(name + " received: " + message);
+        // Extract humidity from message (simplified)
+        String[] parts = message.split("Humidity: ");
+        if (parts.length > 1) {
+            String humidityStr = parts[1].split("%")[0];
+            lastHumidity = Float.parseFloat(humidityStr);
+            displayHumidity();
+        }
+    }
+    
+    private void displayHumidity() {
+        System.out.println(name + " displaying humidity: " + lastHumidity + "%");
+        
+        if (lastHumidity > 80.0f) {
+            System.out.println(name + " WARNING: High humidity!");
+        } else if (lastHumidity < 20.0f) {
+            System.out.println(name + " WARNING: Low humidity!");
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+public class WeatherAlertSystem implements Observer {
+    private String name;
+    private List<String> alerts;
+    
+    public WeatherAlertSystem(String name) {
+        this.name = name;
+        this.alerts = new ArrayList<>();
+    }
+    
+    @Override
+    public void update(String message) {
+        System.out.println(name + " received: " + message);
+        analyzeWeather(message);
+    }
+    
+    private void analyzeWeather(String message) {
+        // Simple weather analysis
+        if (message.contains("Temp:")) {
+            String[] parts = message.split("Temp: ");
+            if (parts.length > 1) {
+                String tempStr = parts[1].split("°")[0];
+                float temperature = Float.parseFloat(tempStr);
+                
+                if (temperature > 35.0f) {
+                    addAlert("EXTREME HEAT WARNING");
+                } else if (temperature < -10.0f) {
+                    addAlert("EXTREME COLD WARNING");
+                }
+            }
+        }
+        
+        if (message.contains("Pressure:")) {
+            String[] parts = message.split("Pressure: ");
+            if (parts.length > 1) {
+                String pressureStr = parts[1].split(" ")[0];
+                float pressure = Float.parseFloat(pressureStr);
+                
+                if (pressure < 1000.0f) {
+                    addAlert("LOW PRESSURE - Storm possible");
+                } else if (pressure > 1020.0f) {
+                    addAlert("HIGH PRESSURE - Clear weather");
+                }
+            }
+        }
+    }
+    
+    private void addAlert(String alert) {
+        if (!alerts.contains(alert)) {
+            alerts.add(alert);
+            System.out.println(name + " ALERT: " + alert);
+        }
+    }
+    
+    public void displayAlerts() {
+        System.out.println(name + " Active Alerts:");
+        for (String alert : alerts) {
+            System.out.println("  - " + alert);
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+// Another observer example - Stock market
+public class Stock implements Subject {
+    private String symbol;
+    private double price;
+    private List<Observer> observers;
+    
+    public Stock(String symbol, double initialPrice) {
+        this.symbol = symbol;
+        this.price = initialPrice;
+        this.observers = new ArrayList<>();
+    }
+    
+    @Override
+    public void registerObserver(Observer observer) {
+        if (!observers.contains(observer)) {
+            observers.add(observer);
+        }
+    }
+    
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+    
+    @Override
+    public void notifyObservers() {
+        String message = String.format("%s price changed to $%.2f", symbol, price);
+        for (Observer observer : observers) {
+            observer.update(message);
+        }
+    }
+    
+    public void setPrice(double newPrice) {
+        if (this.price != newPrice) {
+            double oldPrice = this.price;
+            this.price = newPrice;
+            
+            double changePercent = ((newPrice - oldPrice) / oldPrice) * 100;
+            String changeMessage = String.format("%s price changed from $%.2f to $%.2f (%.2f%%)", 
+                                              symbol, oldPrice, newPrice, changePercent);
+            
+            for (Observer observer : observers) {
+                observer.update(changeMessage);
+            }
+        }
+    }
+    
+    public String getSymbol() { return symbol; }
+    public double getPrice() { return price; }
+}
+
+public class StockTrader implements Observer {
+    private String name;
+    private String stockSymbol;
+    private double buyPrice;
+    private double sellPrice;
+    
+    public StockTrader(String name, String stockSymbol, double buyPrice, double sellPrice) {
+        this.name = name;
+        this.stockSymbol = stockSymbol;
+        this.buyPrice = buyPrice;
+        this.sellPrice = sellPrice;
+    }
+    
+    @Override
+    public void update(String message) {
+        if (message.contains(stockSymbol)) {
+            System.out.println(name + " received stock update: " + message);
+            analyzeStock(message);
+        }
+    }
+    
+    private void analyzeStock(String message) {
+        // Extract price from message (simplified)
+        String[] parts = message.split("\\$");
+        if (parts.length > 1) {
+            String priceStr = parts[1].split(" ")[0];
+            double currentPrice = Double.parseDouble(priceStr);
+            
+            if (currentPrice <= buyPrice) {
+                System.out.println(name + " BUY signal for " + stockSymbol + " at $" + currentPrice);
+            } else if (currentPrice >= sellPrice) {
+                System.out.println(name + " SELL signal for " + stockSymbol + " at $" + currentPrice);
+            }
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+// Usage examples
+public class ObserverDemo {
+    public static void main(String[] args) {
+        // Weather station example
+        System.out.println("=== Weather Station Demo ===");
+        
+        WeatherStation weatherStation = new WeatherStation();
+        
+        TemperatureDisplay tempDisplay1 = new TemperatureDisplay("Living Room");
+        TemperatureDisplay tempDisplay2 = new TemperatureDisplay("Bedroom");
+        HumidityDisplay humidityDisplay = new HumidityDisplay("Basement");
+        WeatherAlertSystem alertSystem = new WeatherAlertSystem("Weather Alert");
+        
+        weatherStation.registerObserver(tempDisplay1);
+        weatherStation.registerObserver(tempDisplay2);
+        weatherStation.registerObserver(humidityDisplay);
+        weatherStation.registerObserver(alertSystem);
+        
+        // Simulate weather changes
+        weatherStation.setMeasurements(25.0f, 60.0f, 1013.0f);
+        weatherStation.setTemperature(35.5f);
+        weatherStation.setHumidity(85.0f);
+        weatherStation.setPressure(995.0f);
+        
+        alertSystem.displayAlerts();
+        
+        // Stock market example
+        System.out.println("\n=== Stock Market Demo ===");
+        
+        Stock appleStock = new Stock("AAPL", 150.0);
+        Stock googleStock = new Stock("GOOGL", 2500.0);
+        
+        StockTrader trader1 = new StockTrader("Trader John", "AAPL", 145.0, 155.0);
+        StockTrader trader2 = new StockTrader("Trader Jane", "GOOGL", 2400.0, 2600.0);
+        StockTrader trader3 = new StockTrader("Trader Bob", "AAPL", 140.0, 160.0);
+        
+        appleStock.registerObserver(trader1);
+        appleStock.registerObserver(trader3);
+        googleStock.registerObserver(trader2);
+        
+        // Simulate stock price changes
+        appleStock.setPrice(148.5);
+        appleStock.setPrice(142.0); // Should trigger buy signal
+        appleStock.setPrice(156.0); // Should trigger sell signal
+        
+        googleStock.setPrice(2450.0);
+        googleStock.setPrice(2650.0); // Should trigger sell signal
+    }
+}
+\end{lstlisting}
+
+\subsection{Strategy Pattern}
+
+The \concept{Strategy Pattern} defines a family of algorithms, encapsulates each one, and makes them interchangeable.
+
+\begin{lstlisting}[language=Java, caption=Strategy Pattern Implementation]
+// Strategy interface
+public interface PaymentStrategy {
+    boolean pay(double amount);
+    void collectPaymentDetails();
+}
+
+// Concrete strategies
+public class CreditCardPayment implements PaymentStrategy {
+    private String cardNumber;
+    private String cardHolder;
+    private String cvv;
+    private String expiryDate;
+    
+    public CreditCardPayment(String cardNumber, String cardHolder, String cvv, String expiryDate) {
+        this.cardNumber = cardNumber;
+        this.cardHolder = cardHolder;
+        this.cvv = cvv;
+        this.expiryDate = expiryDate;
+    }
+    
+    @Override
+    public boolean pay(double amount) {
+        System.out.println("Processing credit card payment of $" + amount);
+        System.out.println("Card: ****-****-****-" + cardNumber.substring(cardNumber.length() - 4));
+        
+        // Simulate credit card processing
+        if (validateCard()) {
+            System.out.println("Credit card payment successful");
+            return true;
+        } else {
+            System.out.println("Credit card payment failed");
+            return false;
+        }
+    }
+    
+    @Override
+    public void collectPaymentDetails() {
+        System.out.println("Collecting credit card details:");
+        System.out.println("  Card Number: " + maskCardNumber());
+        System.out.println("  Card Holder: " + cardHolder);
+        System.out.println("  Expiry Date: " + expiryDate);
+    }
+    
+    private boolean validateCard() {
+        // Simple validation
+        return cardNumber != null && cardNumber.length() == 16 &&
+               cvv != null && cvv.length() == 3 &&
+               expiryDate != null && !expiryDate.isEmpty();
+    }
+    
+    private String maskCardNumber() {
+        return "****-****-****-" + cardNumber.substring(cardNumber.length() - 4);
+    }
+}
+
+public class PayPalPayment implements PaymentStrategy {
+    private String email;
+    private String password;
+    
+    public PayPalPayment(String email, String password) {
+        this.email = email;
+        this.password = password;
+    }
+    
+    @Override
+    public boolean pay(double amount) {
+        System.out.println("Processing PayPal payment of $" + amount);
+        System.out.println("Account: " + email);
+        
+        // Simulate PayPal processing
+        if (validateAccount()) {
+            System.out.println("PayPal payment successful");
+            return true;
+        } else {
+            System.out.println("PayPal payment failed");
+            return false;
+        }
+    }
+    
+    @Override
+    public void collectPaymentDetails() {
+        System.out.println("Collecting PayPal details:");
+        System.out.println("  Email: " + email);
+    }
+    
+    private boolean validateAccount() {
+        // Simple validation
+        return email != null && email.contains("@") && 
+               password != null && password.length() >= 8;
+    }
+}
+
+public class BitcoinPayment implements PaymentStrategy {
+    private String walletAddress;
+    private String privateKey;
+    
+    public BitcoinPayment(String walletAddress, String privateKey) {
+        this.walletAddress = walletAddress;
+        this.privateKey = privateKey;
+    }
+    
+    @Override
+    public boolean pay(double amount) {
+        System.out.println("Processing Bitcoin payment of $" + amount);
+        System.out.println("Wallet: " + walletAddress);
+        
+        // Simulate Bitcoin processing
+        if (validateWallet()) {
+            System.out.println("Bitcoin payment successful");
+            return true;
+        } else {
+            System.out.println("Bitcoin payment failed");
+            return false;
+        }
+    }
+    
+    @Override
+    public void collectPaymentDetails() {
+        System.out.println("Collecting Bitcoin details:");
+        System.out.println("  Wallet Address: " + walletAddress);
+    }
+    
+    private boolean validateWallet() {
+        // Simple validation
+        return walletAddress != null && walletAddress.startsWith("1") && 
+               privateKey != null && privateKey.length() >= 32;
+    }
+}
+
+// Context class
+public class PaymentContext {
+    private PaymentStrategy paymentStrategy;
+    
+    public PaymentContext(PaymentStrategy paymentStrategy) {
+        this.paymentStrategy = paymentStrategy;
+    }
+    
+    public void setPaymentStrategy(PaymentStrategy paymentStrategy) {
+        this.paymentStrategy = paymentStrategy;
+    }
+    
+    public boolean executePayment(double amount) {
+        if (paymentStrategy == null) {
+            System.out.println("No payment strategy selected");
+            return false;
+        }
+        
+        paymentStrategy.collectPaymentDetails();
+        return paymentStrategy.pay(amount);
+    }
+    
+    public void displayAvailableStrategies() {
+        System.out.println("Available payment strategies:");
+        System.out.println("1. Credit Card");
+        System.out.println("2. PayPal");
+        System.out.println("3. Bitcoin");
+    }
+}
+
+// Another strategy example - sorting algorithms
+public interface SortStrategy {
+    void sort(int[] array);
+    String getStrategyName();
+}
+
+public class BubbleSort implements SortStrategy {
+    
+    @Override
+    public void sort(int[] array) {
+        System.out.println("Using Bubble Sort");
+        int n = array.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (array[j] > array[j + 1]) {
+                    // swap array[j] and array[j+1]
+                    int temp = array[j];
+                    array[j] = array[j + 1];
+                    array[j + 1] = temp;
+                }
+            }
+        }
+    }
+    
+    @Override
+    public String getStrategyName() {
+        return "Bubble Sort";
+    }
+}
+
+public class QuickSort implements SortStrategy {
+    
+    @Override
+    public void sort(int[] array) {
+        System.out.println("Using Quick Sort");
+        quickSort(array, 0, array.length - 1);
+    }
+    
+    private void quickSort(int[] array, int low, int high) {
+        if (low < high) {
+            int pi = partition(array, low, high);
+            quickSort(array, low, pi - 1);
+            quickSort(array, pi + 1, high);
+        }
+    }
+    
+    private int partition(int[] array, int low, int high) {
+        int pivot = array[high];
+        int i = (low - 1);
+        
+        for (int j = low; j < high; j++) {
+            if (array[j] < pivot) {
+                i++;
+                int temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+        }
+        
+        int temp = array[i + 1];
+        array[i + 1] = array[high];
+        array[high] = temp;
+        
+        return i + 1;
+    }
+    
+    @Override
+    public String getStrategyName() {
+        return "Quick Sort";
+    }
+}
+
+public class MergeSort implements SortStrategy {
+    
+    @Override
+    public void sort(int[] array) {
+        System.out.println("Using Merge Sort");
+        mergeSort(array, 0, array.length - 1);
+    }
+    
+    private void mergeSort(int[] array, int left, int right) {
+        if (left < right) {
+            int mid = left + (right - left) / 2;
+            mergeSort(array, left, mid);
+            mergeSort(array, mid + 1, right);
+            merge(array, left, mid, right);
+        }
+    }
+    
+    private void merge(int[] array, int left, int mid, int right) {
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+        
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+        
+        for (int i = 0; i < n1; ++i)
+            L[i] = array[left + i];
+        for (int j = 0; j < n2; ++j)
+            R[j] = array[mid + 1 + j];
+        
+        int i = 0, j = 0;
+        int k = left;
+        
+        while (i < n1 && j < n2) {
+            if (L[i] <= R[j]) {
+                array[k] = L[i];
+                i++;
+            } else {
+                array[k] = R[j];
+                j++;
+            }
+            k++;
+        }
+        
+        while (i < n1) {
+            array[k] = L[i];
+            i++;
+            k++;
+        }
+        
+        while (j < n2) {
+            array[k] = R[j];
+            j++;
+            k++;
+        }
+    }
+    
+    @Override
+    public String getStrategyName() {
+        return "Merge Sort";
+    }
+}
+
+// Sort context
+public class SortContext {
+    private SortStrategy sortStrategy;
+    
+    public SortContext(SortStrategy sortStrategy) {
+        this.sortStrategy = sortStrategy;
+    }
+    
+    public void setSortStrategy(SortStrategy sortStrategy) {
+        this.sortStrategy = sortStrategy;
+    }
+    
+    public void performSort(int[] array) {
+        if (sortStrategy == null) {
+            System.out.println("No sort strategy selected");
+            return;
+        }
+        
+        System.out.println("Original array: " + java.util.Arrays.toString(array));
+        sortStrategy.sort(array);
+        System.out.println("Sorted array: " + java.util.Arrays.toString(array));
+        System.out.println("Strategy used: " + sortStrategy.getStrategyName());
+    }
+}
+
+// Usage examples
+public class StrategyDemo {
+    public static void main(String[] args) {
+        // Payment strategy example
+        System.out.println("=== Payment Strategy Demo ===");
+        
+        PaymentContext paymentContext = new PaymentContext(null);
+        paymentContext.displayAvailableStrategies();
+        
+        // Credit card payment
+        PaymentStrategy creditCard = new CreditCardPayment("1234567890123456", "John Doe", "123", "12/25");
+        paymentContext.setPaymentStrategy(creditCard);
+        paymentContext.executePayment(99.99);
+        
+        // PayPal payment
+        PaymentStrategy payPal = new PayPalPayment("john@example.com", "password123");
+        paymentContext.setPaymentStrategy(payPal);
+        paymentContext.executePayment(49.99);
+        
+        // Bitcoin payment
+        PaymentStrategy bitcoin = new BitcoinPayment("1A2b3C4d5E6f7G8h9I", "privatekey123456789");
+        paymentContext.setPaymentStrategy(bitcoin);
+        paymentContext.executePayment(199.99);
+        
+        // Sort strategy example
+        System.out.println("\n=== Sort Strategy Demo ===");
+        
+        int[] array = {64, 34, 25, 12, 22, 11, 90};
+        
+        SortContext sortContext = new SortContext(new BubbleSort());
+        sortContext.performSort(array.clone());
+        
+        sortContext.setSortStrategy(new QuickSort());
+        sortContext.performSort(array.clone());
+        
+        sortContext.setSortStrategy(new MergeSort());
+        sortContext.performSort(array.clone());
+    }
+}
+\end{lstlisting}
+
+\section{When to Use Design Patterns}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{3cm}|p{7cm}|p{4cm}|}
+\hline
+\textbf{Pattern} & \textbf{When to Use} & \textbf{Benefits} \\
+\hline
+Singleton & Need exactly one instance of a class & Global access, memory efficiency \\
+\hline
+Factory & Need to create objects without specifying exact class & Flexibility, loose coupling \\
+\hline
+Builder & Need to create complex objects step-by-step & Clear construction, validation \\
+\hline
+Adapter & Need to make incompatible interfaces work together & Reuse, compatibility \\
+\hline
+Decorator & Need to add functionality dynamically & Flexibility, no subclassing \\
+\hline
+Observer & Need one-to-many object dependencies & Loose coupling, automatic updates \\
+\hline
+Strategy & Need to switch algorithms at runtime & Flexibility, easy testing \\
+\hline
+\end{tabular}
+\caption{Design Patterns Usage Guidelines}
+\end{table}
+
+\section{Design Pattern Best Practices}
+
+\begin{bestpractice}{Don't Overuse Patterns}
+Use patterns only when they solve a real problem, not just because you can.
+\end{bestpractice}
+
+\begin{bestpractice}{Understand the Problem First}
+Identify the specific problem before choosing a pattern to solve it.
+\end{bestpractice}
+
+\begin{bestpractice}{Keep It Simple}
+Start with the simplest solution that works, then refactor to patterns if needed.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Pattern Usage Best Practices]
+public class PatternBestPractices {
+    
+    // Good: Simple solution that evolves to pattern when needed
+    public class SimpleLogger {
+        private List<String> logs = new ArrayList<>();
+        
+        public void log(String message) {
+            logs.add(message);
+            System.out.println(message);
+        }
+        
+        public List<String> getLogs() {
+            return new ArrayList<>(logs);
+        }
+    }
+    
+    // Bad: Using Singleton when not needed
+    public class UnnecessarySingleton {
+        private static UnnecessarySingleton instance;
+        
+        private UnnecessarySingleton() {}
+        
+        public static UnnecessarySingleton getInstance() {
+            if (instance == null) {
+                instance = new UnnecessarySingleton();
+            }
+            return instance;
+        }
+        
+        public void doSomething() {
+            // This doesn't need to be a singleton
+        }
+    }
+    
+    // Good: Pattern used appropriately
+    public class AppropriateSingleton {
+        private static AppropriateSingleton instance;
+        private Connection databaseConnection;
+        
+        private AppropriateSingleton() {
+            // Expensive resource initialization
+            databaseConnection = createDatabaseConnection();
+        }
+        
+        public static AppropriateSingleton getInstance() {
+            if (instance == null) {
+                synchronized (AppropriateSingleton.class) {
+                    if (instance == null) {
+                        instance = new AppropriateSingleton();
+                    }
+                }
+            }
+            return instance;
+        }
+        
+        private Connection createDatabaseConnection() {
+            // Complex connection logic
+            return null; // Simplified
+        }
+        
+        public Connection getConnection() {
+            return databaseConnection;
+        }
+    }
+    
+    // Good: Factory for object creation with variations
+    public interface Vehicle {
+        void drive();
+    }
+    
+    public class Car implements Vehicle {
+        @Override
+        public void drive() {
+            System.out.println("Driving a car");
+        }
+    }
+    
+    public class Motorcycle implements Vehicle {
+        @Override
+        public void drive() {
+            System.out.println("Riding a motorcycle");
+        }
+    }
+    
+    public class VehicleFactory {
+        public static Vehicle createVehicle(String type) {
+            switch (type.toLowerCase()) {
+                case "car":
+                    return new Car();
+                case "motorcycle":
+                    return new Motorcycle();
+                default:
+                    throw new IllegalArgumentException("Unknown vehicle type: " + type);
+            }
+        }
+    }
+    
+    // Bad: Factory when simple instantiation would work
+    public class UnnecessaryFactory {
+        public static SimpleLogger createLogger() {
+            return new SimpleLogger(); // No need for factory here
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Common Design Pattern Pitfalls}
+
+\begin{warning}{Pattern Misapplication}
+Using the wrong pattern for the problem can make code more complex.
+\end{warning}
+
+\begin{warning}{Over-Engineering}
+Applying patterns where simple solutions would suffice.
+\end{warning}
+
+\begin{lstlisting}[language=Java, caption=Common Pattern Pitfalls]
+public class PatternPitfalls {
+    
+    // Pitfall 1: Singleton overuse
+    public class EverythingSingleton {
+        private static EverythingSingleton instance;
+        
+        // Not everything needs to be a singleton!
+        private EverythingSingleton() {}
+        
+        public static EverythingSingleton getInstance() {
+            if (instance == null) {
+                instance = new EverythingSingleton();
+            }
+            return instance;
+        }
+        
+        public void logMessage(String message) {
+            // This should be a separate Logger singleton
+        }
+        
+        public void connectToDatabase() {
+            // This should be a separate Database singleton
+        }
+        
+        public void loadConfiguration() {
+            // This should be a separate Config singleton
+        }
+    }
+    
+    // Pitfall 2: Factory for simple objects
+    public class User {
+        private String name;
+        private String email;
+        
+        public User(String name, String email) {
+            this.name = name;
+            this.email = email;
+        }
+        
+        // Getters...
+    }
+    
+    public class UnnecessaryUserFactory {
+        public static User createUser(String name, String email) {
+            return new User(name, email); // No benefit over direct instantiation
+        }
+    }
+    
+    // Pitfall 3: Observer for simple notifications
+    public class SimpleNotification {
+        private String message;
+        
+        public SimpleNotification(String message) {
+            this.message = message;
+        }
+        
+        public void send() {
+            System.out.println(message); // Simple enough without observer pattern
+        }
+    }
+    
+    // Over-engineered observer for simple case
+    public interface NotificationObserver {
+        void update(String message);
+    }
+    
+    public interface NotificationSubject {
+        void registerObserver(NotificationObserver observer);
+        void removeObserver(NotificationObserver observer);
+        void notifyObservers();
+    }
+    
+    public class ComplexNotification implements NotificationSubject {
+        private List<NotificationObserver> observers = new ArrayList<>();
+        private String message;
+        
+        public ComplexNotification(String message) {
+            this.message = message;
+        }
+        
+        @Override
+        public void registerObserver(NotificationObserver observer) {
+            observers.add(observer);
+        }
+        
+        @Override
+        public void removeObserver(NotificationObserver observer) {
+            observers.remove(observer);
+        }
+        
+        @Override
+        public void notifyObservers() {
+            for (NotificationObserver observer : observers) {
+                observer.update(message);
+            }
+        }
+        
+        public void send() {
+            notifyObservers();
+        }
+    }
+    
+    // Pitfall 4: Strategy for simple conditional logic
+    public class SimpleCalculator {
+        public int calculate(int a, int b, String operation) {
+            // Simple switch statement is sufficient
+            switch (operation) {
+                case "add": return a + b;
+                case "subtract": return a - b;
+                case "multiply": return a * b;
+                case "divide": return b != 0 ? a / b : 0;
+                default: throw new IllegalArgumentException("Unknown operation");
+            }
+        }
+    }
+    
+    // Over-engineered strategy for simple case
+    public interface CalculationStrategy {
+        int calculate(int a, int b);
+    }
+    
+    public class AddStrategy implements CalculationStrategy {
+        @Override
+        public int calculate(int a, int b) {
+            return a + b;
+        }
+    }
+    
+    public class SubtractStrategy implements CalculationStrategy {
+        @Override
+        public int calculate(int a, int b) {
+            return a - b;
+        }
+    }
+    
+    public class OverEngineeredCalculator {
+        private CalculationStrategy strategy;
+        
+        public void setStrategy(CalculationStrategy strategy) {
+            this.strategy = strategy;
+        }
+        
+        public int calculate(int a, int b) {
+            if (strategy == null) {
+                throw new IllegalStateException("Strategy not set");
+            }
+            return strategy.calculate(a, b);
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Summary}
+
+In this chapter, we explored fundamental design patterns:
+
+\begin{itemize}
+    \item \textbf{Creational Patterns}: Singleton, Factory, Builder - control object creation
+    \item \textbf{Structural Patterns}: Adapter, Decorator - organize object structure
+    \item \textbf{Behavioral Patterns}: Observer, Strategy - manage object behavior
+    \item Design patterns provide proven solutions to common problems
+    \item Patterns should be used judiciously, not forced into every situation
+    \item Understanding the problem is more important than knowing the pattern
+\end{itemize}
+
+\note{Design patterns are tools, not rules. Use them when they genuinely solve a problem and make the code more maintainable. The goal is better software, not more patterns. The next chapter will explore exception handling in the context of object-oriented programming.}

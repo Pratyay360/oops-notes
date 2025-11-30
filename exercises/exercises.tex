@@ -1,0 +1,351 @@
+\chapter{Practice Exercises}
+
+\section{Chapter 1: Introduction to OOP}
+
+\subsection{Exercise 1.1: OOP Concepts Identification}
+Identify which OOP concepts are demonstrated in the following real-world scenarios:
+\begin{enumerate}
+    \item A car manufacturing plant that produces different car models from the same blueprint
+    \item A smartphone that hides its internal circuitry from the user
+    \item A student who is both a person and a basketball player
+    \item A remote control that can operate different TV brands
+    \item A library catalog system that categorizes books by genre
+\end{enumerate}
+
+\subsection{Exercise 1.2: Procedural vs. Object-Oriented}
+Convert the following procedural code to object-oriented design:
+\begin{lstlisting}[language=Java]
+// Procedural approach
+public class ProceduralBanking {
+    public static void main(String[] args) {
+        String[] accountNumbers = {"123", "456", "789"};
+        double[] balances = {1000.0, 2500.0, 500.0};
+        
+        // Deposit $100 to account 123
+        for (int i = 0; i < accountNumbers.length; i++) {
+            if (accountNumbers[i].equals("123")) {
+                balances[i] += 100;
+                break;
+            }
+        }
+        
+        // Withdraw $50 from account 456
+        for (int i = 0; i < accountNumbers.length; i++) {
+            if (accountNumbers[i].equals("456")) {
+                balances[i] -= 50;
+                break;
+            }
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Chapter 2: Classes and Objects}
+
+\subsection{Exercise 2.1: Student Class Design}
+Design and implement a \texttt{Student} class with the following requirements:
+\begin{itemize}
+    \item Private fields: studentId (String), name (String), gpa (double), courses (List<String>)
+    \item Constructor that initializes all fields
+    \item Methods to add/remove courses
+    \item Method to calculate GPA
+    \item Method to display student information
+    \item Proper encapsulation with getters and setters
+\end{itemize}
+
+\subsection{Exercise 2.2: Bank Account Implementation}
+Create a \texttt{BankAccount} class with:
+\begin{itemize}
+    \item Account number, account holder name, balance
+    \item Methods for deposit, withdrawal, and transfer
+    \item Validation for negative amounts and insufficient funds
+    \item Transaction history tracking
+    \item Method to display account statement
+\end{itemize}
+
+\section{Chapter 3: Encapsulation}
+
+\subsection{Exercise 3.1: Encapsulation Violations}
+Identify and fix encapsulation violations in the following code:
+\begin{lstlisting}[language=Java]
+public class BadEncapsulation {
+    public List<String> items;
+    public double price;
+    
+    public BadEncapsulation() {
+        items = new ArrayList<>();
+        price = 0.0;
+    }
+    
+    public void addItem(String item) {
+        items.add(item);
+        price += 10.0;
+    }
+    
+    public List<String> getItems() {
+        return items; // Direct reference exposure
+    }
+}
+\end{lstlisting}
+
+\subsection{Exercise 3.2: Immutable Class Design}
+Design an immutable \texttt{Date} class with:
+\begin{itemize}
+    \item Day, month, year fields
+    \item Validation for valid dates
+    \item Methods to add/subtract days, months, years (returning new instances)
+    \item Methods for date comparison
+    \item Proper toString implementation
+\end{itemize}
+
+\section{Chapter 4: Inheritance}
+
+\subsection{Exercise 4.1: Vehicle Hierarchy}
+Design and implement a vehicle hierarchy:
+\begin{itemize}
+    \item Abstract \texttt{Vehicle} class with common properties and methods
+    \item \texttt{Car}, \texttt{Motorcycle}, and \texttt{Truck} subclasses
+    \item Each subclass should have unique properties and methods
+    \item Demonstrate method overriding and super usage
+    \item Include appropriate constructors
+\end{itemize}
+
+\subsection{Exercise 4.2: Multilevel Inheritance}
+Create a multilevel inheritance hierarchy for:
+\begin{itemize}
+    \item \texttt{Person} $\rightarrow$ \texttt{Employee} $\rightarrow$ \texttt{Manager}
+    \item Each level should add specific properties and behaviors
+    \item Demonstrate method overriding at each level
+    \item Show how to use \texttt{super} to access parent methods
+\end{itemize}
+
+\section{Chapter 5: Polymorphism}
+
+\subsection{Exercise 5.1: Shape Polymorphism}
+Implement a polymorphic shape system:
+\begin{itemize}
+    \item \texttt{Shape} interface with \texttt{getArea()} and \texttt{getPerimeter()} methods
+    \item Multiple shape implementations (Circle, Rectangle, Triangle)
+    \item Method that works with any shape to calculate total area
+    \item Demonstrate both compile-time and runtime polymorphism
+\end{itemize}
+
+\subsection{Exercise 5.2: Payment System}
+Create a payment processing system:
+\begin{itemize}
+    \item \texttt{Payment} interface with \texttt{process()} method
+    \item Different payment types: CreditCard, PayPal, BankTransfer
+    \item PaymentProcessor that can handle any payment type
+    \item Demonstrate polymorphic behavior
+\end{itemize}
+
+\section{Chapter 6: Abstraction}
+
+\subsection{Exercise 6.1: Abstract Class vs Interface}
+Create both an abstract class and interface for a \texttt{DatabaseConnection}:
+\begin{itemize}
+    \item Abstract class with common implementation
+    \item Interface defining the contract
+    \item Concrete implementations for different databases
+    \item Demonstrate when to use each approach
+\end{itemize}
+
+\subsection{Exercise 6.2: Animal Kingdom}
+Design an animal classification system:
+\begin{itemize}
+    \item Abstract \texttt{Animal} class
+    \item Interfaces for different capabilities (Flyable, Swimmable, Walkable)
+    \item Multiple animal classes implementing appropriate interfaces
+    \item Demonstrate multiple interface implementation
+\end{itemize}
+
+\section{Chapter 7: SOLID Principles}
+
+\subsection{Exercise 7.1: SOLID Violations and Fixes}
+Identify SOLID principle violations in the following code and fix them:
+\begin{lstlisting}[language=Java]
+public class BadDesign {
+    public void processOrder(String orderType, double amount) {
+        if (orderType.equals("online")) {
+            // Online order processing
+            System.out.println("Processing online order: $" + amount);
+        } else if (orderType.equals("phone")) {
+            // Phone order processing
+            System.out.println("Processing phone order: $" + amount);
+        } else if (orderType.equals("instore")) {
+            // In-store order processing
+            System.out.println("Processing in-store order: $" + amount);
+        }
+        
+        // Email notification
+        System.out.println("Sending email notification");
+        
+        // Database save
+        System.out.println("Saving to database");
+    }
+}
+\end{lstlisting}
+
+\subsection{Exercise 7.2: Refactor to SOLID}
+Refactor a monolithic class to follow SOLID principles:
+\begin{itemize}
+    \item Identify single responsibility violations
+    \item Apply open/closed principle for extensibility
+    \item Ensure Liskov substitution compliance
+    \item Create focused interfaces
+    \item Implement dependency injection
+\end{itemize}
+
+\section{Chapter 8: Design Patterns}
+
+\subsection{Exercise 8.1: Singleton Pattern}
+Implement a thread-safe Singleton pattern for:
+\begin{itemize}
+    \item A configuration manager
+    \item A logger
+    \item A connection pool manager
+    \item Demonstrate proper lazy initialization
+\end{itemize}
+
+\subsection{Exercise 8.2: Factory Pattern}
+Create a factory pattern for:
+\begin{itemize}
+    \item Different types of documents (PDF, Word, Text)
+    \item Each document type should have specific behaviors
+    \item Factory should create appropriate document based on input
+    \item Demonstrate extensibility when adding new document types
+\end{itemize}
+
+\section{Chapter 9: Exception Handling}
+
+\subsection{Exercise 9.1: Custom Exceptions}
+Create custom exceptions for a banking system:
+\begin{itemize}
+    \item \texttt{InsufficientFundsException}
+    \item \texttt{AccountNotFoundException}
+    \item \texttt{InvalidTransactionException}
+    \item Demonstrate proper exception handling and propagation
+\end{itemize}
+
+\subsection{Exercise 9.2: Exception Handling Strategies}
+Implement different exception handling strategies:
+\begin{itemize}
+    \item Try-with-resources for file operations
+    \item Custom exception chaining
+    \item Exception translation
+    \item Proper logging of exceptions
+\end{itemize}
+
+\section{Chapter 10: Collections Framework}
+
+\subsection{Exercise 10.1: Collection Selection}
+For each scenario, choose the most appropriate collection and justify:
+\begin{enumerate}
+    \item Store unique student IDs with fast lookup
+    \item Maintain insertion order of tasks with duplicates allowed
+    \item Store key-value pairs of employee information
+    \item Implement a stack for undo operations
+    \item Store sorted list of scores with fast insertion
+\end{enumerate}
+
+\subsection{Exercise 10.2: Custom Collections}
+Implement custom collection classes:
+\begin{itemize}
+    \item A collection that only accepts positive numbers
+    \item A map that automatically expires entries after a time limit
+    \item A list that maintains elements in sorted order
+    \item Demonstrate proper collection interface implementation
+\end{itemize}
+
+\section{Chapter 11: Advanced OOP Concepts}
+
+\subsection{Exercise 11.1: Generic Class Design}
+Design generic classes for:
+\begin{itemize}
+    \item A generic pair class that holds two values of different types
+    \item A generic container with type-safe operations
+    \item A generic utility class with bounded type parameters
+    \item Demonstrate type safety and flexibility
+\end{itemize}
+
+\subsection{Exercise 11.2: Lambda Expressions}
+Refactor traditional code to use lambda expressions:
+\begin{itemize}
+    \item Replace anonymous inner classes with lambdas
+    \item Use streams and lambda for data processing
+    \item Create custom functional interfaces
+    \item Demonstrate method references
+\end{itemize}
+
+\section{Chapter 12: Best Practices}
+
+\subsection{Exercise 12.1: Code Review}
+Review and improve the following code:
+\begin{lstlisting}[language=Java]
+public class NeedsImprovement {
+    public List<String> process(List<String> data) {
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < data.size(); i++) {
+            if (data.get(i).length() > 5) {
+                result.add(data.get(i).toUpperCase());
+            }
+        }
+        return result;
+    }
+}
+\end{lstlisting}
+
+\subsection{Exercise 12.2: Refactoring}
+Refactor a poorly designed class to follow best practices:
+\begin{itemize}
+    \item Apply SOLID principles
+    \item Improve naming and documentation
+    \item Add proper error handling
+    \item Enhance performance where appropriate
+\end{itemize}
+
+\section{Comprehensive Project}
+
+\subsection{Exercise 13.1: Library Management System}
+Design and implement a complete library management system that demonstrates all OOP concepts:
+\begin{itemize}
+    \item Classes for Book, Member, Library, Loan
+    \item Proper inheritance and polymorphism
+    \item Exception handling for various scenarios
+    \item Collections for data management
+    \item Design patterns where appropriate
+    \item Generic utilities for common operations
+    \item Comprehensive error handling and validation
+\end{itemize}
+
+\subsection{Exercise 13.2: E-commerce System}
+Create an e-commerce system with:
+\begin{itemize}
+    \item Product hierarchy with inheritance
+    \item Shopping cart using collections
+    \item Payment processing with polymorphism
+    \item Order management with proper exception handling
+    \item User authentication and authorization
+    \item Inventory management
+    \item Reporting and analytics
+\end{itemize}
+
+\section{Challenge Exercises}
+
+\subsection{Exercise 14.1: Advanced Design Patterns}
+Implement advanced design patterns:
+\begin{itemize}
+    \item Observer pattern for event handling
+    \item Strategy pattern for algorithm selection
+    \item Decorator pattern for dynamic behavior
+    \item Command pattern for undo/redo functionality
+\end{itemize}
+
+\subsection{Exercise 14.2: Performance Optimization}
+Optimize a poorly performing OOP application:
+\begin{itemize}
+    \item Identify performance bottlenecks
+    \item Apply appropriate optimization techniques
+    \item Maintain OOP principles while improving performance
+    \item Measure and validate improvements
+\end{itemize}

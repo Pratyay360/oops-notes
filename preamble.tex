@@ -1,0 +1,170 @@
+% ==================== BASIC PACKAGES ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ==================== PAGE LAYOUT ====================
+\geometry{
+    a4paper,
+    margin=2.5cm,
+    headheight=15pt
+}
+
+% ==================== HEADER AND FOOTER ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==================== CHAPTER AND SECTION FORMATTING ====================
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\color{blue!70!black}}
+{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{blue!60!black}}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries\color{blue!50!black}}
+{\thesubsection}{1em}{}
+
+% ==================== CODE LISTING PACKAGES ====================
+\usepackage{listings}
+\usepackage{xcolor}
+% Use capt-of for \captionof without patching float internals
+\usepackage{capt-of}
+
+% ==================== JAVA CODE STYLE ====================
+\definecolor{javapurple}{rgb}{0.5,0,0.35}
+\definecolor{javagreen}{rgb}{0.25,0.5,0.35}
+\definecolor{javablue}{rgb}{0.25,0.35,0.75}
+\definecolor{javagrey}{rgb}{0.5,0.5,0.5}
+\definecolor{javacomment}{rgb}{0.25,0.35,0.75}
+
+\lstdefinestyle{JavaStyle}{
+    language=Java,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{black},
+    stringstyle=\color{black},
+    commentstyle=\itshape\color{black},
+    % simplify comment handling and avoid extra scanning
+    % morecomment=[s][\color{javagrey}]{/**}{*/},
+    numbers=none,
+    tabsize=4,
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,
+    frame=none,
+    captionpos=b,
+    morekeywords={}
+}
+
+\lstset{style=JavaStyle}
+
+% ==================== DIAGRAM PACKAGES ====================
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds}
+
+% ==================== UML CLASS DIAGRAM STYLES ====================
+\tikzstyle{class} = [rectangle, draw=black, fill=blue!10, 
+    text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
+\tikzstyle{abstractclass} = [rectangle, draw=black, fill=green!10, 
+    text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
+\tikzstyle{interface} = [rectangle, draw=black, fill=yellow!10, 
+    text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\tikzstyle{inheritance} = [arrow, dashed]
+\tikzstyle{composition} = [arrow, diamond]
+
+% ==================== MATH AND SYMBOL PACKAGES ====================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+% ==================== TABLE PACKAGES ====================
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+
+% ==================== BIBLIOGRAPHY ====================
+\usepackage[backend=biber, style=ieee, sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+
+% ==================== INDEX ====================
+\usepackage{imakeidx}
+\makeindex
+
+% ==================== CUSTOM COMMANDS ====================
+% Command for inline Java code
+\newcommand{\javainline}[1]{\texttt{\color{javapurple}#1}}
+
+% Command for important concepts
+\newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
+
+% Command for key terms
+\newcommand{\keyterm}[1]{\textbf{\color{red!70!black}#1}}
+
+% Cross symbol (use amssymb's \checkmark for check marks)
+\newcommand{\xmark}{\ensuremath{\times}}
+
+% ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% ==================== CUSTOM ENVIRONMENTS ====================
+% Environment for notes
+\newenvironment{note}[1][Note]{%
+    \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1]
+}{%
+    \end{tcolorbox}
+}
+
+% Environment for warnings
+\newenvironment{warning}[1][Warning]{%
+    \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1]
+}{%
+    \end{tcolorbox}
+}
+
+% Environment for best practices
+\newenvironment{bestpractice}[1][Best Practice]{%
+    \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1]
+}{%
+    \end{tcolorbox}
+}
+
+% Environment for examples
+\newenvironment{example}[1][Example]{%
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1]
+}{%
+    \end{tcolorbox}
+}
+
+% ==================== HYPERREF SETUP ====================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=green!50!black,
+    urlcolor=red!50!black,
+    bookmarks=true,
+    bookmarksopen=true,
+    bookmarksnumbered=true,
+    pdfstartview=FitH
+}
+
+% ==================== COUNTERS ====================
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% Define a generic 'listing' counter so \captionof{listing}{...} works with non-floating code blocks
+\newcounter{listing}
+\newcommand{\listingname}{Listing}

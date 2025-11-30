@@ -1,0 +1,1797 @@
+\chapter{Best Practices and Common Pitfalls}
+
+\section{Introduction to OOP Best Practices}
+
+Object-Oriented Programming provides powerful tools for software development, but like any paradigm, it requires careful application to avoid common pitfalls. This chapter covers essential best practices and common mistakes that developers encounter when working with OOP concepts.
+
+\subsection{Why Best Practices Matter}
+
+Following best practices in OOP provides:
+\begin{itemize}
+    \item \textbf{Maintainability}: Code that's easier to understand and modify
+    \item \textbf{Reusability}: Components that can be used in different contexts
+    \item \textbf{Testability}: Code that's easier to unit test
+    \item \textbf{Performance}: Efficient use of system resources
+    \item \textbf{Collaboration}: Code that's easier for teams to work with
+\end{itemize}
+
+\begin{example}[Real-World Analogy]
+Think of building construction:
+\begin{itemize}
+    \item \textbf{Best Practices}: Building codes, architectural principles, quality materials
+    \item \textbf{Common Pitfalls}: Poor foundations, weak structures, inefficient layouts
+    \item \textbf{Result}: A building that stands the test of time vs. one that collapses
+\end{itemize}
+Software development follows similar principles.
+\end{example}
+
+\section{Class Design Best Practices}
+
+\subsection{Single Responsibility Principle}
+
+\begin{lstlisting}[language=Java, caption=Good vs. Bad Class Design]
+public class ClassDesignExample {
+    
+    // BAD: Class with multiple responsibilities
+    static class BadEmployeeManager {
+        private List<Employee> employees;
+        
+        public BadEmployeeManager() {
+            this.employees = new ArrayList<>();
+        }
+        
+        // Employee management
+        public void addEmployee(Employee employee) {
+            employees.add(employee);
+        }
+        
+        public void removeEmployee(String id) {
+            employees.removeIf(emp -> emp.getId().equals(id));
+        }
+        
+        public Employee findEmployee(String id) {
+            return employees.stream()
+                         .filter(emp -> emp.getId().equals(id))
+                         .findFirst()
+                         .orElse(null);
+        }
+        
+        // Database operations (different responsibility!)
+        public void saveToDatabase() {
+            // Database connection and save logic
+            System.out.println("Saving to database...");
+        }
+        
+        public void loadFromDatabase() {
+            // Database connection and load logic
+            System.out.println("Loading from database...");
+        }
+        
+        // Report generation (another different responsibility!)
+        public void generateReport() {
+            System.out.println("Generating employee report...");
+            for (Employee emp : employees) {
+                System.out.println(emp.getName() + " - " + emp.getDepartment());
+            }
+        }
+        
+        // Email notifications (yet another responsibility!)
+        public void sendEmailNotification(String message) {
+            System.out.println("Sending email: " + message);
+        }
+    }
+    
+    // GOOD: Classes with single responsibilities
+    
+    // Employee management only
+    static class EmployeeManager {
+        private List<Employee> employees;
+        
+        public EmployeeManager() {
+            this.employees = new ArrayList<>();
+        }
+        
+        public void addEmployee(Employee employee) {
+            validateEmployee(employee);
+            employees.add(employee);
+        }
+        
+        public void removeEmployee(String id) {
+            employees.removeIf(emp -> emp.getId().equals(id));
+        }
+        
+        public Employee findEmployee(String id) {
+            return employees.stream()
+                         .filter(emp -> emp.getId().equals(id))
+                         .findFirst()
+                         .orElse(null);
+        }
+        
+        public List<Employee> getAllEmployees() {
+            return new ArrayList<>(employees); // Return copy
+        }
+        
+        public List<Employee> findByDepartment(String department) {
+            return employees.stream()
+                         .filter(emp -> emp.getDepartment().equals(department))
+                         .collect(Collectors.toList());
+        }
+        
+        private void validateEmployee(Employee employee) {
+            if (employee == null) {
+                throw new IllegalArgumentException("Employee cannot be null");
+            }
+            if (employee.getId() == null || employee.getId().trim().isEmpty()) {
+                throw new IllegalArgumentException("Employee ID cannot be null or empty");
+            }
+            if (employee.getName() == null || employee.getName().trim().isEmpty()) {
+                throw new IllegalArgumentException("Employee name cannot be null or empty");
+            }
+        }
+    }
+    
+    // Database operations only
+    static class EmployeeRepository {
+        public void save(Employee employee) {
+            // Database save logic
+            System.out.println("Saving employee to database: " + employee.getName());
+        }
+        
+        public void saveAll(List<Employee> employees) {
+            System.out.println("Saving " + employees.size() + " employees to database");
+            for (Employee emp : employees) {
+                save(emp);
+            }
+        }
+        
+        public Employee findById(String id) {
+            // Database find logic
+            System.out.println("Finding employee by ID: " + id);
+            return null; // Placeholder
+        }
+        
+        public List<Employee> findAll() {
+            // Database find all logic
+            System.out.println("Finding all employees");
+            return new ArrayList<>(); // Placeholder
+        }
+        
+        public void delete(String id) {
+            // Database delete logic
+            System.out.println("Deleting employee: " + id);
+        }
+    }
+    
+    // Report generation only
+    static class EmployeeReportGenerator {
+        public void generateEmployeeList(List<Employee> employees) {
+            System.out.println("=== Employee List ===");
+            employees.forEach(emp -> 
+                System.out.println(emp.getId() + ": " + emp.getName() + 
+                                  " (" + emp.getDepartment() + ")"));
+            System.out.println("=====================");
+        }
+        
+        public void generateDepartmentReport(List<Employee> employees) {
+            Map<String, List<Employee>> byDept = employees.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment));
+            
+            System.out.println("=== Department Report ===");
+            byDept.forEach((dept, empList) -> {
+                System.out.println(dept + ": " + empList.size() + " employees");
+                empList.forEach(emp -> 
+                    System.out.println("  - " + emp.getName()));
+            });
+            System.out.println("==========================");
+        }
+        
+        public void generateSalaryReport(List<Employee> employees) {
+            System.out.println("=== Salary Report ===");
+            employees.stream()
+                   .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+                   .forEach(emp -> 
+                       System.out.println(emp.getName() + ": $" + 
+                                         String.format("%.2f", emp.getSalary())));
+            System.out.println("=====================");
+        }
+    }
+    
+    // Email notifications only
+    static class EmailNotificationService {
+        public void sendEmployeeWelcome(Employee employee) {
+            String message = String.format("Welcome %s to the company! Your department is %s.", 
+                                          employee.getName(), employee.getDepartment());
+            sendEmail(employee.getEmail(), "Welcome!", message);
+        }
+        
+        public void sendBirthdayWishes(Employee employee) {
+            String message = String.format("Happy Birthday %s! We wish you a wonderful day.", 
+                                          employee.getName());
+            sendEmail(employee.getEmail(), "Happy Birthday!", message);
+        }
+        
+        public void sendDepartmentUpdate(List<Employee> employees, String update) {
+            for (Employee emp : employees) {
+                sendEmail(emp.getEmail(), "Department Update", update);
+            }
+        }
+        
+        private void sendEmail(String to, String subject, String message) {
+            System.out.println("Email sent to: " + to);
+            System.out.println("Subject: " + subject);
+            System.out.println("Message: " + message);
+            System.out.println("---");
+        }
+    }
+    
+    // Employee class
+    static class Employee {
+        private String id;
+        private String name;
+        private String department;
+        private double salary;
+        private String email;
+        
+        public Employee(String id, String name, String department, double salary, String email) {
+            this.id = id;
+            this.name = name;
+            this.department = department;
+            this.salary = salary;
+            this.email = email;
+        }
+        
+        // Getters
+        public String getId() { return id; }
+        public String getName() { return name; }
+        public String getDepartment() { return department; }
+        public double getSalary() { return salary; }
+        public String getEmail() { return email; }
+        
+        // Setters with validation
+        public void setDepartment(String department) {
+            if (department == null || department.trim().isEmpty()) {
+                throw new IllegalArgumentException("Department cannot be null or empty");
+            }
+            this.department = department;
+        }
+        
+        public void setSalary(double salary) {
+            if (salary < 0) {
+                throw new IllegalArgumentException("Salary cannot be negative");
+            }
+            this.salary = salary;
+        }
+    }
+    
+    public static void demonstrateClassDesign() {
+        System.out.println("=== BAD Design Example ===");
+        BadEmployeeManager badManager = new BadEmployeeManager();
+        badManager.addEmployee(new Employee("1", "Alice", "Engineering", 75000, "alice@company.com"));
+        badManager.addEmployee(new Employee("2", "Bob", "Marketing", 65000, "bob@company.com"));
+        
+        badManager.generateReport();
+        badManager.sendEmailNotification("Welcome to the company!");
+        badManager.saveToDatabase();
+        
+        System.out.println("\n=== GOOD Design Example ===");
+        EmployeeManager goodManager = new EmployeeManager();
+        EmployeeRepository repository = new EmployeeRepository();
+        EmployeeReportGenerator reportGenerator = new EmployeeReportGenerator();
+        EmailNotificationService emailService = new EmailNotificationService();
+        
+        Employee alice = new Employee("1", "Alice", "Engineering", 75000, "alice@company.com");
+        Employee bob = new Employee("2", "Bob", "Marketing", 65000, "bob@company.com");
+        
+        goodManager.addEmployee(alice);
+        goodManager.addEmployee(bob);
+        
+        // Each class does its job
+        repository.saveAll(goodManager.getAllEmployees());
+        reportGenerator.generateEmployeeList(goodManager.getAllEmployees());
+        emailService.sendEmployeeWelcome(alice);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateClassDesign();
+    }
+}
+\end{lstlisting}
+
+\subsection{Encapsulation Best Practices}
+
+\begin{lstlisting}[language=Java, caption=Encapsulation Best Practices]
+import java.util.*;
+
+public class EncapsulationBestPractices {
+    
+    // BAD: Exposing internal state
+    static class BadBankAccount {
+        public double balance; // Public field - no control
+        public String accountNumber; // Public field - no validation
+        public List<String> transactions; // Public mutable list
+        
+        public BadBankAccount(String accountNumber, double initialBalance) {
+            this.accountNumber = accountNumber;
+            this.balance = initialBalance;
+            this.transactions = new ArrayList<>();
+        }
+        
+        // No validation in methods
+        public void deposit(double amount) {
+            balance += amount;
+            transactions.add("Deposit: " + amount);
+        }
+        
+        public void withdraw(double amount) {
+            balance -= amount; // Can go negative!
+            transactions.add("Withdraw: " + amount);
+        }
+    }
+    
+    // GOOD: Proper encapsulation
+    static class GoodBankAccount {
+        private final String accountNumber; // Immutable
+        private double balance;
+        private final List<String> transactions;
+        
+        public GoodBankAccount(String accountNumber, double initialBalance) {
+            validateAccountNumber(accountNumber);
+            validateInitialBalance(initialBalance);
+            
+            this.accountNumber = accountNumber;
+            this.balance = initialBalance;
+            this.transactions = new ArrayList<>();
+            
+            if (initialBalance > 0) {
+                transactions.add("Initial deposit: " + initialBalance);
+            }
+        }
+        
+        // Controlled access to balance
+        public double getBalance() {
+            return balance; // Return primitive - safe
+        }
+        
+        // Controlled access to account number
+        public String getAccountNumber() {
+            return accountNumber; // Return immutable - safe
+        }
+        
+        // Return copy of transactions to prevent external modification
+        public List<String> getTransactions() {
+            return new ArrayList<>(transactions);
+        }
+        
+        // Get recent transactions (limited exposure)
+        public List<String> getRecentTransactions(int count) {
+            int size = transactions.size();
+            int fromIndex = Math.max(0, size - count);
+            return new ArrayList<>(transactions.subList(fromIndex, size));
+        }
+        
+        // Proper validation in deposit
+        public void deposit(double amount) {
+            validateDepositAmount(amount);
+            balance += amount;
+            transactions.add("Deposit: " + amount);
+        }
+        
+        // Proper validation in withdrawal
+        public boolean withdraw(double amount) {
+            validateWithdrawalAmount(amount);
+            
+            if (amount > balance) {
+                return false; // Insufficient funds
+            }
+            
+            balance -= amount;
+            transactions.add("Withdraw: " + amount);
+            return true;
+        }
+        
+        // Transfer with proper validation
+        public boolean transfer(GoodBankAccount targetAccount, double amount) {
+            if (targetAccount == null) {
+                throw new IllegalArgumentException("Target account cannot be null");
+            }
+            
+            if (this.withdraw(amount)) {
+                targetAccount.deposit(amount);
+                transactions.add("Transfer to " + targetAccount.accountNumber + ": " + amount);
+                return true;
+            }
+            
+            return false;
+        }
+        
+        // Private validation methods
+        private void validateAccountNumber(String accountNumber) {
+            if (accountNumber == null || accountNumber.trim().isEmpty()) {
+                throw new IllegalArgumentException("Account number cannot be null or empty");
+            }
+            if (accountNumber.length() < 8) {
+                throw new IllegalArgumentException("Account number must be at least 8 characters");
+            }
+        }
+        
+        private void validateInitialBalance(double initialBalance) {
+            if (initialBalance < 0) {
+                throw new IllegalArgumentException("Initial balance cannot be negative");
+            }
+        }
+        
+        private void validateDepositAmount(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Deposit amount must be positive");
+            }
+        }
+        
+        private void validateWithdrawalAmount(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Withdrawal amount must be positive");
+            }
+        }
+        
+        @Override
+        public String toString() {
+            return String.format("BankAccount{accountNumber='%s', balance=$%.2f}", 
+                               accountNumber, balance);
+        }
+    }
+    
+    // BAD: Exposing internal collection
+    static class BadStudentRegistry {
+        public Map<String, List<Integer>> studentGrades; // Public mutable map
+        
+        public BadStudentRegistry() {
+            this.studentGrades = new HashMap<>();
+        }
+        
+        public void addStudent(String studentId) {
+            studentGrades.put(studentId, new ArrayList<>());
+        }
+        
+        public void addGrade(String studentId, int grade) {
+            if (studentGrades.containsKey(studentId)) {
+                studentGrades.get(studentId).add(grade);
+            }
+        }
+    }
+    
+    // GOOD: Protecting internal collections
+    static class GoodStudentRegistry {
+        private final Map<String, List<Integer>> studentGrades;
+        
+        public GoodStudentRegistry() {
+            this.studentGrades = new HashMap<>();
+        }
+        
+        public void addStudent(String studentId) {
+            validateStudentId(studentId);
+            studentGrades.put(studentId, new ArrayList<>());
+        }
+        
+        public void addGrade(String studentId, int grade) {
+            validateStudentId(studentId);
+            validateGrade(grade);
+            
+            if (!studentGrades.containsKey(studentId)) {
+                addStudent(studentId);
+            }
+            
+            studentGrades.get(studentId).add(grade);
+        }
+        
+        // Return copy of grades
+        public List<Integer> getStudentGrades(String studentId) {
+            List<Integer> grades = studentGrades.get(studentId);
+            return grades != null ? new ArrayList<>(grades) : new ArrayList<>();
+        }
+        
+        // Return copy of all grades
+        public Map<String, List<Integer>> getAllGrades() {
+            Map<String, List<Integer>> copy = new HashMap<>();
+            studentGrades.forEach((id, grades) -> copy.put(id, new ArrayList<>(grades)));
+            return copy;
+        }
+        
+        // Provide safe operations instead of exposing internal state
+        public double getStudentAverage(String studentId) {
+            List<Integer> grades = studentGrades.get(studentId);
+            if (grades == null || grades.isEmpty()) {
+                return 0.0;
+            }
+            
+            return grades.stream()
+                       .mapToInt(Integer::intValue)
+                       .average()
+                       .orElse(0.0);
+        }
+        
+        public List<String> getTopStudents(int count) {
+            return studentGrades.entrySet().stream()
+                             .sorted((e1, e2) -> Double.compare(
+                                 getStudentAverage(e2.getKey()), 
+                                 getStudentAverage(e1.getKey())))
+                             .limit(count)
+                             .map(Map.Entry::getKey)
+                             .collect(Collectors.toList());
+        }
+        
+        private void validateStudentId(String studentId) {
+            if (studentId == null || studentId.trim().isEmpty()) {
+                throw new IllegalArgumentException("Student ID cannot be null or empty");
+            }
+        }
+        
+        private void validateGrade(int grade) {
+            if (grade < 0 || grade > 100) {
+                throw new IllegalArgumentException("Grade must be between 0 and 100");
+            }
+        }
+    }
+    
+    public static void demonstrateEncapsulation() {
+        System.out.println("=== BAD Encapsulation Example ===");
+        BadBankAccount badAccount = new BadBankAccount("12345678", 1000.0);
+        
+        // Direct access to internal state - dangerous!
+        badAccount.balance = -5000.0; // Negative balance!
+        badAccount.accountNumber = ""; // Invalid account number!
+        badAccount.transactions.clear(); // Remove all transaction history!
+        
+        System.out.println("Bad account balance: " + badAccount.balance);
+        System.out.println("Bad account number: '" + badAccount.accountNumber + "'");
+        
+        BadStudentRegistry badRegistry = new BadStudentRegistry();
+        badRegistry.addStudent("S001");
+        badRegistry.addGrade("S001", 85);
+        badRegistry.addGrade("S001", 92);
+        
+        // Direct access to internal collection - dangerous!
+        badRegistry.studentGrades.get("S001").add(150); // Invalid grade!
+        badRegistry.studentGrades.clear(); // Remove all students!
+        
+        System.out.println("Bad registry size: " + badRegistry.studentGrades.size());
+        
+        System.out.println("\n=== GOOD Encapsulation Example ===");
+        GoodBankAccount goodAccount = new GoodBankAccount("12345678", 1000.0);
+        
+        // Proper encapsulation - safe operations
+        goodAccount.deposit(500.0);
+        boolean withdrawn = goodAccount.withdraw(200.0);
+        System.out.println("Withdrawal successful: " + withdrawn);
+        
+        // Try invalid operations
+        try {
+            goodAccount.deposit(-100.0); // Will throw exception
+        } catch (IllegalArgumentException e) {
+            System.out.println("Caught expected exception: " + e.getMessage());
+        }
+        
+        boolean invalidWithdrawal = goodAccount.withdraw(2000.0); // Insufficient funds
+        System.out.println("Invalid withdrawal successful: " + invalidWithdrawal);
+        
+        System.out.println("Good account: " + goodAccount);
+        System.out.println("Recent transactions: " + goodAccount.getRecentTransactions(3));
+        
+        GoodStudentRegistry goodRegistry = new GoodStudentRegistry();
+        goodRegistry.addStudent("S001");
+        goodRegistry.addGrade("S001", 85);
+        goodRegistry.addGrade("S001", 92);
+        goodRegistry.addStudent("S002");
+        goodRegistry.addGrade("S002", 78);
+        goodRegistry.addGrade("S002", 88);
+        goodRegistry.addGrade("S002", 95);
+        
+        // Safe operations
+        System.out.println("S001 average: " + String.format("%.2f", goodRegistry.getStudentAverage("S001")));
+        System.out.println("S002 average: " + String.format("%.2f", goodRegistry.getStudentAverage("S002")));
+        
+        List<String> topStudents = goodRegistry.getTopStudents(2);
+        System.out.println("Top students: " + topStudents);
+        
+        // Try invalid operations
+        try {
+            goodRegistry.addGrade("S001", 150); // Will throw exception
+        } catch (IllegalArgumentException e) {
+            System.out.println("Caught expected exception: " + e.getMessage());
+        }
+    }
+    
+    public static void main(String[] args) {
+        demonstrateEncapsulation();
+    }
+}
+\end{lstlisting}
+
+\section{Inheritance Best Practices}
+
+\subsection{Proper Inheritance Design}
+
+\begin{lstlisting}[language=Java, caption=Inheritance Best Practices]
+import java.util.*;
+
+public class InheritanceBestPractices {
+    
+    // BAD: Inheritance for code reuse when composition would be better
+    static class BadArrayList extends ArrayList<String> {
+        private int addCount = 0;
+        
+        @Override
+        public boolean add(String e) {
+            addCount++;
+            return super.add(e);
+        }
+        
+        @Override
+        public void add(int index, String element) {
+            addCount++;
+            super.add(index, element);
+        }
+        
+        public int getAddCount() {
+            return addCount;
+        }
+        
+        // Problem: Other methods like addAll also call add internally
+        // This breaks the counting mechanism
+    }
+    
+    // GOOD: Composition over inheritance
+    static class GoodListCounter {
+        private final List<String> list;
+        private int addCount = 0;
+        
+        public GoodListCounter() {
+            this.list = new ArrayList<>();
+        }
+        
+        public boolean add(String e) {
+            addCount++;
+            return list.add(e);
+        }
+        
+        public void add(int index, String element) {
+            addCount++;
+            list.add(index, element);
+        }
+        
+        public boolean addAll(Collection<? extends String> c) {
+            addCount += c.size();
+            return list.addAll(c);
+        }
+        
+        public int getAddCount() {
+            return addCount;
+        }
+        
+        // Delegate other methods as needed
+        public int size() {
+            return list.size();
+        }
+        
+        public String get(int index) {
+            return list.get(index);
+        }
+        
+        public boolean remove(Object o) {
+            return list.remove(o);
+        }
+        
+        public List<String> getUnmodifiableList() {
+            return Collections.unmodifiableList(list);
+        }
+    }
+    
+    // BAD: Fragile base class problem
+    static class BadBaseClass {
+        public void process() {
+            setup();
+            doWork();
+            cleanup();
+        }
+        
+        protected void setup() {
+            System.out.println("Base setup");
+        }
+        
+        protected void doWork() {
+            System.out.println("Base work");
+        }
+        
+        protected void cleanup() {
+            System.out.println("Base cleanup");
+        }
+    }
+    
+    static class BadDerivedClass extends BadBaseClass {
+        @Override
+        protected void setup() {
+            System.out.println("Derived setup");
+            super.setup(); // If forgotten, breaks the process
+        }
+        
+        @Override
+        protected void doWork() {
+            System.out.println("Derived work");
+            // Forgot to call super.doWork()
+        }
+        
+        @Override
+        protected void cleanup() {
+            System.out.println("Derived cleanup");
+            super.cleanup(); // If forgotten, breaks the process
+        }
+    }
+    
+    // GOOD: Template Method Pattern
+    static abstract class GoodBaseClass {
+        public final void process() { // Final to prevent breaking the algorithm
+            setup();
+            doWork();
+            cleanup();
+        }
+        
+        private void setup() {
+            System.out.println("Base setup");
+            additionalSetup(); // Hook for subclasses
+        }
+        
+        protected void additionalSetup() {
+            // Default implementation - can be overridden
+        }
+        
+        protected abstract void doWork(); // Must be implemented
+        
+        private void cleanup() {
+            System.out.println("Base cleanup");
+            additionalCleanup(); // Hook for subclasses
+        }
+        
+        protected void additionalCleanup() {
+            // Default implementation - can be overridden
+        }
+    }
+    
+    static class GoodDerivedClass extends GoodBaseClass {
+        @Override
+        protected void additionalSetup() {
+            System.out.println("Derived additional setup");
+        }
+        
+        @Override
+        protected void doWork() {
+            System.out.println("Derived work");
+        }
+        
+        @Override
+        protected void additionalCleanup() {
+            System.out.println("Derived additional cleanup");
+        }
+    }
+    
+    // BAD: Violating Liskov Substitution Principle
+    static class BadRectangle {
+        protected double width;
+        protected double height;
+        
+        public BadRectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        public void setWidth(double width) {
+            this.width = width;
+        }
+        
+        public void setHeight(double height) {
+            this.height = height;
+        }
+        
+        public double getWidth() {
+            return width;
+        }
+        
+        public double getHeight() {
+            return height;
+        }
+        
+        public double getArea() {
+            return width * height;
+        }
+    }
+    
+    static class BadSquare extends BadRectangle {
+        public BadSquare(double side) {
+            super(side, side);
+        }
+        
+        @Override
+        public void setWidth(double width) {
+            super.setWidth(width);
+            super.setHeight(width); // Maintain square property
+        }
+        
+        @Override
+        public void setHeight(double height) {
+            super.setHeight(height);
+            super.setWidth(height); // Maintain square property
+        }
+        
+        // Problem: Breaks LSP - a Square is not a proper Rectangle
+        // Setting width affects height, which violates Rectangle's contract
+    }
+    
+    // GOOD: Proper inheritance hierarchy
+    static abstract class GoodShape {
+        public abstract double getArea();
+        public abstract double getPerimeter();
+        
+        public void printInfo() {
+            System.out.println(String.format("Area: %.2f, Perimeter: %.2f", 
+                                             getArea(), getPerimeter()));
+        }
+    }
+    
+    static class GoodRectangle extends GoodShape {
+        protected double width;
+        protected double height;
+        
+        public GoodRectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        public void setWidth(double width) {
+            this.width = width;
+        }
+        
+        public void setHeight(double height) {
+            this.height = height;
+        }
+        
+        public double getWidth() {
+            return width;
+        }
+        
+        public double getHeight() {
+            return height;
+        }
+        
+        @Override
+        public double getArea() {
+            return width * height;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * (width + height);
+        }
+    }
+    
+    static class GoodSquare extends GoodShape {
+        private double side;
+        
+        public GoodSquare(double side) {
+            this.side = side;
+        }
+        
+        public void setSide(double side) {
+            this.side = side;
+        }
+        
+        public double getSide() {
+            return side;
+        }
+        
+        @Override
+        public double getArea() {
+            return side * side;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 4 * side;
+        }
+    }
+    
+    public static void demonstrateInheritance() {
+        System.out.println("=== BAD Inheritance Examples ===");
+        
+        // BadArrayList problem
+        BadArrayList badList = new BadArrayList();
+        badList.add("A");
+        badList.add("B");
+        badList.addAll(Arrays.asList("C", "D", "E"));
+        
+        System.out.println("BadArrayList add count: " + badList.getAddCount());
+        System.out.println("BadArrayList size: " + badList.size());
+        System.out.println("Problem: addCount doesn't match actual additions!");
+        
+        // Fragile base class problem
+        System.out.println("\nFragile base class:");
+        BadBaseClass base = new BadBaseClass();
+        base.process();
+        
+        BadDerivedClass derived = new BadDerivedClass();
+        derived.process();
+        
+        // LSP violation
+        System.out.println("\nLSP violation:");
+        BadRectangle rectangle = new BadRectangle(5.0, 3.0);
+        rectangle.setWidth(4.0);
+        System.out.println("Rectangle area after width change: " + rectangle.getArea());
+        
+        BadRectangle square = new BadSquare(5.0);
+        square.setWidth(4.0); // This also changes height!
+        System.out.println("Square area after width change: " + square.getArea());
+        System.out.println("Square height: " + square.getHeight()); // Unexpected!
+        
+        System.out.println("\n=== GOOD Inheritance Examples ===");
+        
+        // Good composition
+        GoodListCounter goodList = new GoodListCounter();
+        goodList.add("A");
+        goodList.add("B");
+        goodList.addAll(Arrays.asList("C", "D", "E"));
+        
+        System.out.println("GoodListCounter add count: " + goodList.getAddCount());
+        System.out.println("GoodListCounter size: " + goodList.size());
+        System.out.println("Correct: addCount matches actual additions!");
+        
+        // Template method pattern
+        System.out.println("\nTemplate method pattern:");
+        GoodBaseClass goodBase = new GoodDerivedClass();
+        goodBase.process();
+        
+        // Proper inheritance hierarchy
+        System.out.println("\nProper inheritance hierarchy:");
+        List<GoodShape> shapes = Arrays.asList(
+            new GoodRectangle(5.0, 3.0),
+            new GoodSquare(5.0),
+            new GoodRectangle(2.0, 8.0)
+        );
+        
+        for (GoodShape shape : shapes) {
+            shape.printInfo();
+        }
+    }
+    
+    public static void main(String[] args) {
+        demonstrateInheritance();
+    }
+}
+\end{lstlisting}
+
+\section{Common OOP Pitfalls}
+
+\subsection{Over-Engineering}
+
+\begin{lstlisting}[language=Java, caption=Over-Engineering Pitfalls]
+import java.util.*;
+
+public class OverEngineeringPitfalls {
+    
+    // BAD: Over-engineered simple task
+    interface MessageSender {
+        void send(String message);
+    }
+    
+    interface MessageValidator {
+        boolean validate(String message);
+    }
+    
+    interface MessageFormatter {
+        String format(String message);
+    }
+    
+    interface MessageLogger {
+        void log(String message);
+    }
+    
+    class EmailMessageSender implements MessageSender {
+        public void send(String message) {
+            System.out.println("Email: " + message);
+        }
+    }
+    
+    class SimpleMessageValidator implements MessageValidator {
+        public boolean validate(String message) {
+            return message != null && !message.trim().isEmpty();
+        }
+    }
+    
+    class PrefixMessageFormatter implements MessageFormatter {
+        public String format(String message) {
+            return "PREFIX: " + message;
+        }
+    }
+    
+    class ConsoleMessageLogger implements MessageLogger {
+        public void log(String message) {
+            System.out.println("LOG: " + message);
+        }
+    }
+    
+    class OverEngineeredMessageService {
+        private final MessageSender sender;
+        private final MessageValidator validator;
+        private final MessageFormatter formatter;
+        private final MessageLogger logger;
+        
+        public OverEngineeredMessageService(MessageSender sender, MessageValidator validator, 
+                                          MessageFormatter formatter, MessageLogger logger) {
+            this.sender = sender;
+            this.validator = validator;
+            this.formatter = formatter;
+            this.logger = logger;
+        }
+        
+        public void sendMessage(String message) {
+            logger.log("Sending message: " + message);
+            
+            if (!validator.validate(message)) {
+                logger.log("Message validation failed");
+                return;
+            }
+            
+            String formattedMessage = formatter.format(message);
+            sender.send(formattedMessage);
+            logger.log("Message sent successfully");
+        }
+    }
+    
+    // GOOD: Simple, appropriate solution
+    class SimpleMessageService {
+        public void sendMessage(String message) {
+            if (message == null || message.trim().isEmpty()) {
+                System.out.println("Cannot send empty message");
+                return;
+            }
+            
+            System.out.println("Message: " + message);
+        }
+    }
+    
+    // BAD: Unnecessary abstraction
+    abstract class AbstractDataProcessor<T> {
+        public final void processData(List<T> data) {
+            validateData(data);
+            List<T> processedData = transformData(data);
+            saveData(processedData);
+        }
+        
+        protected abstract void validateData(List<T> data);
+        protected abstract List<T> transformData(List<T> data);
+        protected abstract void saveData(List<T> data);
+    }
+    
+    class StringDataProcessor extends AbstractDataProcessor<String> {
+        protected void validateData(List<String> data) {
+            if (data == null) throw new IllegalArgumentException("Data cannot be null");
+        }
+        
+        protected List<String> transformData(List<String> data) {
+            return data.stream().map(String::toUpperCase).collect(Collectors.toList());
+        }
+        
+        protected void saveData(List<String> data) {
+            System.out.println("Saving: " + data);
+        }
+    }
+    
+    // GOOD: Simple, direct solution
+    class SimpleDataProcessor {
+        public void processStrings(List<String> data) {
+            if (data == null) {
+                throw new IllegalArgumentException("Data cannot be null");
+            }
+            
+            List<String> processedData = data.stream()
+                                            .map(String::toUpperCase)
+                                            .collect(Collectors.toList());
+            
+            System.out.println("Saving: " + processedData);
+        }
+    }
+    
+    // BAD: Premature optimization
+    class OptimizedCalculator {
+        private static final int CACHE_SIZE = 1000;
+        private final Map<String, Double> cache = new HashMap<>();
+        private int cacheHits = 0;
+        private int cacheMisses = 0;
+        
+        public double calculate(double a, double b, String operation) {
+            String key = a + "," + b + "," + operation;
+            
+            if (cache.containsKey(key)) {
+                cacheHits++;
+                return cache.get(key);
+            }
+            
+            cacheMisses++;
+            double result = performCalculation(a, b, operation);
+            
+            if (cache.size() < CACHE_SIZE) {
+                cache.put(key, result);
+            }
+            
+            return result;
+        }
+        
+        private double performCalculation(double a, double b, String operation) {
+            switch (operation) {
+                case "add": return a + b;
+                case "subtract": return a - b;
+                case "multiply": return a * b;
+                case "divide": return b != 0 ? a / b : 0;
+                default: throw new IllegalArgumentException("Unknown operation");
+            }
+        }
+        
+        public void printCacheStats() {
+            System.out.println("Cache hits: " + cacheHits);
+            System.out.println("Cache misses: " + cacheMisses);
+            System.out.println("Hit ratio: " + (cacheHits * 100.0 / (cacheHits + cacheMisses)) + "%");
+        }
+    }
+    
+    // GOOD: Simple, readable solution
+    class SimpleCalculator {
+        public double add(double a, double b) {
+            return a + b;
+        }
+        
+        public double subtract(double a, double b) {
+            return a - b;
+        }
+        
+        public double multiply(double a, double b) {
+            return a * b;
+        }
+        
+        public double divide(double a, double b) {
+            if (b == 0) {
+                throw new IllegalArgumentException("Cannot divide by zero");
+            }
+            return a / b;
+        }
+    }
+    
+    public static void demonstrateOverEngineering() {
+        System.out.println("=== Over-Engineering Examples ===");
+        
+        // Over-engineered message service
+        System.out.println("Over-engineered message service:");
+        OverEngineeredMessageService overEngineered = new OverEngineeredMessageService(
+            new EmailMessageSender(),
+            new SimpleMessageValidator(),
+            new PrefixMessageFormatter(),
+            new ConsoleMessageLogger()
+        );
+        overEngineered.sendMessage("Hello World");
+        
+        // Simple message service
+        System.out.println("\nSimple message service:");
+        SimpleMessageService simple = new SimpleMessageService();
+        simple.sendMessage("Hello World");
+        
+        // Over-engineered data processor
+        System.out.println("\nOver-engineered data processor:");
+        AbstractDataProcessor<String> overProcessor = new StringDataProcessor();
+        overProcessor.processData(Arrays.asList("hello", "world", "test"));
+        
+        // Simple data processor
+        System.out.println("\nSimple data processor:");
+        SimpleDataProcessor simpleProcessor = new SimpleDataProcessor();
+        simpleProcessor.processStrings(Arrays.asList("hello", "world", "test"));
+        
+        // Premature optimization
+        System.out.println("\nPremature optimization:");
+        OptimizedCalculator optimizedCalc = new OptimizedCalculator();
+        
+        // Use the calculator many times to see cache effect
+        for (int i = 0; i < 10; i++) {
+            optimizedCalc.calculate(5.0, 3.0, "add");
+            optimizedCalc.calculate(5.0, 3.0, "add"); // Same calculation - cache hit
+        }
+        
+        optimizedCalc.printCacheStats();
+        
+        // Simple calculator
+        System.out.println("\nSimple calculator:");
+        SimpleCalculator simpleCalc = new SimpleCalculator();
+        System.out.println("5 + 3 = " + simpleCalc.add(5.0, 3.0));
+        System.out.println("5 - 3 = " + simpleCalc.subtract(5.0, 3.0));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateOverEngineering();
+    }
+}
+\end{lstlisting}
+
+\section{Performance Considerations}
+
+\subsection{Memory and Performance Best Practices}
+
+\begin{lstlisting}[language=Java, caption=Performance Best Practices]
+import java.util.*;
+
+public class PerformanceBestPractices {
+    
+    // BAD: Creating unnecessary objects
+    static class BadObjectCreation {
+        public String processString(String input) {
+            String result = "";
+            for (int i = 0; i < input.length(); i++) {
+                result += input.charAt(i); // Creates new String object each iteration
+            }
+            return result;
+        }
+        
+        public List<String> processData(List<String> data) {
+            List<String> result = new ArrayList<>();
+            for (String item : data) {
+                String processed = item.toUpperCase().trim().replace(" ", "_");
+                result.add(processed);
+            }
+            return result;
+        }
+    }
+    
+    // GOOD: Efficient object creation
+    static class GoodObjectCreation {
+        public String processString(String input) {
+            StringBuilder sb = new StringBuilder(input.length());
+            for (int i = 0; i < input.length(); i++) {
+                sb.append(input.charAt(i));
+            }
+            return sb.toString();
+        }
+        
+        public List<String> processData(List<String> data) {
+            List<String> result = new ArrayList<>(data.size()); // Pre-size
+            for (String item : data) {
+                String processed = item.toUpperCase().trim().replace(" ", "_");
+                result.add(processed);
+            }
+            return result;
+        }
+    }
+    
+    // BAD: Inefficient collection usage
+    static class BadCollectionUsage {
+        public boolean containsElement(List<String> list, String element) {
+            return list.contains(element); // O(n) for ArrayList
+        }
+        
+        public void removeDuplicates(List<String> list) {
+            for (int i = 0; i < list.size(); i++) {
+                for (int j = i + 1; j < list.size(); j++) {
+                    if (list.get(i).equals(list.get(j))) {
+                        list.remove(j);
+                        j--; // Adjust index after removal
+                    }
+                }
+            }
+        }
+        
+        public Map<String, Integer> countWords(String text) {
+            Map<String, Integer> wordCount = new HashMap<>();
+            String[] words = text.split("\\s+");
+            
+            for (String word : words) {
+                if (wordCount.containsKey(word)) {
+                    wordCount.put(word, wordCount.get(word) + 1);
+                } else {
+                    wordCount.put(word, 1);
+                }
+            }
+            
+            return wordCount;
+        }
+    }
+    
+    // GOOD: Efficient collection usage
+    static class GoodCollectionUsage {
+        public boolean containsElement(Set<String> set, String element) {
+            return set.contains(element); // O(1) for HashSet
+        }
+        
+        public List<String> removeDuplicates(List<String> list) {
+            return new ArrayList<>(new LinkedHashSet<>(list)); // Preserves order, removes duplicates
+        }
+        
+        public Map<String, Integer> countWords(String text) {
+            Map<String, Integer> wordCount = new HashMap<>();
+            String[] words = text.split("\\s+");
+            
+            for (String word : words) {
+                wordCount.merge(word, 1, Integer::sum); // Efficient merge operation
+            }
+            
+            return wordCount;
+        }
+    }
+    
+    // BAD: Memory leaks
+    static class BadMemoryManagement {
+        private static List<Object> staticList = new ArrayList<>(); // Static reference
+        
+        public void addToStaticList(Object obj) {
+            staticList.add(obj); // Objects never garbage collected
+        }
+        
+        public List<Object> createLeakyList() {
+            List<Object> list = new ArrayList<>();
+            // Add large objects but never clear the list
+            for (int i = 0; i < 10000; i++) {
+                list.add(new byte[1024 * 1024]); // 1MB each
+            }
+            return list; // List keeps references to all objects
+        }
+        
+        // Inner class holding reference to outer class
+        class InnerClass {
+            private final Object largeObject = new byte[1024 * 1024]; // 1MB
+        }
+        
+        public InnerClass createInnerClass() {
+            return new InnerClass(); // Holds reference to outer instance
+        }
+    }
+    
+    // GOOD: Proper memory management
+    static class GoodMemoryManagement {
+        public List<Object> createEfficientList() {
+            List<Object> list = new ArrayList<>();
+            // Use weak references if appropriate
+            for (int i = 0; i < 100; i++) { // Smaller number
+                list.add(new byte[1024]); // Smaller objects
+            }
+            return list;
+        }
+        
+        // Static inner class - doesn't hold reference to outer class
+        static class StaticInnerClass {
+            private final Object largeObject = new byte[1024 * 1024]; // 1MB
+        }
+        
+        public StaticInnerClass createStaticInnerClass() {
+            return new StaticInnerClass(); // No reference to outer instance
+        }
+        
+        // Proper cleanup
+        public void processAndCleanup(List<Object> data) {
+            try {
+                // Process data
+                for (Object obj : data) {
+                    // Do something with obj
+                }
+            } finally {
+                // Clear references when done
+                data.clear();
+            }
+        }
+    }
+    
+    // BAD: Inefficient string operations
+    static class BadStringOperations {
+        public String concatenateStrings(List<String> strings) {
+            String result = "";
+            for (String str : strings) {
+                result += str + ","; // Creates new String each time
+            }
+            return result;
+        }
+        
+        public String formatMessage(String template, Object... args) {
+            String result = template;
+            for (int i = 0; i < args.length; i++) {
+                result = result.replace("{" + i + "}", args[i].toString());
+            }
+            return result;
+        }
+    }
+    
+    // GOOD: Efficient string operations
+    static class GoodStringOperations {
+        public String concatenateStrings(List<String> strings) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < strings.size(); i++) {
+                if (i > 0) sb.append(",");
+                sb.append(strings.get(i));
+            }
+            return sb.toString();
+        }
+        
+        public String formatMessage(String template, Object... args) {
+            return String.format(template.replace("{", "%s").replace("}", ""), args);
+        }
+        
+        // For complex string building, consider using StringJoiner
+        public String joinWithDelimiter(List<String> strings, String delimiter) {
+            StringJoiner joiner = new StringJoiner(delimiter);
+            strings.forEach(joiner::add);
+            return joiner.toString();
+        }
+    }
+    
+    public static void demonstratePerformance() {
+        List<String> testData = Arrays.asList("hello", "world", "test", "data", "performance");
+        
+        System.out.println("=== Performance Examples ===");
+        
+        // Object creation
+        BadObjectCreation badCreator = new BadObjectCreation();
+        GoodObjectCreation goodCreator = new GoodObjectCreation();
+        
+        long start = System.nanoTime();
+        String badResult = badCreator.processString("Hello World Performance Test");
+        long badTime = System.nanoTime() - start;
+        
+        start = System.nanoTime();
+        String goodResult = goodCreator.processString("Hello World Performance Test");
+        long goodTime = System.nanoTime() - start;
+        
+        System.out.println("Bad string processing time: " + badTime + " ns");
+        System.out.println("Good string processing time: " + goodTime + " ns");
+        System.out.println("Improvement: " + (badTime / goodTime) + "x faster");
+        
+        // Collection usage
+        BadCollectionUsage badCollections = new BadCollectionUsage();
+        GoodCollectionUsage goodCollections = new GoodCollectionUsage();
+        
+        List<String> testList = new ArrayList<>();
+        for (int i = 0; i < 1000; i++) {
+            testList.add("item" + i);
+        }
+        
+        Set<String> testSet = new HashSet<>(testList);
+        
+        start = System.nanoTime();
+        boolean badContains = badCollections.containsElement(testList, "item500");
+        badTime = System.nanoTime() - start;
+        
+        start = System.nanoTime();
+        boolean goodContains = goodCollections.containsElement(testSet, "item500");
+        goodTime = System.nanoTime() - start;
+        
+        System.out.println("\nBad contains check time: " + badTime + " ns");
+        System.out.println("Good contains check time: " + goodTime + " ns");
+        System.out.println("Improvement: " + (badTime / goodTime) + "x faster");
+        
+        // String operations
+        BadStringOperations badStrings = new BadStringOperations();
+        GoodStringOperations goodStrings = new GoodStringOperations();
+        
+        start = System.nanoTime();
+        String badConcat = badStrings.concatenateStrings(testData);
+        badTime = System.nanoTime() - start;
+        
+        start = System.nanoTime();
+        String goodConcat = goodStrings.concatenateStrings(testData);
+        goodTime = System.nanoTime() - start;
+        
+        System.out.println("\nBad concatenation time: " + badTime + " ns");
+        System.out.println("Good concatenation time: " + goodTime + " ns");
+        System.out.println("Improvement: " + (badTime / goodTime) + "x faster");
+    }
+    
+    public static void main(String[] args) {
+        demonstratePerformance();
+    }
+}
+\end{lstlisting}
+
+\section{Code Quality and Maintainability}
+
+\subsection{Writing Clean, Maintainable Code}
+
+\begin{lstlisting}[language=Java, caption=Code Quality Best Practices]
+import java.util.*;
+
+public class CodeQualityBestPractices {
+    
+    // BAD: Poor naming, long method, no comments
+    static class BadCode {
+        public List<String> proc(List<String> d, String t) {
+            List<String> r = new ArrayList<>();
+            for (String s : d) {
+                if (s.length() > 3 && s.contains(t)) {
+                    r.add(s.toUpperCase());
+                }
+            }
+            return r;
+        }
+    }
+    
+    // GOOD: Clear naming, well-documented, single responsibility
+    static class GoodCode {
+        /**
+         * Filters strings that contain the target text and have minimum length,
+         * then converts them to uppercase.
+         * 
+         * @param dataList List of strings to process
+         * @param targetText Text to search for in each string
+         * @return List of filtered and uppercase strings
+         */
+        public List<String> filterAndUppercaseStrings(List<String> dataList, String targetText) {
+            List<String> result = new ArrayList<>();
+            
+            for (String item : dataList) {
+                if (meetsFilterCriteria(item, targetText)) {
+                    result.add(item.toUpperCase());
+                }
+            }
+            
+            return result;
+        }
+        
+        private boolean meetsFilterCriteria(String text, String target) {
+            return text.length() > 3 && text.contains(target);
+        }
+    }
+    
+    // BAD: Magic numbers, no constants, complex logic
+    static class BadConstants {
+        public double calculatePrice(double basePrice, int quantity, String customerType) {
+            double discount = 0;
+            if (quantity > 10) {
+                if (customerType.equals("VIP")) {
+                    discount = 0.15;
+                } else if (customerType.equals("PREMIUM")) {
+                    discount = 0.1;
+                } else {
+                    discount = 0.05;
+                }
+            } else if (quantity > 5) {
+                if (customerType.equals("VIP")) {
+                    discount = 0.1;
+                } else if (customerType.equals("PREMIUM")) {
+                    discount = 0.05;
+                }
+            }
+            
+            return basePrice * quantity * (1 - discount);
+        }
+    }
+    
+    // GOOD: Constants, clear logic, well-structured
+    static class GoodConstants {
+        // Customer types
+        private static final String VIP_CUSTOMER = "VIP";
+        private static final String PREMIUM_CUSTOMER = "PREMIUM";
+        private static final String REGULAR_CUSTOMER = "REGULAR";
+        
+        // Quantity thresholds
+        private static final int HIGH_QUANTITY_THRESHOLD = 10;
+        private static final int MEDIUM_QUANTITY_THRESHOLD = 5;
+        
+        // Discount rates
+        private static final double VIP_HIGH_QUANTITY_DISCOUNT = 0.15;
+        private static final double VIP_MEDIUM_QUANTITY_DISCOUNT = 0.10;
+        private static final double PREMIUM_HIGH_QUANTITY_DISCOUNT = 0.10;
+        private static final double PREMIUM_MEDIUM_QUANTITY_DISCOUNT = 0.05;
+        private static final double REGULAR_HIGH_QUANTITY_DISCOUNT = 0.05;
+        
+        public double calculatePrice(double basePrice, int quantity, String customerType) {
+            double discount = calculateDiscount(quantity, customerType);
+            return basePrice * quantity * (1 - discount);
+        }
+        
+        private double calculateDiscount(int quantity, String customerType) {
+            if (quantity >= HIGH_QUANTITY_THRESHOLD) {
+                return getHighQuantityDiscount(customerType);
+            } else if (quantity >= MEDIUM_QUANTITY_THRESHOLD) {
+                return getMediumQuantityDiscount(customerType);
+            } else {
+                return 0.0;
+            }
+        }
+        
+        private double getHighQuantityDiscount(String customerType) {
+            switch (customerType) {
+                case VIP_CUSTOMER:
+                    return VIP_HIGH_QUANTITY_DISCOUNT;
+                case PREMIUM_CUSTOMER:
+                    return PREMIUM_HIGH_QUANTITY_DISCOUNT;
+                default:
+                    return REGULAR_HIGH_QUANTITY_DISCOUNT;
+            }
+        }
+        
+        private double getMediumQuantityDiscount(String customerType) {
+            switch (customerType) {
+                case VIP_CUSTOMER:
+                    return VIP_MEDIUM_QUANTITY_DISCOUNT;
+                case PREMIUM_CUSTOMER:
+                    return PREMIUM_MEDIUM_QUANTITY_DISCOUNT;
+                default:
+                    return 0.0;
+            }
+        }
+    }
+    
+    // BAD: No error handling, null pointer exceptions waiting to happen
+    static class BadErrorHandling {
+        public String getFullName(Person person) {
+            return person.getFirstName() + " " + person.getLastName();
+        }
+        
+        public int getAgeInYears(Person person) {
+            return (int) ((new Date().getTime() - person.getBirthDate().getTime()) / (365 * 24 * 60 * 60 * 1000));
+        }
+        
+        public List<String> getAddresses(Person person) {
+            return person.getAddresses().get(0).getStreetLines();
+        }
+    }
+    
+    // GOOD: Proper error handling, null checks, defensive programming
+    static class GoodErrorHandling {
+        public String getFullName(Person person) {
+            if (person == null) {
+                return "Unknown Person";
+            }
+            
+            String firstName = person.getFirstName();
+            String lastName = person.getLastName();
+            
+            if (firstName == null && lastName == null) {
+                return "Unknown Person";
+            } else if (firstName == null) {
+                return lastName;
+            } else if (lastName == null) {
+                return firstName;
+            } else {
+                return firstName + " " + lastName;
+            }
+        }
+        
+        public int getAgeInYears(Person person) {
+            if (person == null || person.getBirthDate() == null) {
+                return 0;
+            }
+            
+            try {
+                long currentTime = System.currentTimeMillis();
+                long birthTime = person.getBirthDate().getTime();
+                long ageInMillis = currentTime - birthTime;
+                
+                // Convert milliseconds to years (approximately)
+                return (int) (ageInMillis / (365L * 24 * 60 * 60 * 1000));
+            } catch (Exception e) {
+                return 0; // Return 0 if calculation fails
+            }
+        }
+        
+        public List<String> getAddresses(Person person) {
+            if (person == null || person.getAddresses() == null || person.getAddresses().isEmpty()) {
+                return Collections.emptyList();
+            }
+            
+            Address firstAddress = person.getAddresses().get(0);
+            if (firstAddress == null || firstAddress.getStreetLines() == null) {
+                return Collections.emptyList();
+            }
+            
+            return new ArrayList<>(firstAddress.getStreetLines());
+        }
+    }
+    
+    // Supporting classes for examples
+    static class Person {
+        private String firstName;
+        private String lastName;
+        private Date birthDate;
+        private List<Address> addresses;
+        
+        // Constructors, getters, setters omitted for brevity
+        public String getFirstName() { return firstName; }
+        public String getLastName() { return lastName; }
+        public Date getBirthDate() { return birthDate; }
+        public List<Address> getAddresses() { return addresses; }
+    }
+    
+    static class Address {
+        private List<String> streetLines;
+        
+        public List<String> getStreetLines() { return streetLines; }
+    }
+    
+    public static void demonstrateCodeQuality() {
+        List<String> testData = Arrays.asList("hello", "world", "test", "data", "quality");
+        
+        System.out.println("=== Code Quality Examples ===");
+        
+        // Bad vs Good code
+        BadCode badCode = new BadCode();
+        GoodCode goodCode = new GoodCode();
+        
+        List<String> badResult = badCode.proc(testData, "a");
+        List<String> goodResult = goodCode.filterAndUppercaseStrings(testData, "a");
+        
+        System.out.println("Bad code result: " + badResult);
+        System.out.println("Good code result: " + goodResult);
+        
+        // Constants
+        BadConstants badConstants = new BadConstants();
+        GoodConstants goodConstants = new GoodConstants();
+        
+        double badPrice = badConstants.calculatePrice(100.0, 15, "VIP");
+        double goodPrice = goodConstants.calculatePrice(100.0, 15, "VIP");
+        
+        System.out.println("\nBad constants price: $" + badPrice);
+        System.out.println("Good constants price: $" + goodPrice);
+        
+        // Error handling
+        BadErrorHandling badErrorHandling = new BadErrorHandling();
+        GoodErrorHandling goodErrorHandling = new GoodErrorHandling();
+        
+        Person person = new Person();
+        // Set some fields to null to test error handling
+        
+        try {
+            String badFullName = badErrorHandling.getFullName(null);
+            System.out.println("\nBad error handling with null: " + badFullName);
+        } catch (Exception e) {
+            System.out.println("\nBad error handling threw exception: " + e.getMessage());
+        }
+        
+        String goodFullName = goodErrorHandling.getFullName(null);
+        System.out.println("Good error handling with null: " + goodFullName);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateCodeQuality();
+    }
+}
+\end{lstlisting}
+
+\section{Summary of Best Practices}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{7cm}|p{4cm}|}
+\hline
+\textbf{Category} & \textbf{Best Practice} & \textbf{Common Pitfall} \\
+\hline
+Class Design & Single Responsibility Principle & God objects \\
+\hline
+Encapsulation & Private fields with controlled access & Public mutable fields \\
+\hline
+Inheritance & Favor composition over inheritance & Deep inheritance hierarchies \\
+\hline
+Performance & Efficient collections and object creation & Premature optimization \\
+\hline
+Code Quality & Clear naming and documentation & Magic numbers and poor naming \\
+\hline
+Error Handling & Defensive programming & No null checks \\
+\hline
+\end{tabular}
+\caption{OOP Best Practices Summary}
+\end{table}
+
+\section{Summary}
+
+In this chapter, we covered essential best practices and common pitfalls in OOP:
+
+\begin{itemize}
+    \item Follow SOLID principles for maintainable code
+    \item Use proper encapsulation to protect internal state
+    \item Favor composition over inheritance
+    \item Write clean, readable, and well-documented code
+    \item Handle errors gracefully and defensively
+    \item Consider performance without premature optimization
+    \item Avoid over-engineering simple problems
+\end{itemize}
+
+\begin{bestpractice}{OOP Philosophy}
+Write code that is simple, clear, and maintainable. Follow established principles but be pragmatic in their application. The goal is software that works, is easy to understand, and can be maintained over time.
+\end{bestpractice}
+
+\note{Best practices in OOP are guidelines, not rigid rules. Understanding when to apply them and when to make exceptions comes with experience. The key is to always consider the long-term maintainability and clarity of your code.}

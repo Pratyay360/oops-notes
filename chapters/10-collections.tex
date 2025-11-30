@@ -1,0 +1,1408 @@
+\chapter{Collections Framework and OOP}
+
+\section{Introduction to Java Collections Framework}
+
+The \concept{Java Collections Framework} is a unified architecture for representing and manipulating collections, enabling collections to be manipulated independently of collection details. This framework is a perfect example of object-oriented design principles in action.
+
+\subsection{Why Collections Framework Matters}
+
+The Collections Framework provides:
+\begin{itemize}
+    \item \textbf{Reduced Programming Effort}: Ready-to-use data structures
+    \item \textbf{Increased Speed}: High-performance, optimized implementations
+    \item \textbf{Interoperability}: Common interface allows different implementations to work together
+    \item \textbf{Reusability}: Standard interfaces and classes
+    \item \textbf{Design Quality}: Well-designed, tested, and maintained code
+\end{itemize}
+
+\begin{example}[Real-World Collections Analogy]
+Think of a toolbox:
+\begin{itemize}
+    \item \textbf{Interfaces}: Blueprints for different tool types (hammers, screwdrivers)
+    \item \textbf{Implementations}: Specific tools (claw hammer, ball-peen hammer)
+    \item \textbf{Algorithms}: Instructions for using tools (how to hammer a nail)
+    \item \textbf{Polymorphism}: Any hammer can be used where a hammer is needed
+\end{itemize}
+The Collections Framework provides similar structure for data manipulation tools.
+\end{example}
+
+\section{Collections Framework Architecture}
+
+The Collections Framework is built on several core interfaces that define the contract for different types of collections.
+
+\subsection{Core Interfaces}
+
+\begin{lstlisting}[language=Java, caption=Core Collection Interfaces]
+// Collection interface hierarchy
+// Collection (root interface)
+// ├── List (ordered collection, allows duplicates)
+// ├── Set (unordered collection, no duplicates)
+// └── Queue (FIFO ordering)
+//
+// Map (separate hierarchy, key-value pairs)
+
+import java.util.*;
+
+public class CoreInterfacesDemo {
+    
+    public static void demonstrateCollectionInterfaces() {
+        // List - Ordered collection with duplicates
+        List<String> list = new ArrayList<>();
+        list.add("Apple");
+        list.add("Banana");
+        list.add("Apple"); // Duplicates allowed
+        list.add("Orange");
+        
+        System.out.println("List: " + list);
+        System.out.println("Size: " + list.size());
+        System.out.println("Element at index 1: " + list.get(1));
+        
+        // Set - Unordered collection without duplicates
+        Set<String> set = new HashSet<>();
+        set.add("Apple");
+        set.add("Banana");
+        set.add("Apple"); // Duplicate ignored
+        set.add("Orange");
+        
+        System.out.println("\nSet: " + set);
+        System.out.println("Size: " + set.size());
+        System.out.println("Contains 'Apple': " + set.contains("Apple"));
+        
+        // Queue - FIFO ordering
+        Queue<String> queue = new LinkedList<>();
+        queue.offer("First");
+        queue.offer("Second");
+        queue.offer("Third");
+        
+        System.out.println("\nQueue: " + queue);
+        System.out.println("Poll (remove first): " + queue.poll());
+        System.out.println("Queue after poll: " + queue);
+        
+        // Map - Key-value pairs
+        Map<String, Integer> map = new HashMap<>();
+        map.put("Apple", 5);
+        map.put("Banana", 3);
+        map.put("Orange", 7);
+        map.put("Apple", 10); // Value updated
+        
+        System.out.println("\nMap: " + map);
+        System.out.println("Apple count: " + map.get("Apple"));
+        System.out.println("Contains key 'Banana': " + map.containsKey("Banana"));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateCollectionInterfaces();
+    }
+}
+\end{lstlisting}
+
+\section{List Interface and Implementations}
+
+The List interface represents an ordered collection that allows duplicate elements.
+
+\subsection{ArrayList Implementation}
+
+\begin{lstlisting}[language=Java, caption=ArrayList with OOP Concepts]
+import java.util.*;
+
+public class ArrayListExample {
+    
+    // Custom class to demonstrate OOP with collections
+    static class Student {
+        private int id;
+        private String name;
+        private double gpa;
+        
+        public Student(int id, String name, double gpa) {
+            this.id = id;
+            this.name = name;
+            this.gpa = gpa;
+        }
+        
+        // Getters
+        public int getId() { return id; }
+        public String getName() { return name; }
+        public double getGpa() { return gpa; }
+        
+        @Override
+        public String toString() {
+            return String.format("Student{id=%d, name='%s', gpa=%.2f}", id, name, gpa);
+        }
+        
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Student other = (Student) obj;
+            return id == other.id;
+        }
+        
+        @Override
+        public int hashCode() {
+            return Objects.hash(id);
+        }
+    }
+    
+    public static void demonstrateArrayList() {
+        // Creating ArrayList
+        List<Student> students = new ArrayList<>();
+        
+        // Adding elements
+        students.add(new Student(1, "Alice Johnson", 3.8));
+        students.add(new Student(2, "Bob Smith", 3.5));
+        students.add(new Student(3, "Charlie Brown", 3.9));
+        
+        System.out.println("Initial students: " + students);
+        
+        // Inserting at specific position
+        students.add(1, new Student(4, "Diana Prince", 3.7));
+        System.out.println("After insertion: " + students);
+        
+        // Accessing elements
+        Student firstStudent = students.get(0);
+        System.out.println("First student: " + firstStudent.getName());
+        
+        // Searching
+        Student searchStudent = new Student(2, "Bob Smith", 3.5);
+        int index = students.indexOf(searchStudent);
+        System.out.println("Bob found at index: " + index);
+        
+        // Removing elements
+        students.remove(2); // Remove by index
+        students.remove(searchStudent); // Remove by object
+        System.out.println("After removals: " + students);
+        
+        // Iterating with different methods
+        System.out.println("\nIterating with for-each:");
+        for (Student student : students) {
+            System.out.println("  " + student.getName() + " (GPA: " + student.getGpa() + ")");
+        }
+        
+        System.out.println("\nIterating with iterator:");
+        Iterator<Student> iterator = students.iterator();
+        while (iterator.hasNext()) {
+            Student student = iterator.next();
+            System.out.println("  " + student.getName() + " (ID: " + student.getId() + ")");
+        }
+        
+        // Sorting with Comparator (OOP concept)
+        students.sort(Comparator.comparingDouble(Student::getGpa).reversed());
+        System.out.println("\nSorted by GPA (descending): " + students);
+        
+        // Filtering with streams (functional programming)
+        List<Student> highGpaStudents = students.stream()
+            .filter(student -> student.getGpa() >= 3.7)
+            .collect(Collectors.toList());
+        
+        System.out.println("\nHigh GPA students: " + highGpaStudents);
+        
+        // Using removeIf with lambda
+        students.removeIf(student -> student.getGpa() < 3.6);
+        System.out.println("After removing low GPA students: " + students);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateArrayList();
+    }
+}
+\end{lstlisting}
+
+\subsection{LinkedList Implementation}
+
+\begin{lstlisting}[language=Java, caption=LinkedList with OOP Concepts]
+public class LinkedListExample {
+    
+    // Task class for demonstration
+    static class Task {
+        private String description;
+        private int priority;
+        private boolean isCompleted;
+        
+        public Task(String description, int priority) {
+            this.description = description;
+            this.priority = priority;
+            this.isCompleted = false;
+        }
+        
+        // Getters and setters
+        public String getDescription() { return description; }
+        public int getPriority() { return priority; }
+        public boolean isCompleted() { return isCompleted; }
+        
+        public void complete() {
+            this.isCompleted = true;
+        }
+        
+        @Override
+        public String toString() {
+            return String.format("Task{desc='%s', priority=%d, completed=%s}", 
+                              description, priority, isCompleted);
+        }
+    }
+    
+    // TaskManager class using LinkedList
+    static class TaskManager {
+        private LinkedList<Task> tasks;
+        
+        public TaskManager() {
+            this.tasks = new LinkedList<>();
+        }
+        
+        // Add task to end of list
+        public void addTask(Task task) {
+            tasks.addLast(task);
+            System.out.println("Added task: " + task.getDescription());
+        }
+        
+        // Add high priority task to beginning
+        public void addHighPriorityTask(Task task) {
+            if (task.getPriority() <= 2) {
+                tasks.addFirst(task);
+                System.out.println("Added high priority task at front: " + task.getDescription());
+            } else {
+                tasks.addLast(task);
+                System.out.println("Added task: " + task.getDescription());
+            }
+        }
+        
+        // Complete next task
+        public Task completeNextTask() {
+            if (tasks.isEmpty()) {
+                System.out.println("No tasks to complete");
+                return null;
+            }
+            
+            Task nextTask = tasks.removeFirst();
+            nextTask.complete();
+            System.out.println("Completed task: " + nextTask.getDescription());
+            return nextTask;
+        }
+        
+        // Get all pending tasks
+        public List<Task> getPendingTasks() {
+            return tasks.stream()
+                     .filter(task -> !task.isCompleted())
+                     .collect(Collectors.toList());
+        }
+        
+        // Get tasks by priority
+        public List<Task> getTasksByPriority(int maxPriority) {
+            return tasks.stream()
+                     .filter(task -> task.getPriority() <= maxPriority)
+                     .collect(Collectors.toList());
+        }
+        
+        // Display all tasks
+        public void displayAllTasks() {
+            System.out.println("Current tasks:");
+            int index = 1;
+            for (Task task : tasks) {
+                System.out.println(index++ + ". " + task.getDescription() + 
+                                  " (Priority: " + task.getPriority() + 
+                                  ", Completed: " + task.isCompleted() + ")");
+            }
+        }
+        
+        // Clear completed tasks
+        public void clearCompletedTasks() {
+            tasks.removeIf(Task::isCompleted);
+            System.out.println("Cleared completed tasks");
+        }
+    }
+    
+    public static void demonstrateLinkedList() {
+        TaskManager taskManager = new TaskManager();
+        
+        // Add tasks
+        taskManager.addTask(new Task("Write report", 3));
+        taskManager.addHighPriorityTask(new Task("Fix critical bug", 1));
+        taskManager.addTask(new Task("Update documentation", 2));
+        taskManager.addHighPriorityTask(new Task("Client meeting", 1));
+        taskManager.addTask(new Task("Code review", 3));
+        
+        taskManager.displayAllTasks();
+        
+        // Complete some tasks
+        System.out.println("\nCompleting tasks:");
+        taskManager.completeNextTask();
+        taskManager.completeNextTask();
+        
+        taskManager.displayAllTasks();
+        
+        // Get high priority tasks
+        List<Task> highPriorityTasks = taskManager.getTasksByPriority(2);
+        System.out.println("\nHigh priority tasks: " + highPriorityTasks);
+        
+        // Get pending tasks
+        List<Task> pendingTasks = taskManager.getPendingTasks();
+        System.out.println("Pending tasks: " + pendingTasks);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateLinkedList();
+    }
+}
+\end{lstlisting}
+
+\section{Set Interface and Implementations}
+
+The Set interface represents a collection that contains no duplicate elements.
+
+\subsection{HashSet Implementation}
+
+\begin{lstlisting}[language=Java, caption=HashSet with OOP Concepts]
+import java.util.*;
+
+public class HashSetExample {
+    
+    // Product class for demonstration
+    static class Product {
+        private String id;
+        private String name;
+        private double price;
+        private String category;
+        
+        public Product(String id, String name, double price, String category) {
+            this.id = id;
+            this.name = name;
+            this.price = price;
+            this.category = category;
+        }
+        
+        // Getters
+        public String getId() { return id; }
+        public String getName() { return name; }
+        public double getPrice() { return price; }
+        public String getCategory() { return category; }
+        
+        @Override
+        public String toString() {
+            return String.format("Product{id='%s', name='%s', price=$%.2f, category='%s'}", 
+                              id, name, price, category);
+        }
+        
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Product other = (Product) obj;
+            return Objects.equals(id, other.id);
+        }
+        
+        @Override
+        public int hashCode() {
+            return Objects.hash(id);
+        }
+    }
+    
+    // Inventory management class
+    static class Inventory {
+        private Set<Product> products;
+        private Map<String, Set<Product>> productsByCategory;
+        
+        public Inventory() {
+            this.products = new HashSet<>();
+            this.productsByCategory = new HashMap<>();
+        }
+        
+        // Add product
+        public void addProduct(Product product) {
+            if (products.add(product)) {
+                System.out.println("Added product: " + product.getName());
+                
+                // Add to category map
+                productsByCategory.computeIfAbsent(product.getCategory(), 
+                    k -> new HashSet<>()).add(product);
+            } else {
+                System.out.println("Product already exists: " + product.getName());
+            }
+        }
+        
+        // Remove product
+        public boolean removeProduct(String productId) {
+            return products.removeIf(product -> product.getId().equals(productId));
+        }
+        
+        // Find product by ID
+        public Optional<Product> findProductById(String productId) {
+            return products.stream()
+                         .filter(product -> product.getId().equals(productId))
+                         .findFirst();
+        }
+        
+        // Get products by category
+        public Set<Product> getProductsByCategory(String category) {
+            return productsByCategory.getOrDefault(category, Collections.emptySet());
+        }
+        
+        // Get products in price range
+        public Set<Product> getProductsInPriceRange(double min, double max) {
+            return products.stream()
+                         .filter(product -> product.getPrice() >= min && product.getPrice() <= max)
+                         .collect(Collectors.toSet());
+        }
+        
+        // Get all categories
+        public Set<String> getAllCategories() {
+            return productsByCategory.keySet();
+        }
+        
+        // Display inventory
+        public void displayInventory() {
+            System.out.println("Current Inventory:");
+            System.out.println("Total products: " + products.size());
+            
+            // Group by category
+            Map<String, Long> categoryCounts = products.stream()
+                .collect(Collectors.groupingBy(Product::getCategory, Collectors.counting()));
+            
+            categoryCounts.forEach((category, count) -> 
+                System.out.println("  " + category + ": " + count + " products"));
+        }
+        
+        // Calculate total inventory value
+        public double calculateTotalValue() {
+            return products.stream()
+                         .mapToDouble(Product::getPrice)
+                         .sum();
+        }
+        
+        // Get expensive products
+        public Set<Product> getExpensiveProducts(double threshold) {
+            return products.stream()
+                         .filter(product -> product.getPrice() > threshold)
+                         .collect(Collectors.toSet());
+        }
+    }
+    
+    public static void demonstrateHashSet() {
+        Inventory inventory = new Inventory();
+        
+        // Add products
+        inventory.addProduct(new Product("P001", "Laptop", 999.99, "Electronics"));
+        inventory.addProduct(new Product("P002", "Mouse", 29.99, "Electronics"));
+        inventory.addProduct(new Product("P003", "Keyboard", 79.99, "Electronics"));
+        inventory.addProduct(new Product("P004", "Monitor", 299.99, "Electronics"));
+        inventory.addProduct(new Product("P005", "Desk Chair", 199.99, "Furniture"));
+        inventory.addProduct(new Product("P006", "Desk", 499.99, "Furniture"));
+        
+        // Try to add duplicate
+        inventory.addProduct(new Product("P001", "Laptop", 899.99, "Electronics"));
+        
+        inventory.displayInventory();
+        
+        // Find product
+        Optional<Product> foundProduct = inventory.findProductById("P003");
+        foundProduct.ifPresent(product -> 
+            System.out.println("\nFound product: " + product.getName()));
+        
+        // Get products by category
+        System.out.println("\nElectronics products: " + 
+                          inventory.getProductsByCategory("Electronics"));
+        
+        // Get products in price range
+        System.out.println("\nProducts between $50 and $300: " + 
+                          inventory.getProductsInPriceRange(50.0, 300.0));
+        
+        // Calculate total value
+        System.out.println("\nTotal inventory value: $" + 
+                          String.format("%.2f", inventory.calculateTotalValue()));
+        
+        // Get expensive products
+        System.out.println("\nExpensive products (>$200): " + 
+                          inventory.getExpensiveProducts(200.0));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateHashSet();
+    }
+}
+\end{lstlisting}
+
+\subsection{TreeSet Implementation}
+
+\begin{lstlisting}[language=Java, caption=TreeSet with OOP Concepts]
+public class TreeSetExample {
+    
+    // Employee class for demonstration
+    static class Employee implements Comparable<Employee> {
+        private String name;
+        private int id;
+        private String department;
+        private double salary;
+        
+        public Employee(String name, int id, String department, double salary) {
+            this.name = name;
+            this.id = id;
+            this.department = department;
+            this.salary = salary;
+        }
+        
+        // Natural ordering by ID
+        @Override
+        public int compareTo(Employee other) {
+            return Integer.compare(this.id, other.id);
+        }
+        
+        // Getters
+        public String getName() { return name; }
+        public int getId() { return id; }
+        public String getDepartment() { return department; }
+        public double getSalary() { return salary; }
+        
+        @Override
+        public String toString() {
+            return String.format("Employee{id=%d, name='%s', dept='%s', salary=$%.2f}", 
+                              id, name, department, salary);
+        }
+    }
+    
+    // Employee management system
+    static class EmployeeManager {
+        private TreeSet<Employee> employees;
+        private Map<String, TreeSet<Employee>> employeesByDepartment;
+        
+        public EmployeeManager() {
+            this.employees = new TreeSet<>();
+            this.employeesByDepartment = new HashMap<>();
+        }
+        
+        // Add employee
+        public void addEmployee(Employee employee) {
+            if (employees.add(employee)) {
+                System.out.println("Added employee: " + employee.getName());
+                
+                // Add to department map
+                employeesByDepartment.computeIfAbsent(employee.getDepartment(), 
+                    k -> new TreeSet<>()).add(employee);
+            } else {
+                System.out.println("Employee with ID " + employee.getId() + " already exists");
+            }
+        }
+        
+        // Get employees by salary range
+        public Set<Employee> getEmployeesBySalaryRange(double min, double max) {
+            return employees.stream()
+                         .filter(emp -> emp.getSalary() >= min && emp.getSalary() <= max)
+                         .collect(Collectors.toSet());
+        }
+        
+        // Get highest paid employee
+        public Optional<Employee> getHighestPaidEmployee() {
+            return employees.stream()
+                         .max(Comparator.comparingDouble(Employee::getSalary));
+        }
+        
+        // Get employees by department
+        public Set<Employee> getEmployeesByDepartment(String department) {
+            return employeesByDepartment.getOrDefault(department, new TreeSet<>());
+        }
+        
+        // Get all departments
+        public Set<String> getAllDepartments() {
+            return employeesByDepartment.keySet();
+        }
+        
+        // Give raise to all employees in department
+        public void giveRaiseToDepartment(String department, double percentage) {
+            Set<Employee> deptEmployees = employeesByDepartment.get(department);
+            if (deptEmployees != null) {
+                System.out.println("Giving " + percentage + "% raise to " + department + " department");
+                
+                for (Employee emp : deptEmployees) {
+                    // Note: In real implementation, we'd update the employee objects
+                    double newSalary = emp.getSalary() * (1 + percentage / 100);
+                    System.out.println("  " + emp.getName() + ": $" + 
+                                      String.format("%.2f", emp.getSalary()) + " -> $" + 
+                                      String.format("%.2f", newSalary));
+                }
+            }
+        }
+        
+        // Display employees sorted by different criteria
+        public void displayEmployeesSortedById() {
+            System.out.println("Employees sorted by ID:");
+            employees.forEach(emp -> System.out.println("  " + emp));
+        }
+        
+        public void displayEmployeesSortedBySalary() {
+            System.out.println("\nEmployees sorted by salary:");
+            employees.stream()
+                   .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+                   .forEach(emp -> System.out.println("  " + emp));
+        }
+        
+        public void displayEmployeesSortedByName() {
+            System.out.println("\nEmployees sorted by name:");
+            employees.stream()
+                   .sorted(Comparator.comparing(Employee::getName))
+                   .forEach(emp -> System.out.println("  " + emp));
+        }
+        
+        // Get employee statistics
+        public void displayEmployeeStatistics() {
+            System.out.println("\nEmployee Statistics:");
+            System.out.println("Total employees: " + employees.size());
+            
+            Map<String, Long> deptCounts = employees.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+            
+            System.out.println("Employees by department:");
+            deptCounts.forEach((dept, count) -> 
+                System.out.println("  " + dept + ": " + count));
+            
+            DoubleSummaryStatistics salaryStats = employees.stream()
+                .mapToDouble(Employee::getSalary)
+                .summaryStatistics();
+            
+            System.out.println("Salary statistics:");
+            System.out.println("  Average: $" + String.format("%.2f", salaryStats.getAverage()));
+            System.out.println("  Min: $" + String.format("%.2f", salaryStats.getMin()));
+            System.out.println("  Max: $" + String.format("%.2f", salaryStats.getMax()));
+        }
+    }
+    
+    public static void demonstrateTreeSet() {
+        EmployeeManager manager = new EmployeeManager();
+        
+        // Add employees
+        manager.addEmployee(new Employee("Alice Johnson", 101, "Engineering", 85000.0));
+        manager.addEmployee(new Employee("Bob Smith", 102, "Marketing", 65000.0));
+        manager.addEmployee(new Employee("Charlie Brown", 103, "Engineering", 92000.0));
+        manager.addEmployee(new Employee("Diana Prince", 104, "HR", 55000.0));
+        manager.addEmployee(new Employee("Eve Wilson", 105, "Engineering", 78000.0));
+        manager.addEmployee(new Employee("Frank Miller", 106, "Sales", 72000.0));
+        
+        // Display employees
+        manager.displayEmployeesSortedById();
+        manager.displayEmployeesSortedBySalary();
+        manager.displayEmployeesSortedByName();
+        
+        // Department operations
+        System.out.println("\nEngineering department: " + 
+                          manager.getEmployeesByDepartment("Engineering"));
+        
+        manager.giveRaiseToDepartment("Engineering", 5.0);
+        
+        // Statistics
+        manager.displayEmployeeStatistics();
+        
+        // Salary range queries
+        System.out.println("\nEmployees earning $70,000-$90,000: " + 
+                          manager.getEmployeesBySalaryRange(70000.0, 90000.0));
+        
+        // Highest paid employee
+        manager.getHighestPaidEmployee().ifPresent(emp -> 
+            System.out.println("\nHighest paid employee: " + emp.getName() + 
+                              " ($" + String.format("%.2f", emp.getSalary()) + ")"));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateTreeSet();
+    }
+}
+\end{lstlisting}
+
+\section{Map Interface and Implementations}
+
+The Map interface represents a collection of key-value pairs.
+
+\subsection{HashMap Implementation}
+
+\begin{lstlisting}[language=Java, caption=HashMap with OOP Concepts]
+import java.util.*;
+
+public class HashMapExample {
+    
+    // Book class for demonstration
+    static class Book {
+        private String isbn;
+        private String title;
+        private String author;
+        private double price;
+        private String genre;
+        
+        public Book(String isbn, String title, String author, double price, String genre) {
+            this.isbn = isbn;
+            this.title = title;
+            this.author = author;
+            this.price = price;
+            this.genre = genre;
+        }
+        
+        // Getters
+        public String getIsbn() { return isbn; }
+        public String getTitle() { return title; }
+        public String getAuthor() { return author; }
+        public double getPrice() { return price; }
+        public String getGenre() { return genre; }
+        
+        @Override
+        public String toString() {
+            return String.format("Book{isbn='%s', title='%s', author='%s', price=$%.2f, genre='%s'}", 
+                              isbn, title, author, price, genre);
+        }
+        
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Book other = (Book) obj;
+            return Objects.equals(isbn, other.isbn);
+        }
+        
+        @Override
+        public int hashCode() {
+            return Objects.hash(isbn);
+        }
+    }
+    
+    // Library management system
+    static class Library {
+        private Map<String, Book> booksByIsbn;
+        private Map<String, Set<Book>> booksByAuthor;
+        private Map<String, Set<Book>> booksByGenre;
+        private Map<String, Book> mostPopularByGenre;
+        
+        public Library() {
+            this.booksByIsbn = new HashMap<>();
+            this.booksByAuthor = new HashMap<>();
+            this.booksByGenre = new HashMap<>();
+            this.mostPopularByGenre = new HashMap<>();
+        }
+        
+        // Add book
+        public void addBook(Book book) {
+            booksByIsbn.put(book.getIsbn(), book);
+            
+            // Add to author map
+            booksByAuthor.computeIfAbsent(book.getAuthor(), 
+                k -> new HashSet<>()).add(book);
+            
+            // Add to genre map
+            booksByGenre.computeIfAbsent(book.getGenre(), 
+                k -> new HashSet<>()).add(book);
+            
+            System.out.println("Added book: " + book.getTitle());
+        }
+        
+        // Find book by ISBN
+        public Optional<Book> findBookByIsbn(String isbn) {
+            return Optional.ofNullable(booksByIsbn.get(isbn));
+        }
+        
+        // Get books by author
+        public Set<Book> getBooksByAuthor(String author) {
+            return booksByAuthor.getOrDefault(author, Collections.emptySet());
+        }
+        
+        // Get books by genre
+        public Set<Book> getBooksByGenre(String genre) {
+            return booksByGenre.getOrDefault(genre, Collections.emptySet());
+        }
+        
+        // Get all books by price range
+        public List<Book> getBooksByPriceRange(double min, double max) {
+            return booksByIsbn.values().stream()
+                         .filter(book -> book.getPrice() >= min && book.getPrice() <= max)
+                         .collect(Collectors.toList());
+        }
+        
+        // Get most popular book in genre
+        public void setMostPopular(String genre, Book book) {
+            mostPopularByGenre.put(genre, book);
+            System.out.println("Set most popular in " + genre + ": " + book.getTitle());
+        }
+        
+        // Get library statistics
+        public void displayLibraryStatistics() {
+            System.out.println("\nLibrary Statistics:");
+            System.out.println("Total books: " + booksByIsbn.size());
+            
+            // Books by genre
+            System.out.println("\nBooks by genre:");
+            booksByGenre.forEach((genre, books) -> {
+                System.out.println("  " + genre + ": " + books.size() + " books");
+                
+                // Average price by genre
+                double avgPrice = books.stream()
+                                   .mapToDouble(Book::getPrice)
+                                   .average()
+                                   .orElse(0.0);
+                System.out.println("    Average price: $" + String.format("%.2f", avgPrice));
+            });
+            
+            // Books by author
+            System.out.println("\nBooks by author:");
+            booksByAuthor.forEach((author, books) -> 
+                System.out.println("  " + author + ": " + books.size() + " books"));
+            
+            // Most popular books
+            System.out.println("\nMost popular books by genre:");
+            mostPopularByGenre.forEach((genre, book) -> 
+                System.out.println("  " + genre + ": " + book.getTitle()));
+        }
+        
+        // Search books
+        public List<Book> searchBooks(String query) {
+            String lowerQuery = query.toLowerCase();
+            return booksByIsbn.values().stream()
+                         .filter(book -> 
+                             book.getTitle().toLowerCase().contains(lowerQuery) ||
+                             book.getAuthor().toLowerCase().contains(lowerQuery) ||
+                             book.getGenre().toLowerCase().contains(lowerQuery))
+                         .collect(Collectors.toList());
+        }
+        
+        // Get expensive books
+        public List<Book> getExpensiveBooks(double threshold) {
+            return booksByIsbn.values().stream()
+                         .filter(book -> book.getPrice() > threshold)
+                         .sorted(Comparator.comparingDouble(Book::getPrice).reversed())
+                         .collect(Collectors.toList());
+        }
+        
+        // Display all books
+        public void displayAllBooks() {
+            System.out.println("All Books in Library:");
+            booksByIsbn.values().stream()
+                       .sorted(Comparator.comparing(Book::getTitle))
+                       .forEach(book -> System.out.println("  " + book));
+        }
+    }
+    
+    public static void demonstrateHashMap() {
+        Library library = new Library();
+        
+        // Add books
+        library.addBook(new Book("978-0134685997", "Effective Java", "Joshua Bloch", 45.99, "Programming"));
+        library.addBook(new Book("978-0132350884", "Clean Code", "Robert C. Martin", 42.99, "Programming"));
+        library.addBook(new Book("978-0201633610", "Design Patterns", "Gang of Four", 54.99, "Programming"));
+        library.addBook(new Book("978-0596009205", "Head First Design Patterns", "Eric Freeman", 44.99, "Programming"));
+        library.addBook(new Book("978-0134685991", "Effective Java 3rd Edition", "Joshua Bloch", 55.99, "Programming"));
+        library.addBook(new Book("978-1491904244", "Clean Architecture", "Robert C. Martin", 47.99, "Programming"));
+        library.addBook(new Book("978-0321765723", "The C++ Programming Language", "Bjarne Stroustrup", 59.99, "Programming"));
+        library.addBook(new Book("978-0131103627", "The C Programming Language", "Brian Kernighan", 49.99, "Programming"));
+        
+        // Display library
+        library.displayAllBooks();
+        
+        // Search for books
+        System.out.println("\nSearch results for 'Java':");
+        List<Book> javaBooks = library.searchBooks("Java");
+        javaBooks.forEach(book -> System.out.println("  " + book));
+        
+        // Get books by author
+        System.out.println("\nBooks by Joshua Bloch:");
+        Set<Book> blochBooks = library.getBooksByAuthor("Joshua Bloch");
+        blochBooks.forEach(book -> System.out.println("  " + book));
+        
+        // Get programming books
+        System.out.println("\nProgramming books:");
+        Set<Book> programmingBooks = library.getBooksByGenre("Programming");
+        programmingBooks.forEach(book -> System.out.println("  " + book));
+        
+        // Set most popular
+        library.setMostPopular("Programming", 
+            new Book("978-0134685997", "Effective Java", "Joshua Bloch", 45.99, "Programming"));
+        
+        // Get expensive books
+        System.out.println("\nExpensive books (>$50):");
+        List<Book> expensiveBooks = library.getExpensiveBooks(50.0);
+        expensiveBooks.forEach(book -> System.out.println("  " + book.getTitle() + 
+                                              " ($" + String.format("%.2f", book.getPrice()) + ")"));
+        
+        // Statistics
+        library.displayLibraryStatistics();
+    }
+    
+    public static void main(String[] args) {
+        demonstrateHashMap();
+    }
+}
+\end{lstlisting}
+
+\section{Collections and OOP Principles}
+
+The Collections Framework demonstrates excellent application of OOP principles.
+
+\subsection{Polymorphism in Collections}
+
+\begin{lstlisting}[language=Java, caption=Polymorphism in Collections]
+import java.util.*;
+
+public class CollectionsPolymorphism {
+    
+    // Shape interface for demonstration
+    interface Shape {
+        double getArea();
+        double getPerimeter();
+        String getName();
+    }
+    
+    // Concrete shape implementations
+    static class Circle implements Shape {
+        private double radius;
+        
+        public Circle(double radius) {
+            this.radius = radius;
+        }
+        
+        @Override
+        public double getArea() {
+            return Math.PI * radius * radius;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * Math.PI * radius;
+        }
+        
+        @Override
+        public String getName() {
+            return "Circle";
+        }
+    }
+    
+    static class Rectangle implements Shape {
+        private double width;
+        private double height;
+        
+        public Rectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        @Override
+        public double getArea() {
+            return width * height;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * (width + height);
+        }
+        
+        @Override
+        public String getName() {
+            return "Rectangle";
+        }
+    }
+    
+    static class Triangle implements Shape {
+        private double side1, side2, side3;
+        
+        public Triangle(double side1, double side2, double side3) {
+            this.side1 = side1;
+            this.side2 = side2;
+            this.side3 = side3;
+        }
+        
+        @Override
+        public double getArea() {
+            double s = (side1 + side2 + side3) / 2;
+            return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return side1 + side2 + side3;
+        }
+        
+        @Override
+        public String getName() {
+            return "Triangle";
+        }
+    }
+    
+    // Shape calculator that works with any shape
+    static class ShapeCalculator {
+        
+        // Polymorphic method - works with any Shape
+        public double calculateTotalArea(List<Shape> shapes) {
+            return shapes.stream()
+                     .mapToDouble(Shape::getArea)
+                     .sum();
+        }
+        
+        public double calculateTotalPerimeter(List<Shape> shapes) {
+            return shapes.stream()
+                     .mapToDouble(Shape::getPerimeter)
+                     .sum();
+        }
+        
+        public Shape findLargestShapeByArea(List<Shape> shapes) {
+            return shapes.stream()
+                     .max(Comparator.comparingDouble(Shape::getArea))
+                     .orElse(null);
+        }
+        
+        public Shape findSmallestShapeByPerimeter(List<Shape> shapes) {
+            return shapes.stream()
+                     .min(Comparator.comparingDouble(Shape::getPerimeter))
+                     .orElse(null);
+        }
+        
+        // Group shapes by type
+        public Map<String, List<Shape>> groupShapesByType(List<Shape> shapes) {
+            return shapes.stream()
+                     .collect(Collectors.groupingBy(Shape::getName));
+        }
+        
+        // Filter shapes by area
+        public List<Shape> findShapesWithAreaGreaterThan(List<Shape> shapes, double threshold) {
+            return shapes.stream()
+                     .filter(shape -> shape.getArea() > threshold)
+                     .collect(Collectors.toList());
+        }
+        
+        // Sort shapes by different criteria
+        public List<Shape> sortShapesByArea(List<Shape> shapes) {
+            return shapes.stream()
+                     .sorted(Comparator.comparingDouble(Shape::getArea))
+                     .collect(Collectors.toList());
+        }
+        
+        public List<Shape> sortShapesByPerimeter(List<Shape> shapes) {
+            return shapes.stream()
+                     .sorted(Comparator.comparingDouble(Shape::getPerimeter))
+                     .collect(Collectors.toList());
+        }
+        
+        // Display shape information
+        public void displayShapeInfo(Shape shape) {
+            System.out.println(String.format("%s: Area=%.2f, Perimeter=%.2f", 
+                                          shape.getName(), shape.getArea(), shape.getPerimeter()));
+        }
+        
+        public void displayAllShapes(List<Shape> shapes) {
+            System.out.println("All Shapes:");
+            shapes.forEach(this::displayShapeInfo);
+        }
+        
+        public void displayShapeStatistics(List<Shape> shapes) {
+            System.out.println("\nShape Statistics:");
+            System.out.println("Total shapes: " + shapes.size());
+            
+            Map<String, List<Shape>> groupedShapes = groupShapesByType(shapes);
+            System.out.println("Shapes by type:");
+            groupedShapes.forEach((type, shapeList) -> 
+                System.out.println("  " + type + ": " + shapeList.size()));
+            
+            DoubleSummaryStatistics areaStats = shapes.stream()
+                .mapToDouble(Shape::getArea)
+                .summaryStatistics();
+            
+            System.out.println("Area statistics:");
+            System.out.println("  Average: " + String.format("%.2f", areaStats.getAverage()));
+            System.out.println("  Min: " + String.format("%.2f", areaStats.getMin()));
+            System.out.println("  Max: " + String.format("%.2f", areaStats.getMax()));
+        }
+    }
+    
+    public static void demonstratePolymorphism() {
+        ShapeCalculator calculator = new ShapeCalculator();
+        
+        // Create different shapes
+        List<Shape> shapes = Arrays.asList(
+            new Circle(5.0),
+            new Rectangle(4.0, 6.0),
+            new Triangle(3.0, 4.0, 5.0),
+            new Circle(3.0),
+            new Rectangle(2.0, 8.0)
+        );
+        
+        // Display all shapes
+        calculator.displayAllShapes(shapes);
+        
+        // Calculate totals
+        double totalArea = calculator.calculateTotalArea(shapes);
+        double totalPerimeter = calculator.calculateTotalPerimeter(shapes);
+        
+        System.out.println("\nTotal area: " + String.format("%.2f", totalArea));
+        System.out.println("Total perimeter: " + String.format("%.2f", totalPerimeter));
+        
+        // Find largest and smallest
+        Shape largestByArea = calculator.findLargestShapeByArea(shapes);
+        Shape smallestByPerimeter = calculator.findSmallestShapeByPerimeter(shapes);
+        
+        System.out.println("\nLargest shape by area: " + largestByArea.getName());
+        calculator.displayShapeInfo(largestByArea);
+        
+        System.out.println("\nSmallest shape by perimeter: " + smallestByPerimeter.getName());
+        calculator.displayShapeInfo(smallestByPerimeter);
+        
+        // Filter shapes
+        List<Shape> largeShapes = calculator.findShapesWithAreaGreaterThan(shapes, 20.0);
+        System.out.println("\nShapes with area > 20:");
+        largeShapes.forEach(calculator::displayShapeInfo);
+        
+        // Sort shapes
+        List<Shape> sortedByArea = calculator.sortShapesByArea(shapes);
+        System.out.println("\nShapes sorted by area:");
+        sortedByArea.forEach(calculator::displayShapeInfo);
+        
+        // Statistics
+        calculator.displayShapeStatistics(shapes);
+    }
+    
+    public static void main(String[] args) {
+        demonstratePolymorphism();
+    }
+}
+\end{lstlisting}
+
+\subsection{Encapsulation in Collections}
+
+\begin{lstlisting}[language=Java, caption=Encapsulation in Collections]
+import java.util.*;
+
+public class CollectionsEncapsulation {
+    
+    // Bank account class demonstrating encapsulation
+    static class BankAccount {
+        private String accountNumber;
+        private String accountHolder;
+        private double balance;
+        private List<String> transactionHistory;
+        
+        public BankAccount(String accountNumber, String accountHolder, double initialBalance) {
+            this.accountNumber = accountNumber;
+            this.accountHolder = accountHolder;
+            this.balance = initialBalance;
+            this.transactionHistory = new ArrayList<>();
+        }
+        
+        // Public methods with validation
+        public void deposit(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Deposit amount must be positive");
+            }
+            
+            balance += amount;
+            addTransaction("DEPOSIT", amount);
+        }
+        
+        public boolean withdraw(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Withdrawal amount must be positive");
+            }
+            
+            if (amount > balance) {
+                return false; // Insufficient funds
+            }
+            
+            balance -= amount;
+            addTransaction("WITHDRAW", amount);
+            return true;
+        }
+        
+        public double getBalance() {
+            return balance; // Read-only access
+        }
+        
+        public String getAccountNumber() {
+            return accountNumber; // Read-only access
+        }
+        
+        public String getAccountHolder() {
+            return accountHolder; // Read-only access
+        }
+        
+        public List<String> getTransactionHistory() {
+            return new ArrayList<>(transactionHistory); // Return copy, not reference
+        }
+        
+        private void addTransaction(String type, double amount) {
+            String transaction = String.format("[%s] %s: $%.2f (Balance: $%.2f)", 
+                                           java.time.LocalDateTime.now(), type, amount, balance);
+            transactionHistory.add(transaction);
+        }
+    }
+    
+    // Bank class using encapsulated BankAccount
+    static class Bank {
+        private Map<String, BankAccount> accounts;
+        private String bankName;
+        
+        public Bank(String bankName) {
+            this.bankName = bankName;
+            this.accounts = new HashMap<>();
+        }
+        
+        // Create account with validation
+        public boolean createAccount(String accountNumber, String accountHolder, double initialBalance) {
+            if (accountNumber == null || accountNumber.trim().isEmpty()) {
+                throw new IllegalArgumentException("Account number cannot be null or empty");
+            }
+            
+            if (accounts.containsKey(accountNumber)) {
+                return false; // Account already exists
+            }
+            
+            BankAccount account = new BankAccount(accountNumber, accountHolder, initialBalance);
+            accounts.put(accountNumber, account);
+            System.out.println("Created account " + accountNumber + " for " + accountHolder);
+            return true;
+        }
+        
+        // Transfer money between accounts
+        public boolean transferMoney(String fromAccount, String toAccount, double amount) {
+            BankAccount source = accounts.get(fromAccount);
+            BankAccount target = accounts.get(toAccount);
+            
+            if (source == null || target == null) {
+                return false; // One or both accounts don't exist
+            }
+            
+            if (source.withdraw(amount)) {
+                target.deposit(amount);
+                System.out.println(String.format("Transferred $%.2f from %s to %s", 
+                                              amount, fromAccount, toAccount));
+                return true;
+            }
+            
+            return false; // Transfer failed
+        }
+        
+        // Get account information
+        public Optional<BankAccount> getAccount(String accountNumber) {
+            return Optional.ofNullable(accounts.get(accountNumber));
+        }
+        
+        // Get all accounts
+        public Collection<BankAccount> getAllAccounts() {
+            return accounts.values();
+        }
+        
+        // Get accounts by balance range
+        public List<BankAccount> getAccountsByBalanceRange(double min, double max) {
+            return accounts.values().stream()
+                         .filter(account -> account.getBalance() >= min && account.getBalance() <= max)
+                         .collect(Collectors.toList());
+        }
+        
+        // Calculate total bank deposits
+        public double getTotalDeposits() {
+            return accounts.values().stream()
+                         .mapToDouble(BankAccount::getBalance)
+                         .sum();
+        }
+        
+        // Display bank information
+        public void displayBankInfo() {
+            System.out.println("=== " + bankName + " ===");
+            System.out.println("Total accounts: " + accounts.size());
+            System.out.println("Total deposits: $" + String.format("%.2f", getTotalDeposits()));
+            
+            // Account statistics
+            DoubleSummaryStatistics balanceStats = accounts.values().stream()
+                .mapToDouble(BankAccount::getBalance)
+                .summaryStatistics();
+            
+            System.out.println("Balance statistics:");
+            System.out.println("  Average: $" + String.format("%.2f", balanceStats.getAverage()));
+            System.out.println("  Min: $" + String.format("%.2f", balanceStats.getMin()));
+            System.out.println("  Max: $" + String.format("%.2f", balanceStats.getMax()));
+        }
+        
+        // Display account details
+        public void displayAccountDetails(String accountNumber) {
+            Optional<BankAccount> account = getAccount(accountNumber);
+            account.ifPresent(acc -> {
+                System.out.println("\nAccount Details:");
+                System.out.println("  Number: " + acc.getAccountNumber());
+                System.out.println("  Holder: " + acc.getAccountHolder());
+                System.out.println("  Balance: $" + String.format("%.2f", acc.getBalance()));
+                
+                System.out.println("  Recent Transactions:");
+                acc.getTransactionHistory().stream()
+                     .skip(Math.max(0, acc.getTransactionHistory().size() - 5))
+                     .forEach(transaction -> System.out.println("    " + transaction));
+            });
+        }
+    }
+    
+    public static void demonstrateEncapsulation() {
+        Bank bank = new Bank("First National Bank");
+        
+        // Create accounts
+        bank.createAccount("123456", "Alice Johnson", 1000.0);
+        bank.createAccount("234567", "Bob Smith", 2500.0);
+        bank.createAccount("345678", "Charlie Brown", 500.0);
+        bank.createAccount("456789", "Diana Prince", 3000.0);
+        
+        // Try to create duplicate account
+        boolean duplicateCreated = bank.createAccount("123456", "Eve Wilson", 1500.0);
+        System.out.println("Duplicate account created: " + duplicateCreated);
+        
+        // Display bank information
+        bank.displayBankInfo();
+        
+        // Transfer money
+        System.out.println("\nTransferring money:");
+        bank.transferMoney("234567", "345678", 500.0);
+        bank.transferMoney("123456", "456789", 200.0);
+        
+        // Display updated information
+        bank.displayBankInfo();
+        
+        // Display specific account details
+        bank.displayAccountDetails("234567");
+        
+        // Get accounts by balance range
+        List<BankAccount> midRangeAccounts = bank.getAccountsByBalanceRange(1000.0, 3000.0);
+        System.out.println("\nAccounts with balance $1000-$3000:");
+        midRangeAccounts.forEach(account -> 
+            System.out.println("  " + account.getAccountHolder() + ": $" + 
+                              String.format("%.2f", account.getBalance())));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateEncapsulation();
+    }
+}
+\end{lstlisting}
+
+\section{Collections Best Practices}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{7cm}|p{4cm}|}
+\hline
+\textbf{Practice} & \textbf{Description} & \textbf{Benefit} \\
+\hline
+Choose Right Collection & Select appropriate collection type for use case & Optimal performance \\
+\hline
+Use Interfaces & Program to interfaces, not implementations & Flexibility \\
+\hline
+Immutable Objects & Use immutable objects as keys & Reliability \\
+\hline
+Initial Capacity & Set appropriate initial capacity & Performance \\
+\hline
+Stream API & Use streams for data processing & Readability \\
+\hline
+Null Safety & Handle null values appropriately & Robustness \\
+\hline
+\end{tabular}
+\caption{Collections Best Practices}
+\end{table}
+
+\section{Summary}
+
+In this chapter, we explored the Java Collections Framework and its relationship with OOP:
+
+\begin{itemize}
+    \item The Collections Framework provides unified data structure interfaces
+    \item Different collection types serve different purposes (List, Set, Map, Queue)
+    \item Collections demonstrate excellent OOP principles application
+    \item Polymorphism enables working with different collection types uniformly
+    \item Encapsulation protects collection internals while providing useful operations
+    \item Modern Java features enhance collection capabilities
+\end{itemize}
+
+\begin{bestpractice}{Collections Philosophy}
+Choose the right collection type for your use case, program to interfaces, and leverage the rich API provided by the Collections Framework.
+\end{bestpractice}
+
+\note{The Collections Framework is a masterpiece of object-oriented design, demonstrating how interfaces, implementations, and algorithms work together to provide a powerful and flexible data manipulation system. The next chapter will explore advanced OOP concepts including generics and lambda expressions that further enhance the Collections Framework capabilities.}

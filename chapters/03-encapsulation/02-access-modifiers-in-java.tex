@@ -67,6 +67,8 @@ public class BankDemo {
 }
 \end{lstlisting}
 
+Private access ensures data encapsulation and security.
+
 \subsection{Default (Package-Private) Access}
 
 When no access modifier is specified, the member is accessible only within the same package.
@@ -112,6 +114,8 @@ public class Customer {
     }
 }
 \end{lstlisting}
+
+Package-private access is useful for internal implementation classes.
 
 \subsection{Protected Access}
 
@@ -196,6 +200,8 @@ public class Test {
 }
 \end{lstlisting}
 
+Protected access enables inheritance while maintaining encapsulation.
+
 \subsection{Public Access}
 
 The \javainline{public} modifier provides access from anywhere.
@@ -228,3 +234,5 @@ public class AnyClass {
     }
 }
 \end{lstlisting}
+
+Public access is used for APIs and utility classes.

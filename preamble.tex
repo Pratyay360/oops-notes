@@ -42,7 +42,7 @@
 \usepackage{capt-of}
 
 % Optimize listings memory
-\lstset{inputencoding=utf8/latin1}
+\lstset{inputencoding=utf8}
 
 % ==================== JAVA CODE STYLE ====================
 \definecolor{JAVAPURPLE}{rgb}{0.5,0,0.35}
@@ -63,8 +63,11 @@
     showspaces=false,
     showstringspaces=false,
     breaklines=true,
+    breakatwhitespace=true,
+    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
     frame=none,
     captionpos=b,
+    columns=flexible,
     morekeywords={public, private, protected, static, final, void, class, interface, extends, implements, new, this, super, return, if, else, for, while, do, switch, case, break, default, try, catch, finally, throw, throws, import, package, record, var, sealed, permits, yield}
 }
 
@@ -99,7 +102,13 @@
 \usepackage{longtable}
 
 % Optimize table memory
-\setlength{\LTchunksize}{20}
+\setlength{\LTchunksize}{20pt}
+
+% Fix overfull/underfull boxes
+\tolerance=1000
+\emergencystretch=3em
+\hfuzz=2pt
+\vfuzz=2pt
 
 % ==================== BIBLIOGRAPHY ====================
 \usepackage[style=numeric, sorting=nyt]{biblatex}
@@ -124,12 +133,13 @@
 
 % ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
 \usepackage[most]{tcolorbox}
+\tcbuselibrary{listings,breakable,skins}
 
 % ==================== CUSTOM ENVIRONMENTS ====================
 % Environment for notes
 \newenvironment{note}[1][Note]{%
     \tikzexternaldisable
-    \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1]
+    \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
     \tikzexternalenable
@@ -138,7 +148,7 @@
 % Environment for warnings
 \newenvironment{warning}[1][Warning]{%
     \tikzexternaldisable
-    \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1]
+    \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
     \tikzexternalenable
@@ -147,7 +157,7 @@
 % Environment for best practices
 \newenvironment{bestpractice}[1][Best Practice]{%
     \tikzexternaldisable
-    \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1]
+    \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
     \tikzexternalenable
@@ -156,7 +166,7 @@
 % Environment for examples
 \newenvironment{example}[1][Example]{%
     \tikzexternaldisable
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1]
+    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
     \tikzexternalenable
@@ -182,8 +192,8 @@
 \newcounter{listing}
 \newcommand{\listingname}{Listing}
 
-% ==================== CUSTOM CODE LISTING ENVIRONMENT ====================
-% Custom environment for breakable code listings using tcolorbox
+% ==================== CUSTOM CODE LISTING ENVIRONMENTS ====================
+% Primary javacode environment using tcolorbox (breakable)
 \newtcblisting{javacode}[2][]{
     listing only,
     breakable,
@@ -195,8 +205,8 @@
         language=Java,
         #1
     },
-    colback=gray!5!white,
-    colframe=gray!50!black,
+    colback=blue!5!white,
+    colframe=blue!50!black,
     arc=2pt,
     outer arc=2pt,
     leftrule=2pt,

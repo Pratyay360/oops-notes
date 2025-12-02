@@ -29,7 +29,7 @@ Method overloading allows multiple methods with the same name but different para
 
 \subsection{Basic Method Overloading}
 
-\begin{lstlisting}[language=Java, caption=Method Overloading Examples, breakable]
+\begin{lstlisting}[language=Java, caption=Method Overloading Examples]
 public class Calculator {
     
     // Overloaded methods for addition
@@ -113,7 +113,7 @@ public class Calculator {
 
 \subsection{Overloading Rules and Edge Cases}
 
-\begin{lstlisting}[language=Java, caption=Method Overloading Rules and Edge Cases, breakable]
+\begin{lstlisting}[language=Java, caption=Method Overloading Rules and Edge Cases]
 public class OverloadingRules {
     
     // Valid overloads - different parameter types
@@ -202,7 +202,7 @@ Runtime polymorphism occurs when a subclass provides a specific implementation o
 
 \subsection{Basic Method Overriding}
 
-\begin{lstlisting}[language=Java, caption=Method Overriding Examples, breakable]
+\begin{lstlisting}[language=Java, caption=Method Overriding Examples]
 public class Animal {
     protected String name;
     protected int age;
@@ -333,7 +333,7 @@ public class Bird extends Animal {
 
 \subsection{Polymorphic Behavior Demonstration}
 
-\begin{lstlisting}[language=Java, caption=Runtime Polymorphism in Action, breakable]
+\begin{lstlisting}[language=Java, caption=Runtime Polymorphism in Action]
 public class PolymorphismDemo {
     
     public static void demonstratePolymorphism() {
@@ -430,7 +430,7 @@ public class PolymorphismDemo {
 
 Abstract classes provide a base for polymorphic hierarchies.
 
-\begin{lstlisting}[language=Java, caption=Abstract Classes and Polymorphism, breakable]
+\begin{lstlisting}[language=Java, caption=Abstract Classes and Polymorphism]
 public abstract class Shape {
     protected String name;
     protected String color;
@@ -639,7 +639,7 @@ public class ShapePolymorphismDemo {
 
 Interfaces enable polymorphism by defining contracts that multiple classes can implement.
 
-\begin{lstlisting}[language=Java, caption=Interfaces and Polymorphism, breakable]
+\begin{lstlisting}[language=Java, caption=Interfaces and Polymorphism]
 public interface Drawable {
     void draw();
     void erase();
@@ -866,7 +866,7 @@ public class InterfacePolymorphismDemo {
 
 \subsection{Covariant Return Types}
 
-\begin{lstlisting}[language=Java, caption=Covariant Return Types, breakable]
+\begin{lstlisting}[language=Java, caption=Covariant Return Types]
 public class Animal {
     protected String name;
     
@@ -939,7 +939,7 @@ public class CovariantReturnDemo {
 
 \subsection{Dynamic Method Dispatch}
 
-\begin{lstlisting}[language=Java, caption=Dynamic Method Dispatch, breakable]
+\begin{lstlisting}[language=Java, caption=Dynamic Method Dispatch]
 public class PaymentProcessor {
     
     // Method that demonstrates dynamic method dispatch
@@ -1092,7 +1092,7 @@ class Cryptocurrency extends PaymentMethod {
 Code against interfaces rather than concrete classes to maximize flexibility.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Programming to Interfaces, breakable]
+\begin{lstlisting}[language=Java, caption=Programming to Interfaces]
 // Good: Programming to interface
 public class DataProcessor {
     private List<String> data;  // Interface reference
@@ -1135,7 +1135,7 @@ class SpecificProcessor implements Processor {
 Replace type-checking conditionals with polymorphic method calls.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Replacing Conditionals with Polymorphism, breakable]
+\begin{lstlisting}[language=Java, caption=Replacing Conditionals with Polymorphism]
 // Bad: Using conditionals
 public class ShapeRendererBad {
     public void render(Object shape) {
@@ -1201,7 +1201,7 @@ class Triangle extends Shape {
 Be careful not to accidentally hide static methods when overriding instance methods.
 \end{warning}
 
-\begin{lstlisting}[language=Java, caption=Common Polymorphism Pitfalls, breakable]
+\begin{lstlisting}[language=Java, caption=Common Polymorphism Pitfalls]
 public class PolymorphismPitfalls {
     
     // Pitfall 1: Method hiding vs overriding

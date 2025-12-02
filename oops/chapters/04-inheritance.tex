@@ -31,7 +31,7 @@ Each subclass inherits basic vehicle properties while adding its own specific fe
 
 In Java, inheritance is implemented using the \javainline{extends} keyword.
 
-\begin{lstlisting}[language=Java, caption=Basic Inheritance Example, breakable]
+\begin{lstlisting}[language=Java, caption=Basic Inheritance Example]
 // Superclass (Parent class)
 public class Animal {
     protected String name;
@@ -143,7 +143,7 @@ public class Cat extends Animal {
 
 Java supports single inheritance, where a class can extend only one superclass.
 
-\begin{lstlisting}[language=Java, caption=Single Inheritance, breakable]
+\begin{lstlisting}[language=Java, caption=Single Inheritance]
 public class Vehicle {
     protected String brand;
     protected int year;
@@ -217,7 +217,7 @@ public class Car extends Vehicle {
 
 In multilevel inheritance, a class is derived from another derived class.
 
-\begin{lstlisting}[language=Java, caption=Multilevel Inheritance, breakable]
+\begin{lstlisting}[language=Java, caption=Multilevel Inheritance]
 // Level 1: Base class
 public class ElectronicDevice {
     protected String brand;
@@ -348,7 +348,7 @@ public class Laptop extends Computer {
 
 In hierarchical inheritance, multiple classes inherit from the same base class.
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance, breakable]
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance]
 // Base class
 public class Shape {
     protected String name;
@@ -378,7 +378,7 @@ public class Shape {
 
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Circle, breakable]
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Circle]
 // Derived class 1
 public class Circle extends Shape {
     private double radius;
@@ -408,7 +408,7 @@ public class Circle extends Shape {
 
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Rectangle, breakable]
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Rectangle]
 // Derived class 2
 public class Rectangle extends Shape {
     protected double width;
@@ -443,7 +443,7 @@ public class Rectangle extends Shape {
 
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Triangle, breakable]
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Triangle]
 // Derived class 3
 public class Triangle extends Shape {
     private double side1;
@@ -495,7 +495,7 @@ public class Triangle extends Shape {
 
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Square, breakable]
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Square]
 // Derived class 4
 public class Square extends Rectangle {
     public Square(double side, String color) {
@@ -526,7 +526,7 @@ public class Square extends Rectangle {
 
 The \javainline{super} keyword is used to refer to the immediate parent class.
 
-\begin{lstlisting}[language=Java, caption=super Keyword Usage, breakable]
+\begin{lstlisting}[language=Java, caption=super Keyword Usage]
 public class Person {
     protected String name;
     protected int age;
@@ -555,7 +555,7 @@ public class Person {
 
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee subclass), breakable]
+\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee subclass)]
 public class Employee extends Person {
     private String employeeId;
     private String department;
@@ -579,7 +579,7 @@ public class Employee extends Person {
     }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee methods 1), breakable]
+\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee methods 1)]
     
     @Override
     public void celebrateBirthday() {
@@ -596,7 +596,7 @@ public class Employee extends Person {
     }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee methods 2), breakable]
+\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee methods 2)]
     
     public void work() {
         System.out.println(name + " is working in " + department);
@@ -619,7 +619,7 @@ public class Employee extends Person {
 Method overriding allows a subclass to provide a specific implementation of a method that is already defined in its superclass.
 
 % Split large overriding example to reduce TeX memory usage
-\begin{lstlisting}[language=Java, caption=Method Overriding: BankAccount base, breakable]
+\begin{lstlisting}[language=Java, caption=Method Overriding: BankAccount base]
 public class BankAccount {
     protected double balance;
     protected String accountNumber;
@@ -665,7 +665,7 @@ public class BankAccount {
 }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Method Overriding: SavingsAccount overrides, breakable]
+\begin{lstlisting}[language=Java, caption=Method Overriding: SavingsAccount overrides]
 public class SavingsAccount extends BankAccount {
     private double interestRate;
     private double minimumBalance;
@@ -708,7 +708,7 @@ public class SavingsAccount extends BankAccount {
 }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Method Overriding: CheckingAccount overrides, breakable]
+\begin{lstlisting}[language=Java, caption=Method Overriding: CheckingAccount overrides]
 public class CheckingAccount extends BankAccount {
     private double overdraftLimit;
     private double transactionFee;
@@ -758,7 +758,7 @@ public class CheckingAccount extends BankAccount {
 
 Understanding how constructors work in inheritance hierarchies is crucial.
 
-\begin{lstlisting}[language=Java, caption=Constructor Chaining: Vehicle, breakable]
+\begin{lstlisting}[language=Java, caption=Constructor Chaining: Vehicle]
 public class Vehicle {
     protected String brand;
     protected int year;
@@ -788,7 +788,7 @@ public class Vehicle {
 }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Constructor Chaining: Car extends Vehicle, breakable]
+\begin{lstlisting}[language=Java, caption=Constructor Chaining: Car extends Vehicle]
 public class Car extends Vehicle {
     private int numberOfDoors;
     private String fuelType;
@@ -876,7 +876,7 @@ public class ConstructorDemo {
 
 The \javainline{final} keyword can be used to prevent inheritance or method overriding.
 
-\begin{lstlisting}[language=Java, caption=Final Classes and Methods, breakable]
+\begin{lstlisting}[language=Java, caption=Final Classes and Methods]
 // Final class cannot be extended
 public final class ImmutableString {
     private final String value;
@@ -943,7 +943,7 @@ public class ChildClass extends ParentClass {
 
 Every class in Java implicitly inherits from the \javainline{Object} class.
 
-\begin{lstlisting}[language=Java, caption=Object Class Methods in Inheritance, breakable]
+\begin{lstlisting}[language=Java, caption=Object Class Methods in Inheritance]
 public class Book {
     private String title;
     private String author;
@@ -1047,7 +1047,7 @@ public class TextBook extends Book {
 Use inheritance when there's a clear "is-a" relationship. Use composition for "has-a" relationships.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Composition vs Inheritance, breakable]
+\begin{lstlisting}[language=Java, caption=Composition vs Inheritance]
 // Good: Clear "is-a" relationship
 public class Dog extends Animal {
     // Dog IS an Animal
@@ -1083,7 +1083,7 @@ public class Point extends ArrayList<Integer> {
 Subclasses should be substitutable for their base classes without altering program correctness.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Liskov Substitution Principle, breakable]
+\begin{lstlisting}[language=Java, caption=Liskov Substitution Principle]
 // Good: Rectangle and Square follow LSP
 public class Rectangle {
     protected double width;
@@ -1142,7 +1142,7 @@ public class Square implements Shape {
 Be careful when modifying base classes as it can break subclasses.
 \end{warning}
 
-\begin{lstlisting}[language=Java, caption=Common Inheritance Pitfalls, breakable]
+\begin{lstlisting}[language=Java, caption=Common Inheritance Pitfalls]
 public class InheritancePitfalls {
     
     // Pitfall 1: Breaking encapsulation

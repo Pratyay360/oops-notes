@@ -30,7 +30,7 @@ Java provides four access modifiers that control the visibility of classes, meth
 
 The \javainline{private} modifier restricts access to within the same class only.
 
-\begin{lstlisting}[language=Java, caption=Private Access Example, breakable]
+\begin{lstlisting}[language=Java, caption=Private Access Example]
 public class BankAccount {
     private double balance;          // Private field
     private String accountNumber;     // Private field
@@ -95,7 +95,7 @@ public class BankDemo {
 
 When no access modifier is specified, the member is accessible only within the same package.
 
-\begin{lstlisting}[language=Java, caption=Package-Private Access, breakable]
+\begin{lstlisting}[language=Java, caption=Package-Private Access]
 // File: com/banking/Account.java
 package com.banking;
 
@@ -141,7 +141,7 @@ public class Customer {
 
 The \javainline{protected} modifier allows access within the same package and to subclasses (even in different packages).
 
-\begin{lstlisting}[language=Java, caption=Protected Access Example, breakable]
+\begin{lstlisting}[language=Java, caption=Protected Access Example]
 // File: com/vehicle/Vehicle.java
 package com.vehicle;
 
@@ -224,7 +224,7 @@ public class Test {
 
 The \javainline{public} modifier provides access from anywhere.
 
-\begin{lstlisting}[language=Java, caption=Public Access Example, breakable]
+\begin{lstlisting}[language=Java, caption=Public Access Example]
 package com.utilities;
 
 public class MathHelper {
@@ -278,7 +278,7 @@ Getters and setters (accessor and mutator methods) provide controlled access to 
 
 \subsection{Standard Getters and Setters}
 
-\begin{lstlisting}[language=Java, caption=Basic Getters and Setters, breakable]
+\begin{lstlisting}[language=Java, caption=Basic Getters and Setters]
 public class Student {
     private String name;
     private int age;
@@ -339,7 +339,7 @@ public class Student {
 
 \subsection{Advanced Getter and Setter Patterns}
 
-\begin{lstlisting}[language=Java, caption=Advanced Getter/Setter Patterns, breakable]
+\begin{lstlisting}[language=Java, caption=Advanced Getter/Setter Patterns]
 public class Product {
     private String name;
     private double price;
@@ -410,7 +410,7 @@ public class Product {
 
 Immutable classes are a powerful form of encapsulation where objects cannot be modified after creation.
 
-\begin{lstlisting}[language=Java, caption=Immutable Class Implementation, breakable]
+\begin{lstlisting}[language=Java, caption=Immutable Class Implementation]
 public final class ImmutablePerson {
     private final String name;
     private final int age;
@@ -479,7 +479,7 @@ public final class ImmutablePerson {
 
 \subsection{When to Use Private}
 
-\begin{lstlisting}[language=Java, caption=Private Usage Best Practices, breakable]
+\begin{lstlisting}[language=Java, caption=Private Usage Best Practices]
 public class WellEncapsulatedClass {
     // Always make fields private unless there's a good reason not to
     private int id;
@@ -515,7 +515,7 @@ public class WellEncapsulatedClass {
 
 \subsection{Validation in Setters}
 
-\begin{lstlisting}[language=Java, caption=Input Validation in Setters, breakable]
+\begin{lstlisting}[language=Java, caption=Input Validation in Setters]
 public class ValidatedEmail {
     private String email;
     
@@ -556,7 +556,7 @@ While often used interchangeably, encapsulation and information hiding are relat
     \item \textbf{Information Hiding}: Hiding implementation details and exposing only necessary interfaces
 \end{itemize}
 
-\begin{lstlisting}[language=Java, caption=Encapsulation with Information Hiding, breakable]
+\begin{lstlisting}[language=Java, caption=Encapsulation with Information Hiding]
 public class Stack {
     private ArrayList<Object> items = new ArrayList<>();  // Encapsulation
     
@@ -593,7 +593,7 @@ public class Stack {
 Avoid returning references to mutable internal objects.
 \end{warning}
 
-\begin{lstlisting}[language=Java, caption=Encapsulation Pitfalls and Solutions, breakable]
+\begin{lstlisting}[language=Java, caption=Encapsulation Pitfalls and Solutions]
 public class EncapsulationPitfalls {
     
     // Pitfall 1: Exposing mutable objects
@@ -672,7 +672,7 @@ public class EncapsulationPitfalls {
 
 Java records provide a concise way to create immutable data carriers.
 
-\begin{lstlisting}[language=Java, caption=Using Records for Encapsulation, breakable]
+\begin{lstlisting}[language=Java, caption=Using Records for Encapsulation]
 // Record automatically provides:
 // - Private final fields
 // - Public getters
@@ -724,7 +724,7 @@ public class RecordDemo {
 
 Sealed classes provide controlled inheritance, enhancing encapsulation.
 
-\begin{lstlisting}[language=Java, caption=Sealed Classes for Better Encapsulation, breakable]
+\begin{lstlisting}[language=Java, caption=Sealed Classes for Better Encapsulation]
 // Sealed class controls which classes can extend it
 public sealed class Shape 
     permits Circle, Rectangle, Triangle {

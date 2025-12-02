@@ -130,120 +130,67 @@ public class Calculator {
         return a + b;
     }
     
-        public int add(int a, int b, int c) {
-    
-            return a + b + c;
-    
-        }
-    
+    public int add(int a, int b, int c) {
+        return a + b + c;
     }
-    
-    \end{lstlisting}
+}
+\end{lstlisting}
     
     
     
     \section{Modern Java: Records and Type Inference}
+
+Java has evolved significantly. Java 14 introduced \javainline{record} (standard in Java 16), and Java 10 introduced \javainline{var}. These features reduce boilerplate and improve readability.
+
+\subsection{Records}
+
+Records provide a compact syntax for declaring classes that are transparent holders for shallowly immutable data. They automatically generate constructors, accessors, \javainline{equals()}, \javainline{hashCode()}, and \javainline{toString()}.
+
+\begin{lstlisting}[language=Java, caption=Student Record (Java 16+)]
+// This single line generates a complete immutable data class
+public record StudentRecord(String name, int age, String studentId, double gpa) {
     
-    
-    
-    Java has evolved significantly. Java 14 introduced \javainline{record} (standard in Java 16), and Java 10 introduced \javainline{var}. These features reduce boilerplate and improve readability.
-    
-    
-    
-    \subsection{Records}
-    
-    Records provide a compact syntax for declaring classes that are transparent holders for shallowly immutable data. They automatically generate constructors, accessors, \javainline{equals()}, \javainline{hashCode()}, and \javainline{toString()}.
-    
-    
-    
-    \begin{lstlisting}[language=Java, caption=Student Record (Java 16+)]
-    
-    // This single line generates a complete immutable data class
-    
-    public record StudentRecord(String name, int age, String studentId, double gpa) {
-    
-        
-    
-        // Compact constructor for validation (optional)
-    
-        public StudentRecord {
-    
-            if (age < 0) {
-    
-                throw new IllegalArgumentException("Age cannot be negative");
-    
-            }
-    
-            if (gpa < 0.0 || gpa > 4.0) {
-    
-                throw new IllegalArgumentException("Invalid GPA");
-    
-            }
-    
+    // Compact constructor for validation (optional)
+    public StudentRecord {
+        if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative");
         }
-    
-        
-    
-        // You can still add instance methods
-    
-        public boolean isHonorStudent() {
-    
-            return gpa >= 3.5;
-    
+        if (gpa < 0.0 || gpa > 4.0) {
+            throw new IllegalArgumentException("Invalid GPA");
         }
-    
     }
     
-    \end{lstlisting}
-    
-    
-    
-    \subsection{Local Variable Type Inference (var)}
-    
-    The \javainline{var} keyword allows you to omit the explicit type of a local variable when it can be inferred from the initializer. This reduces verbosity without compromising static typing.
-    
-    
-    
-    \begin{lstlisting}[language=Java, caption=Using var for Cleaner Code]
-    
-    public class ModernSyntax {
-    
-        public void example() {
-    
-            // Traditional
-    
-            String name = "Alice";
-    
-            ArrayList<String> list = new ArrayList<>();
-    
-            
-    
-            // Modern (Inferred types)
-    
-            var modernName = "Alice";            // Inferred as String
-    
-            var modernList = new ArrayList<String>(); // Inferred as ArrayList<String>
-    
-            
-    
-            // Particularly useful for complex generic types
-    
-            var studentGrades = new HashMap<String, Map<String, Double>>();
-    
-            
-    
-            // In loops
-    
-            for (var entry : studentGrades.entrySet()) {
-    
-                System.out.println(entry.getKey() + ": " + entry.getValue());
-    
-            }
-    
-        }
-    
+    // You can still add instance methods
+    public boolean isHonorStudent() {
+        return gpa >= 3.5;
     }
-    
-    \end{lstlisting}
+}
+\end{lstlisting}
+
+\subsection{Local Variable Type Inference (var)}
+
+The \javainline{var} keyword allows you to omit the explicit type of a local variable when it can be inferred from the initializer. This reduces verbosity without compromising static typing.
+
+\begin{lstlisting}[language=Java, caption=Using var for Cleaner Code]
+public class ModernSyntax {
+    public void example() {
+        // Traditional
+        String name = "Alice";
+        ArrayList<String> list = new ArrayList<>();
+        
+        // Modern (Inferred types)
+        var modernName = "Alice";            // Inferred as String
+        var modernList = new ArrayList<String>(); // Inferred as ArrayList<String>
+        
+        // Particularly useful for complex generic types
+        var studentGrades = new HashMap<String, Map<String, Double>>();
+        
+        // In loops
+        for (var entry : studentGrades.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+    }
+}
+\end{lstlisting}
     
     

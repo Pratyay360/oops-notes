@@ -8,7 +8,7 @@ UML (Unified Modeling Language) class diagrams provide a visual representation o
     % Student class
     \node[class] (student) at (0,0) {
         \begin{tabular}{l}
-        \extbf{Student}\\\hline
+        \textbf{Student}\\\hline
         - name: String\\
         - age: int\\
         - studentId: String\\
@@ -25,7 +25,7 @@ UML (Unified Modeling Language) class diagrams provide a visual representation o
     % Course class
     \node[class] (course) at (6,0) {
         \begin{tabular}{l}
-        \extbf{Course}\\\hline
+        \textbf{Course}\\\hline
         - courseCode: String\\
         - title: String\\
         - credits: int\\\hline
@@ -39,7 +39,7 @@ UML (Unified Modeling Language) class diagrams provide a visual representation o
     % Enrollment class (association)
     \node[class] (enrollment) at (3,-4) {
         \begin{tabular}{l}
-        \extbf{Enrollment}\\\hline
+        \textbf{Enrollment}\\\hline
         - grade: char\\
         - semester: String\\\hline
         + Enrollment(grade, semester)\\

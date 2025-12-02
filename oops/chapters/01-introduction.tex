@@ -7,7 +7,7 @@
 \begin{example}[OOP vs Procedural Programming]
 In procedural programming, we focus on procedures and functions that operate on data. In OOP, we focus on objects that contain both data and the methods that operate on that data.
 
-\begin{lstlisting}[language=Java, caption=Procedural Approach, breakable]
+\begin{lstlisting}[language=Java, caption=Procedural Approach]
 // Procedural approach
 public class ProceduralExample {
     public static void main(String[] args) {
@@ -28,7 +28,7 @@ public class ProceduralExample {
 }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, caption=Object-Oriented Approach, breakable]
+\begin{lstlisting}[language=Java, caption=Object-Oriented Approach]
 // Object-oriented approach
 public class Person {
     private String name;
@@ -99,7 +99,7 @@ Object-oriented programming is built on four fundamental principles:
 
 \concept{Encapsulation} is the bundling of data (attributes) and methods that operate on the data into a single unit (class). It also involves restricting direct access to some of an object's components, which is known as data hiding.
 
-\begin{lstlisting}[language=Java, caption=Encapsulation Example, breakable]
+\begin{lstlisting}[language=Java, caption=Encapsulation Example]
 public class BankAccount {
     private double balance;  // Private data (hidden)
     
@@ -128,7 +128,7 @@ public class BankAccount {
 
 \concept{Inheritance} is a mechanism where a new class derives attributes and methods from an existing class. This promotes code reusability and establishes a relationship between parent and child classes.
 
-\begin{lstlisting}[language=Java, caption=Inheritance Example, breakable]
+\begin{lstlisting}[language=Java, caption=Inheritance Example]
 // Parent class
 public class Vehicle {
     protected String brand;
@@ -169,7 +169,7 @@ public class Car extends Vehicle {
 
 \concept{Polymorphism} allows objects of different classes to be treated as objects of a common superclass. It enables a single interface to represent different underlying forms (data types).
 
-\begin{lstlisting}[language=Java, caption=Polymorphism Example, breakable]
+\begin{lstlisting}[language=Java, caption=Polymorphism Example]
 public abstract class Animal {
     public abstract void makeSound();
 }
@@ -210,7 +210,7 @@ public class PolymorphismDemo {
 
 \concept{Abstraction} means hiding complex implementation details and showing only the essential features of the object. It helps to reduce programming complexity and effort.
 
-\begin{lstlisting}[language=Java, caption=Abstraction Example, breakable]
+\begin{lstlisting}[language=Java, caption=Abstraction Example]
 // Abstract class
 public abstract class DatabaseConnection {
     // Abstract method (no implementation)
@@ -281,7 +281,7 @@ Java was designed from the ground up as an object-oriented programming language.
     \item \textbf{Automatic memory management} with garbage collection
 \end{itemize}
 
-\begin{lstlisting}[language=Java, caption=Java's Object-Oriented Nature, breakable]
+\begin{lstlisting}[language=Java, caption=Java's Object-Oriented Nature]
 public class JavaOOPExample {
     public static void main(String[] args) {
         // Even the main method is inside a class

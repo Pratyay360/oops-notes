@@ -117,8 +117,7 @@
 \newcommand{\xmark}{\ensuremath{\times}}
 
 % ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
+\usepackage[most]{tcolorbox}
 
 % ==================== CUSTOM ENVIRONMENTS ====================
 % Environment for notes
@@ -168,3 +167,26 @@
 % Define a generic 'listing' counter so \captionof{listing}{...} works with non-floating code blocks
 \newcounter{listing}
 \newcommand{\listingname}{Listing}
+
+% ==================== CUSTOM CODE LISTING ENVIRONMENT ====================
+% Custom environment for breakable code listings using tcolorbox
+\newtcblisting{javacode}[2][]{
+    listing only,
+    breakable,
+    enhanced,
+    listing options={
+        style=JavaStyle,
+        language=Java,
+        #1
+    },
+    colback=gray!5!white,
+    colframe=gray!50!black,
+    arc=2pt,
+    outer arc=2pt,
+    leftrule=2pt,
+    rightrule=0.5pt,
+    toprule=0.5pt,
+    bottomrule=0.5pt,
+    title={#2},
+    fonttitle=\bfseries
+}

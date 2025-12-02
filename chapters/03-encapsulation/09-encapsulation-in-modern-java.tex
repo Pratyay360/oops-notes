@@ -1,0 +1,119 @@
+\section{Encapsulation in Modern Java}
+
+\subsection{Records (Java 14+)}
+
+Java records provide a concise way to create immutable data carriers.
+
+\begin{lstlisting}[language=Java, caption=Using Records for Encapsulation]
+// Record automatically provides:
+// - Private final fields
+// - Public getters
+// - Constructor
+// - equals(), hashCode(), toString()
+public record Person(String name, int age, String email) {
+    // Compact constructor for validation
+    public Person {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+        if (age < 0 || age > 120) {
+            throw new IllegalArgumentException("Invalid age: " + age);
+        }
+        if (email == null || !email.contains("@")) {
+            throw new IllegalArgumentException("Invalid email");
+        }
+    }
+    
+    // Additional methods
+    public boolean isAdult() {
+        return age >= 18;
+    }
+    
+    public Person withAge(int newAge) {
+        return new Person(name, newAge, email);
+    }
+}
+
+// Usage
+public class RecordDemo {
+    public static void main(String[] args) {
+        Person person = new Person("Alice", 25, "alice@example.com");
+        
+        // Automatic getters
+        System.out.println("Name: " + person.name());
+        System.out.println("Age: " + person.age());
+        
+        // Immutable
+        // person.age = 26;  // Error: cannot assign to final variable
+        
+        // Create new instance with modified data
+        Person olderPerson = person.withAge(26);
+    }
+}
+\end{lstlisting}
+
+\subsection{Sealed Classes (Java 17+)}
+
+Sealed classes provide controlled inheritance, enhancing encapsulation.
+
+\begin{lstlisting}[language=Java, caption=Sealed Classes for Better Encapsulation]
+// Sealed class controls which classes can extend it
+public sealed class Shape 
+    permits Circle, Rectangle, Triangle {
+    
+    private final String name;
+    
+    protected Shape(String name) {
+        this.name = name;
+    }
+    
+    public String getName() {
+        return name;
+    }
+    
+    public abstract double getArea();
+    
+    public abstract double getPerimeter();
+}
+
+// Permitted subclasses
+public final class Circle extends Shape {
+    private final double radius;
+    
+    public Circle(double radius) {
+        super("Circle");
+        this.radius = radius;
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+}
+
+public final class Rectangle extends Shape {
+    private final double width;
+    private final double height;
+    
+    public Rectangle(double width, double height) {
+        super("Rectangle");
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+}
+\end{lstlisting}

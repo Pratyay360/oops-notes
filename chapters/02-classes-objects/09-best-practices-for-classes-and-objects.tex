@@ -1,0 +1,44 @@
+\section{Best Practices for Classes and Objects}
+
+\begin{bestpractice}{Single Responsibility Principle}
+Each class should have only one reason to change. A class should focus on a single responsibility.
+\end{bestpractice}
+
+\begin{bestpractice}{Encapsulation}
+Keep fields private and provide public methods to access and modify them. This protects the object's internal state.
+\end{bestpractice}
+
+\begin{bestpractice}{Immutable Objects}
+Consider making objects immutable when possible. This makes them thread-safe and easier to reason about.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Immutable Class Example]
+public final class ImmutablePoint {
+    private final double x;
+    private final double y;
+    
+    public ImmutablePoint(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+    
+    public double getX() { return x; }
+    public double getY() { return y; }
+    
+    // No setters - object cannot be modified after creation
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof ImmutablePoint)) return false;
+        ImmutablePoint other = (ImmutablePoint) obj;
+        return Double.compare(x, other.x) == 0 && 
+               Double.compare(y, other.y) == 0;
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
+    }
+}
+\end{lstlisting}

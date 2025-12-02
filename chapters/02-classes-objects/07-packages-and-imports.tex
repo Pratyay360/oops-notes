@@ -1,0 +1,45 @@
+\section{Packages and Imports}
+
+Packages are used to group related classes and interfaces. They provide a namespace for the classes they contain, which helps to avoid naming conflicts.
+
+\subsection{Creating Packages}
+
+To create a package, you use the \javainline{package} keyword at the beginning of your Java file. The directory structure should match the package name.
+
+\begin{lstlisting}[language=Java, caption=Creating a Package]
+// Save as com/example/utils/StringUtils.java
+package com.example.utils;
+
+public class StringUtils {
+    public static boolean isEmpty(String str) {
+        return str == null || str.trim().isEmpty();
+    }
+}
+\end{lstlisting}
+
+\subsection{Importing Classes}
+
+To use a class from another package, you need to import it using the \javainline{import} keyword.
+
+\begin{lstlisting}[language=Java, caption=Importing Classes]
+// Save as com/example/Main.java
+package com.example;
+
+// Import a single class
+import com.example.utils.StringUtils;
+
+// Import all classes from a package
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String text = "Hello";
+        if (!StringUtils.isEmpty(text)) {
+            System.out.println("Text is not empty");
+        }
+        
+        List<String> list = new ArrayList<>();
+        list.add("One");
+    }
+}
+\end{lstlisting}

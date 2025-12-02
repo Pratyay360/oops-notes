@@ -1,0 +1,57 @@
+\section{Static Members}
+
+Static members belong to the class rather than to any specific instance.
+
+\begin{lstlisting}[language=Java, caption=Static Members]
+public class MathUtils {
+    // Static constant
+    public static final double PI = 3.14159265359;
+    public static final double E = 2.71828182846;
+    
+    // Static variable
+    private static int calculationCount = 0;
+    
+    // Static method - can be called without creating an object
+    public static double circleArea(double radius) {
+        calculationCount++;
+        return PI * radius * radius;
+    }
+    
+    public static double circleCircumference(double radius) {
+        calculationCount++;
+        return 2 * PI * radius;
+    }
+    
+    // Static method to access static variable
+    public static int getCalculationCount() {
+        return calculationCount;
+    }
+    
+    // Static block - executed when class is loaded
+    static {
+        System.out.println("MathUtils class loaded");
+        calculationCount = 0;
+    }
+    
+    // Instance method
+    public void resetCalculationCount() {
+        calculationCount = 0;
+    }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        // Calling static methods without creating object
+        double area1 = MathUtils.circleArea(5.0);
+        double area2 = MathUtils.circleArea(10.0);
+        
+        System.out.println("Area 1: " + area1);
+        System.out.println("Area 2: " + area2);
+        System.out.println("Calculations: " + MathUtils.getCalculationCount());
+        
+        // Static import allows direct access
+        import static java.lang.Math.*;
+        double result = sqrt(16) + pow(2, 3);
+    }
+}
+\end{lstlisting}

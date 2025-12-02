@@ -1,0 +1,250 @@
+\section{Common OOP Pitfalls}
+
+
+\subsection{Over-Engineering}
+
+\begin{lstlisting}[language=Java, caption=Over-Engineering Pitfalls]
+import java.util.*;
+
+public class OverEngineeringPitfalls {
+    
+    // BAD: Over-engineered simple task
+    interface MessageSender {
+        void send(String message);
+    }
+    
+    interface MessageValidator {
+        boolean validate(String message);
+    }
+    
+    interface MessageFormatter {
+        String format(String message);
+    }
+    
+    interface MessageLogger {
+        void log(String message);
+    }
+    
+    class EmailMessageSender implements MessageSender {
+        public void send(String message) {
+            System.out.println("Email: " + message);
+        }
+    }
+    
+    class SimpleMessageValidator implements MessageValidator {
+        public boolean validate(String message) {
+            return message != null && !message.trim().isEmpty();
+        }
+    }
+    
+    class PrefixMessageFormatter implements MessageFormatter {
+        public String format(String message) {
+            return "PREFIX: " + message;
+        }
+    }
+    
+    class ConsoleMessageLogger implements MessageLogger {
+        public void log(String message) {
+            System.out.println("LOG: " + message);
+        }
+    }
+    
+    class OverEngineeredMessageService {
+        private final MessageSender sender;
+        private final MessageValidator validator;
+        private final MessageFormatter formatter;
+        private final MessageLogger logger;
+        
+        public OverEngineeredMessageService(MessageSender sender, MessageValidator validator, 
+                                          MessageFormatter formatter, MessageLogger logger) {
+            this.sender = sender;
+            this.validator = validator;
+            this.formatter = formatter;
+            this.logger = logger;
+        }
+        
+        public void sendMessage(String message) {
+            logger.log("Sending message: " + message);
+            
+            if (!validator.validate(message)) {
+                logger.log("Message validation failed");
+                return;
+            }
+            
+            String formattedMessage = formatter.format(message);
+            sender.send(formattedMessage);
+            logger.log("Message sent successfully");
+        }
+    }
+    
+    // GOOD: Simple, appropriate solution
+    class SimpleMessageService {
+        public void sendMessage(String message) {
+            if (message == null || message.trim().isEmpty()) {
+                System.out.println("Cannot send empty message");
+                return;
+            }
+            
+            System.out.println("Message: " + message);
+        }
+    }
+    
+    // BAD: Unnecessary abstraction
+    abstract class AbstractDataProcessor<T> {
+        public final void processData(List<T> data) {
+            validateData(data);
+            List<T> processedData = transformData(data);
+            saveData(processedData);
+        }
+        
+        protected abstract void validateData(List<T> data);
+        protected abstract List<T> transformData(List<T> data);
+        protected abstract void saveData(List<T> data);
+    }
+    
+    class StringDataProcessor extends AbstractDataProcessor<String> {
+        protected void validateData(List<String> data) {
+            if (data == null) throw new IllegalArgumentException("Data cannot be null");
+        }
+        
+        protected List<String> transformData(List<String> data) {
+            return data.stream().map(String::toUpperCase).collect(Collectors.toList());
+        }
+        
+        protected void saveData(List<String> data) {
+            System.out.println("Saving: " + data);
+        }
+    }
+    
+    // GOOD: Simple, direct solution
+    class SimpleDataProcessor {
+        public void processStrings(List<String> data) {
+            if (data == null) {
+                throw new IllegalArgumentException("Data cannot be null");
+            }
+            
+            List<String> processedData = data.stream()
+                                            .map(String::toUpperCase)
+                                            .collect(Collectors.toList());
+            
+            System.out.println("Saving: " + processedData);
+        }
+    }
+    
+    // BAD: Premature optimization
+    class OptimizedCalculator {
+        private static final int CACHE_SIZE = 1000;
+        private final Map<String, Double> cache = new HashMap<>();
+        private int cacheHits = 0;
+        private int cacheMisses = 0;
+        
+        public double calculate(double a, double b, String operation) {
+            String key = a + "," + b + "," + operation;
+            
+            if (cache.containsKey(key)) {
+                cacheHits++;
+                return cache.get(key);
+            }
+            
+            cacheMisses++;
+            double result = performCalculation(a, b, operation);
+            
+            if (cache.size() < CACHE_SIZE) {
+                cache.put(key, result);
+            }
+            
+            return result;
+        }
+        
+        private double performCalculation(double a, double b, String operation) {
+            switch (operation) {
+                case "add": return a + b;
+                case "subtract": return a - b;
+                case "multiply": return a * b;
+                case "divide": return b != 0 ? a / b : 0;
+                default: throw new IllegalArgumentException("Unknown operation");
+            }
+        }
+        
+        public void printCacheStats() {
+            System.out.println("Cache hits: " + cacheHits);
+            System.out.println("Cache misses: " + cacheMisses);
+            System.out.println("Hit ratio: " + (cacheHits * 100.0 / (cacheHits + cacheMisses)) + "%");
+        }
+    }
+    
+    // GOOD: Simple, readable solution
+    class SimpleCalculator {
+        public double add(double a, double b) {
+            return a + b;
+        }
+        
+        public double subtract(double a, double b) {
+            return a - b;
+        }
+        
+        public double multiply(double a, double b) {
+            return a * b;
+        }
+        
+        public double divide(double a, double b) {
+            if (b == 0) {
+                throw new IllegalArgumentException("Cannot divide by zero");
+            }
+            return a / b;
+        }
+    }
+    
+    public static void demonstrateOverEngineering() {
+        System.out.println("=== Over-Engineering Examples ===");
+        
+        // Over-engineered message service
+        System.out.println("Over-engineered message service:");
+        OverEngineeredMessageService overEngineered = new OverEngineeredMessageService(
+            new EmailMessageSender(),
+            new SimpleMessageValidator(),
+            new PrefixMessageFormatter(),
+            new ConsoleMessageLogger()
+        );
+        overEngineered.sendMessage("Hello World");
+        
+        // Simple message service
+        System.out.println("\nSimple message service:");
+        SimpleMessageService simple = new SimpleMessageService();
+        simple.sendMessage("Hello World");
+        
+        // Over-engineered data processor
+        System.out.println("\nOver-engineered data processor:");
+        AbstractDataProcessor<String> overProcessor = new StringDataProcessor();
+        overProcessor.processData(Arrays.asList("hello", "world", "test"));
+        
+        // Simple data processor
+        System.out.println("\nSimple data processor:");
+        SimpleDataProcessor simpleProcessor = new SimpleDataProcessor();
+        simpleProcessor.processStrings(Arrays.asList("hello", "world", "test"));
+        
+        // Premature optimization
+        System.out.println("\nPremature optimization:");
+        OptimizedCalculator optimizedCalc = new OptimizedCalculator();
+        
+        // Use the calculator many times to see cache effect
+        for (int i = 0; i < 10; i++) {
+            optimizedCalc.calculate(5.0, 3.0, "add");
+            optimizedCalc.calculate(5.0, 3.0, "add"); // Same calculation - cache hit
+        }
+        
+        optimizedCalc.printCacheStats();
+        
+        // Simple calculator
+        System.out.println("\nSimple calculator:");
+        SimpleCalculator simpleCalc = new SimpleCalculator();
+        System.out.println("5 + 3 = " + simpleCalc.add(5.0, 3.0));
+        System.out.println("5 - 3 = " + simpleCalc.subtract(5.0, 3.0));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateOverEngineering();
+    }
+}
+\end{lstlisting}
+

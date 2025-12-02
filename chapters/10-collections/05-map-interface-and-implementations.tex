@@ -1,0 +1,220 @@
+\section{Map Interface and Implementations}
+
+
+The Map interface represents a collection of key-value pairs.
+
+\subsection{HashMap Implementation}
+
+\begin{lstlisting}[language=Java, caption=HashMap with OOP Concepts]
+import java.util.*;
+
+public class HashMapExample {
+    
+    // Book class for demonstration
+    static class Book {
+        private String isbn;
+        private String title;
+        private String author;
+        private double price;
+        private String genre;
+        
+        public Book(String isbn, String title, String author, double price, String genre) {
+            this.isbn = isbn;
+            this.title = title;
+            this.author = author;
+            this.price = price;
+            this.genre = genre;
+        }
+        
+        // Getters
+        public String getIsbn() { return isbn; }
+        public String getTitle() { return title; }
+        public String getAuthor() { return author; }
+        public double getPrice() { return price; }
+        public String getGenre() { return genre; }
+        
+        @Override
+        public String toString() {
+            return String.format("Book{isbn='%s', title='%s', author='%s', price=$%.2f, genre='%s'}", 
+                              isbn, title, author, price, genre);
+        }
+        
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Book other = (Book) obj;
+            return Objects.equals(isbn, other.isbn);
+        }
+        
+        @Override
+        public int hashCode() {
+            return Objects.hash(isbn);
+        }
+    }
+    
+    // Library management system
+    static class Library {
+        private Map<String, Book> booksByIsbn;
+        private Map<String, Set<Book>> booksByAuthor;
+        private Map<String, Set<Book>> booksByGenre;
+        private Map<String, Book> mostPopularByGenre;
+        
+        public Library() {
+            this.booksByIsbn = new HashMap<>();
+            this.booksByAuthor = new HashMap<>();
+            this.booksByGenre = new HashMap<>();
+            this.mostPopularByGenre = new HashMap<>();
+        }
+        
+        // Add book
+        public void addBook(Book book) {
+            booksByIsbn.put(book.getIsbn(), book);
+            
+            // Add to author map
+            booksByAuthor.computeIfAbsent(book.getAuthor(), 
+                k -> new HashSet<>()).add(book);
+            
+            // Add to genre map
+            booksByGenre.computeIfAbsent(book.getGenre(), 
+                k -> new HashSet<>()).add(book);
+            
+            System.out.println("Added book: " + book.getTitle());
+        }
+        
+        // Find book by ISBN
+        public Optional<Book> findBookByIsbn(String isbn) {
+            return Optional.ofNullable(booksByIsbn.get(isbn));
+        }
+        
+        // Get books by author
+        public Set<Book> getBooksByAuthor(String author) {
+            return booksByAuthor.getOrDefault(author, Collections.emptySet());
+        }
+        
+        // Get books by genre
+        public Set<Book> getBooksByGenre(String genre) {
+            return booksByGenre.getOrDefault(genre, Collections.emptySet());
+        }
+        
+        // Get all books by price range
+        public List<Book> getBooksByPriceRange(double min, double max) {
+            return booksByIsbn.values().stream()
+                         .filter(book -> book.getPrice() >= min && book.getPrice() <= max)
+                         .collect(Collectors.toList());
+        }
+        
+        // Get most popular book in genre
+        public void setMostPopular(String genre, Book book) {
+            mostPopularByGenre.put(genre, book);
+            System.out.println("Set most popular in " + genre + ": " + book.getTitle());
+        }
+        
+        // Get library statistics
+        public void displayLibraryStatistics() {
+            System.out.println("\nLibrary Statistics:");
+            System.out.println("Total books: " + booksByIsbn.size());
+            
+            // Books by genre
+            System.out.println("\nBooks by genre:");
+            booksByGenre.forEach((genre, books) -> {
+                System.out.println("  " + genre + ": " + books.size() + " books");
+                
+                // Average price by genre
+                double avgPrice = books.stream()
+                                   .mapToDouble(Book::getPrice)
+                                   .average()
+                                   .orElse(0.0);
+                System.out.println("    Average price: $" + String.format("%.2f", avgPrice));
+            });
+            
+            // Books by author
+            System.out.println("\nBooks by author:");
+            booksByAuthor.forEach((author, books) -> 
+                System.out.println("  " + author + ": " + books.size() + " books"));
+            
+            // Most popular books
+            System.out.println("\nMost popular books by genre:");
+            mostPopularByGenre.forEach((genre, book) -> 
+                System.out.println("  " + genre + ": " + book.getTitle()));
+        }
+        
+        // Search books
+        public List<Book> searchBooks(String query) {
+            String lowerQuery = query.toLowerCase();
+            return booksByIsbn.values().stream()
+                         .filter(book -> 
+                             book.getTitle().toLowerCase().contains(lowerQuery) ||
+                             book.getAuthor().toLowerCase().contains(lowerQuery) ||
+                             book.getGenre().toLowerCase().contains(lowerQuery))
+                         .collect(Collectors.toList());
+        }
+        
+        // Get expensive books
+        public List<Book> getExpensiveBooks(double threshold) {
+            return booksByIsbn.values().stream()
+                         .filter(book -> book.getPrice() > threshold)
+                         .sorted(Comparator.comparingDouble(Book::getPrice).reversed())
+                         .collect(Collectors.toList());
+        }
+        
+        // Display all books
+        public void displayAllBooks() {
+            System.out.println("All Books in Library:");
+            booksByIsbn.values().stream()
+                       .sorted(Comparator.comparing(Book::getTitle))
+                       .forEach(book -> System.out.println("  " + book));
+        }
+    }
+    
+    public static void demonstrateHashMap() {
+        Library library = new Library();
+        
+        // Add books
+        library.addBook(new Book("978-0134685997", "Effective Java", "Joshua Bloch", 45.99, "Programming"));
+        library.addBook(new Book("978-0132350884", "Clean Code", "Robert C. Martin", 42.99, "Programming"));
+        library.addBook(new Book("978-0201633610", "Design Patterns", "Gang of Four", 54.99, "Programming"));
+        library.addBook(new Book("978-0596009205", "Head First Design Patterns", "Eric Freeman", 44.99, "Programming"));
+        library.addBook(new Book("978-0134685991", "Effective Java 3rd Edition", "Joshua Bloch", 55.99, "Programming"));
+        library.addBook(new Book("978-1491904244", "Clean Architecture", "Robert C. Martin", 47.99, "Programming"));
+        library.addBook(new Book("978-0321765723", "The C++ Programming Language", "Bjarne Stroustrup", 59.99, "Programming"));
+        library.addBook(new Book("978-0131103627", "The C Programming Language", "Brian Kernighan", 49.99, "Programming"));
+        
+        // Display library
+        library.displayAllBooks();
+        
+        // Search for books
+        System.out.println("\nSearch results for 'Java':");
+        List<Book> javaBooks = library.searchBooks("Java");
+        javaBooks.forEach(book -> System.out.println("  " + book));
+        
+        // Get books by author
+        System.out.println("\nBooks by Joshua Bloch:");
+        Set<Book> blochBooks = library.getBooksByAuthor("Joshua Bloch");
+        blochBooks.forEach(book -> System.out.println("  " + book));
+        
+        // Get programming books
+        System.out.println("\nProgramming books:");
+        Set<Book> programmingBooks = library.getBooksByGenre("Programming");
+        programmingBooks.forEach(book -> System.out.println("  " + book));
+        
+        // Set most popular
+        library.setMostPopular("Programming", 
+            new Book("978-0134685997", "Effective Java", "Joshua Bloch", 45.99, "Programming"));
+        
+        // Get expensive books
+        System.out.println("\nExpensive books (>$50):");
+        List<Book> expensiveBooks = library.getExpensiveBooks(50.0);
+        expensiveBooks.forEach(book -> System.out.println("  " + book.getTitle() + 
+                                              " ($" + String.format("%.2f", book.getPrice()) + ")"));
+        
+        // Statistics
+        library.displayLibraryStatistics();
+    }
+    
+    public static void main(String[] args) {
+        demonstrateHashMap();
+    }
+}
+\end{lstlisting}
+

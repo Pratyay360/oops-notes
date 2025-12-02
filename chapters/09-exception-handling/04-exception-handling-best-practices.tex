@@ -1,0 +1,171 @@
+\section{Exception Handling Best Practices}
+
+
+Proper exception handling is crucial for writing robust and maintainable code.
+
+\subsection{Try-Catch-Finally Patterns}
+
+\begin{lstlisting}[language=Java, caption=Proper Exception Handling Patterns]
+public class ExceptionHandlingPatterns {
+    
+    // Good: Specific exception handling
+    public void goodSpecificHandling(String filename) {
+        try {
+            FileReader reader = new FileReader(filename);
+            BufferedReader bufferedReader = new BufferedReader(reader);
+            String line = bufferedReader.readLine();
+            System.out.println("First line: " + line);
+            bufferedReader.close();
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + filename);
+            System.err.println("Please check if the file exists and path is correct");
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+            System.err.println("Please check file permissions");
+        }
+    }
+    
+    // Bad: Generic exception handling
+    public void badGenericHandling(String filename) {
+        try {
+            FileReader reader = new FileReader(filename);
+            BufferedReader bufferedReader = new BufferedReader(reader);
+            String line = bufferedReader.readLine();
+            System.out.println("First line: " + line);
+            bufferedReader.close();
+        } catch (Exception e) {
+            System.err.println("Something went wrong"); // Not helpful
+        }
+    }
+    
+    // Good: Using finally for cleanup
+    public void goodFinallyHandling(String filename) {
+        FileReader reader = null;
+        try {
+            reader = new FileReader(filename);
+            BufferedReader bufferedReader = new BufferedReader(reader);
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                System.out.println(line);
+            }
+            bufferedReader.close();
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + filename);
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        } finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    System.err.println("Error closing file: " + e.getMessage());
+                }
+            }
+        }
+    }
+    
+    // Better: Using try-with-resources (Java 7+)
+    public void betterTryWithResources(String filename) {
+        try (FileReader reader = new FileReader(filename);
+             BufferedReader bufferedReader = new BufferedReader(reader)) {
+            
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                System.out.println(line);
+            }
+            
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + filename);
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+        // No need for finally - resources are automatically closed
+    }
+    
+    // Good: Multi-catch with similar exceptions
+    public void goodMultiCatch(String filename) {
+        try (FileReader reader = new FileReader(filename);
+             BufferedReader bufferedReader = new BufferedReader(reader)) {
+            
+            // Process file
+            
+        } catch (FileNotFoundException | NoSuchFileException e) {
+            System.err.println("File not found: " + filename);
+            System.err.println("Please check if the file exists");
+        } catch (IOException | SecurityException e) {
+            System.err.println("Error accessing file: " + e.getMessage());
+            System.err.println("Please check file permissions");
+        }
+    }
+    
+    // Good: Exception chaining
+    public void goodExceptionChaining(String data) {
+        try {
+            processData(data);
+        } catch (IllegalArgumentException e) {
+            throw new DataProcessingException("Failed to process data", e);
+        }
+    }
+    
+    private void processData(String data) throws IllegalArgumentException {
+        if (data == null || data.trim().isEmpty()) {
+            throw new IllegalArgumentException("Data cannot be null or empty");
+        }
+        // Process data...
+    }
+    
+    // Good: Custom exception with context
+    public void goodCustomException(double amount, double balance) {
+        if (amount > balance) {
+            throw new InsufficientFundsException(balance, amount);
+        }
+        // Process withdrawal...
+    }
+    
+    // Bad: Throwing generic exception
+    public void badGenericException(double amount, double balance) {
+        if (amount > balance) {
+            throw new RuntimeException("Insufficient funds"); // Not specific
+        }
+    }
+    
+    // Good: Logging exceptions
+    public void goodExceptionLogging(String operation) {
+        try {
+            performOperation(operation);
+        } catch (Exception e) {
+            // Log the full exception details
+            System.err.println("Exception in operation '" + operation + "':");
+            System.err.println("  Type: " + e.getClass().getSimpleName());
+            System.err.println("  Message: " + e.getMessage());
+            System.err.println("  Stack trace:");
+            e.printStackTrace();
+            
+            // Re-throw if necessary
+            throw new OperationFailedException("Operation '" + operation + "' failed", e);
+        }
+    }
+    
+    private void performOperation(String operation) throws Exception {
+        // Simulate operation that might fail
+        if ("FAIL".equals(operation)) {
+            throw new RuntimeException("Simulated failure");
+        }
+        System.out.println("Operation '" + operation + "' completed successfully");
+    }
+}
+
+// Supporting custom exception
+class DataProcessingException extends Exception {
+    public DataProcessingException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+
+class OperationFailedException extends RuntimeException {
+    public OperationFailedException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+\end{lstlisting}
+

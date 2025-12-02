@@ -1,0 +1,360 @@
+\section{Inheritance Best Practices}
+
+
+\subsection{Proper Inheritance Design}
+
+\begin{lstlisting}[language=Java, caption=Inheritance Best Practices]
+import java.util.*;
+
+public class InheritanceBestPractices {
+    
+    // BAD: Inheritance for code reuse when composition would be better
+    static class BadArrayList extends ArrayList<String> {
+        private int addCount = 0;
+        
+        @Override
+        public boolean add(String e) {
+            addCount++;
+            return super.add(e);
+        }
+        
+        @Override
+        public void add(int index, String element) {
+            addCount++;
+            super.add(index, element);
+        }
+        
+        public int getAddCount() {
+            return addCount;
+        }
+        
+        // Problem: Other methods like addAll also call add internally
+        // This breaks the counting mechanism
+    }
+    
+    // GOOD: Composition over inheritance
+    static class GoodListCounter {
+        private final List<String> list;
+        private int addCount = 0;
+        
+        public GoodListCounter() {
+            this.list = new ArrayList<>();
+        }
+        
+        public boolean add(String e) {
+            addCount++;
+            return list.add(e);
+        }
+        
+        public void add(int index, String element) {
+            addCount++;
+            list.add(index, element);
+        }
+        
+        public boolean addAll(Collection<? extends String> c) {
+            addCount += c.size();
+            return list.addAll(c);
+        }
+        
+        public int getAddCount() {
+            return addCount;
+        }
+        
+        // Delegate other methods as needed
+        public int size() {
+            return list.size();
+        }
+        
+        public String get(int index) {
+            return list.get(index);
+        }
+        
+        public boolean remove(Object o) {
+            return list.remove(o);
+        }
+        
+        public List<String> getUnmodifiableList() {
+            return Collections.unmodifiableList(list);
+        }
+    }
+    
+    // BAD: Fragile base class problem
+    static class BadBaseClass {
+        public void process() {
+            setup();
+            doWork();
+            cleanup();
+        }
+        
+        protected void setup() {
+            System.out.println("Base setup");
+        }
+        
+        protected void doWork() {
+            System.out.println("Base work");
+        }
+        
+        protected void cleanup() {
+            System.out.println("Base cleanup");
+        }
+    }
+    
+    static class BadDerivedClass extends BadBaseClass {
+        @Override
+        protected void setup() {
+            System.out.println("Derived setup");
+            super.setup(); // If forgotten, breaks the process
+        }
+        
+        @Override
+        protected void doWork() {
+            System.out.println("Derived work");
+            // Forgot to call super.doWork()
+        }
+        
+        @Override
+        protected void cleanup() {
+            System.out.println("Derived cleanup");
+            super.cleanup(); // If forgotten, breaks the process
+        }
+    }
+    
+    // GOOD: Template Method Pattern
+    static abstract class GoodBaseClass {
+        public final void process() { // Final to prevent breaking the algorithm
+            setup();
+            doWork();
+            cleanup();
+        }
+        
+        private void setup() {
+            System.out.println("Base setup");
+            additionalSetup(); // Hook for subclasses
+        }
+        
+        protected void additionalSetup() {
+            // Default implementation - can be overridden
+        }
+        
+        protected abstract void doWork(); // Must be implemented
+        
+        private void cleanup() {
+            System.out.println("Base cleanup");
+            additionalCleanup(); // Hook for subclasses
+        }
+        
+        protected void additionalCleanup() {
+            // Default implementation - can be overridden
+        }
+    }
+    
+    static class GoodDerivedClass extends GoodBaseClass {
+        @Override
+        protected void additionalSetup() {
+            System.out.println("Derived additional setup");
+        }
+        
+        @Override
+        protected void doWork() {
+            System.out.println("Derived work");
+        }
+        
+        @Override
+        protected void additionalCleanup() {
+            System.out.println("Derived additional cleanup");
+        }
+    }
+    
+    // BAD: Violating Liskov Substitution Principle
+    static class BadRectangle {
+        protected double width;
+        protected double height;
+        
+        public BadRectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        public void setWidth(double width) {
+            this.width = width;
+        }
+        
+        public void setHeight(double height) {
+            this.height = height;
+        }
+        
+        public double getWidth() {
+            return width;
+        }
+        
+        public double getHeight() {
+            return height;
+        }
+        
+        public double getArea() {
+            return width * height;
+        }
+    }
+    
+    static class BadSquare extends BadRectangle {
+        public BadSquare(double side) {
+            super(side, side);
+        }
+        
+        @Override
+        public void setWidth(double width) {
+            super.setWidth(width);
+            super.setHeight(width); // Maintain square property
+        }
+        
+        @Override
+        public void setHeight(double height) {
+            super.setHeight(height);
+            super.setWidth(height); // Maintain square property
+        }
+        
+        // Problem: Breaks LSP - a Square is not a proper Rectangle
+        // Setting width affects height, which violates Rectangle's contract
+    }
+    
+    // GOOD: Proper inheritance hierarchy
+    static abstract class GoodShape {
+        public abstract double getArea();
+        public abstract double getPerimeter();
+        
+        public void printInfo() {
+            System.out.println(String.format("Area: %.2f, Perimeter: %.2f", 
+                                             getArea(), getPerimeter()));
+        }
+    }
+    
+    static class GoodRectangle extends GoodShape {
+        protected double width;
+        protected double height;
+        
+        public GoodRectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        public void setWidth(double width) {
+            this.width = width;
+        }
+        
+        public void setHeight(double height) {
+            this.height = height;
+        }
+        
+        public double getWidth() {
+            return width;
+        }
+        
+        public double getHeight() {
+            return height;
+        }
+        
+        @Override
+        public double getArea() {
+            return width * height;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * (width + height);
+        }
+    }
+    
+    static class GoodSquare extends GoodShape {
+        private double side;
+        
+        public GoodSquare(double side) {
+            this.side = side;
+        }
+        
+        public void setSide(double side) {
+            this.side = side;
+        }
+        
+        public double getSide() {
+            return side;
+        }
+        
+        @Override
+        public double getArea() {
+            return side * side;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 4 * side;
+        }
+    }
+    
+    public static void demonstrateInheritance() {
+        System.out.println("=== BAD Inheritance Examples ===");
+        
+        // BadArrayList problem
+        BadArrayList badList = new BadArrayList();
+        badList.add("A");
+        badList.add("B");
+        badList.addAll(Arrays.asList("C", "D", "E"));
+        
+        System.out.println("BadArrayList add count: " + badList.getAddCount());
+        System.out.println("BadArrayList size: " + badList.size());
+        System.out.println("Problem: addCount doesn't match actual additions!");
+        
+        // Fragile base class problem
+        System.out.println("\nFragile base class:");
+        BadBaseClass base = new BadBaseClass();
+        base.process();
+        
+        BadDerivedClass derived = new BadDerivedClass();
+        derived.process();
+        
+        // LSP violation
+        System.out.println("\nLSP violation:");
+        BadRectangle rectangle = new BadRectangle(5.0, 3.0);
+        rectangle.setWidth(4.0);
+        System.out.println("Rectangle area after width change: " + rectangle.getArea());
+        
+        BadRectangle square = new BadSquare(5.0);
+        square.setWidth(4.0); // This also changes height!
+        System.out.println("Square area after width change: " + square.getArea());
+        System.out.println("Square height: " + square.getHeight()); // Unexpected!
+        
+        System.out.println("\n=== GOOD Inheritance Examples ===");
+        
+        // Good composition
+        GoodListCounter goodList = new GoodListCounter();
+        goodList.add("A");
+        goodList.add("B");
+        goodList.addAll(Arrays.asList("C", "D", "E"));
+        
+        System.out.println("GoodListCounter add count: " + goodList.getAddCount());
+        System.out.println("GoodListCounter size: " + goodList.size());
+        System.out.println("Correct: addCount matches actual additions!");
+        
+        // Template method pattern
+        System.out.println("\nTemplate method pattern:");
+        GoodBaseClass goodBase = new GoodDerivedClass();
+        goodBase.process();
+        
+        // Proper inheritance hierarchy
+        System.out.println("\nProper inheritance hierarchy:");
+        List<GoodShape> shapes = Arrays.asList(
+            new GoodRectangle(5.0, 3.0),
+            new GoodSquare(5.0),
+            new GoodRectangle(2.0, 8.0)
+        );
+        
+        for (GoodShape shape : shapes) {
+            shape.printInfo();
+        }
+    }
+    
+    public static void main(String[] args) {
+        demonstrateInheritance();
+    }
+}
+\end{lstlisting}
+

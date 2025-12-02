@@ -1,0 +1,266 @@
+\section{Code Quality and Maintainability}
+
+
+\subsection{Writing Clean, Maintainable Code}
+
+\begin{lstlisting}[language=Java, caption=Code Quality Best Practices]
+import java.util.*;
+
+public class CodeQualityBestPractices {
+    
+    // BAD: Poor naming, long method, no comments
+    static class BadCode {
+        public List<String> proc(List<String> d, String t) {
+            List<String> r = new ArrayList<>();
+            for (String s : d) {
+                if (s.length() > 3 && s.contains(t)) {
+                    r.add(s.toUpperCase());
+                }
+            }
+            return r;
+        }
+    }
+    
+    // GOOD: Clear naming, well-documented, single responsibility
+    static class GoodCode {
+        /**
+         * Filters strings that contain the target text and have minimum length,
+         * then converts them to uppercase.
+         * 
+         * @param dataList List of strings to process
+         * @param targetText Text to search for in each string
+         * @return List of filtered and uppercase strings
+         */
+        public List<String> filterAndUppercaseStrings(List<String> dataList, String targetText) {
+            List<String> result = new ArrayList<>();
+            
+            for (String item : dataList) {
+                if (meetsFilterCriteria(item, targetText)) {
+                    result.add(item.toUpperCase());
+                }
+            }
+            
+            return result;
+        }
+        
+        private boolean meetsFilterCriteria(String text, String target) {
+            return text.length() > 3 && text.contains(target);
+        }
+    }
+    
+    // BAD: Magic numbers, no constants, complex logic
+    static class BadConstants {
+        public double calculatePrice(double basePrice, int quantity, String customerType) {
+            double discount = 0;
+            if (quantity > 10) {
+                if (customerType.equals("VIP")) {
+                    discount = 0.15;
+                } else if (customerType.equals("PREMIUM")) {
+                    discount = 0.1;
+                } else {
+                    discount = 0.05;
+                }
+            } else if (quantity > 5) {
+                if (customerType.equals("VIP")) {
+                    discount = 0.1;
+                } else if (customerType.equals("PREMIUM")) {
+                    discount = 0.05;
+                }
+            }
+            
+            return basePrice * quantity * (1 - discount);
+        }
+    }
+    
+    // GOOD: Constants, clear logic, well-structured
+    static class GoodConstants {
+        // Customer types
+        private static final String VIP_CUSTOMER = "VIP";
+        private static final String PREMIUM_CUSTOMER = "PREMIUM";
+        private static final String REGULAR_CUSTOMER = "REGULAR";
+        
+        // Quantity thresholds
+        private static final int HIGH_QUANTITY_THRESHOLD = 10;
+        private static final int MEDIUM_QUANTITY_THRESHOLD = 5;
+        
+        // Discount rates
+        private static final double VIP_HIGH_QUANTITY_DISCOUNT = 0.15;
+        private static final double VIP_MEDIUM_QUANTITY_DISCOUNT = 0.10;
+        private static final double PREMIUM_HIGH_QUANTITY_DISCOUNT = 0.10;
+        private static final double PREMIUM_MEDIUM_QUANTITY_DISCOUNT = 0.05;
+        private static final double REGULAR_HIGH_QUANTITY_DISCOUNT = 0.05;
+        
+        public double calculatePrice(double basePrice, int quantity, String customerType) {
+            double discount = calculateDiscount(quantity, customerType);
+            return basePrice * quantity * (1 - discount);
+        }
+        
+        private double calculateDiscount(int quantity, String customerType) {
+            if (quantity >= HIGH_QUANTITY_THRESHOLD) {
+                return getHighQuantityDiscount(customerType);
+            } else if (quantity >= MEDIUM_QUANTITY_THRESHOLD) {
+                return getMediumQuantityDiscount(customerType);
+            } else {
+                return 0.0;
+            }
+        }
+        
+        private double getHighQuantityDiscount(String customerType) {
+            switch (customerType) {
+                case VIP_CUSTOMER:
+                    return VIP_HIGH_QUANTITY_DISCOUNT;
+                case PREMIUM_CUSTOMER:
+                    return PREMIUM_HIGH_QUANTITY_DISCOUNT;
+                default:
+                    return REGULAR_HIGH_QUANTITY_DISCOUNT;
+            }
+        }
+        
+        private double getMediumQuantityDiscount(String customerType) {
+            switch (customerType) {
+                case VIP_CUSTOMER:
+                    return VIP_MEDIUM_QUANTITY_DISCOUNT;
+                case PREMIUM_CUSTOMER:
+                    return PREMIUM_MEDIUM_QUANTITY_DISCOUNT;
+                default:
+                    return 0.0;
+            }
+        }
+    }
+    
+    // BAD: No error handling, null pointer exceptions waiting to happen
+    static class BadErrorHandling {
+        public String getFullName(Person person) {
+            return person.getFirstName() + " " + person.getLastName();
+        }
+        
+        public int getAgeInYears(Person person) {
+            return (int) ((new Date().getTime() - person.getBirthDate().getTime()) / (365 * 24 * 60 * 60 * 1000));
+        }
+        
+        public List<String> getAddresses(Person person) {
+            return person.getAddresses().get(0).getStreetLines();
+        }
+    }
+    
+    // GOOD: Proper error handling, null checks, defensive programming
+    static class GoodErrorHandling {
+        public String getFullName(Person person) {
+            if (person == null) {
+                return "Unknown Person";
+            }
+            
+            String firstName = person.getFirstName();
+            String lastName = person.getLastName();
+            
+            if (firstName == null && lastName == null) {
+                return "Unknown Person";
+            } else if (firstName == null) {
+                return lastName;
+            } else if (lastName == null) {
+                return firstName;
+            } else {
+                return firstName + " " + lastName;
+            }
+        }
+        
+        public int getAgeInYears(Person person) {
+            if (person == null || person.getBirthDate() == null) {
+                return 0;
+            }
+            
+            try {
+                long currentTime = System.currentTimeMillis();
+                long birthTime = person.getBirthDate().getTime();
+                long ageInMillis = currentTime - birthTime;
+                
+                // Convert milliseconds to years (approximately)
+                return (int) (ageInMillis / (365L * 24 * 60 * 60 * 1000));
+            } catch (Exception e) {
+                return 0; // Return 0 if calculation fails
+            }
+        }
+        
+        public List<String> getAddresses(Person person) {
+            if (person == null || person.getAddresses() == null || person.getAddresses().isEmpty()) {
+                return Collections.emptyList();
+            }
+            
+            Address firstAddress = person.getAddresses().get(0);
+            if (firstAddress == null || firstAddress.getStreetLines() == null) {
+                return Collections.emptyList();
+            }
+            
+            return new ArrayList<>(firstAddress.getStreetLines());
+        }
+    }
+    
+    // Supporting classes for examples
+    static class Person {
+        private String firstName;
+        private String lastName;
+        private Date birthDate;
+        private List<Address> addresses;
+        
+        // Constructors, getters, setters omitted for brevity
+        public String getFirstName() { return firstName; }
+        public String getLastName() { return lastName; }
+        public Date getBirthDate() { return birthDate; }
+        public List<Address> getAddresses() { return addresses; }
+    }
+    
+    static class Address {
+        private List<String> streetLines;
+        
+        public List<String> getStreetLines() { return streetLines; }
+    }
+    
+    public static void demonstrateCodeQuality() {
+        List<String> testData = Arrays.asList("hello", "world", "test", "data", "quality");
+        
+        System.out.println("=== Code Quality Examples ===");
+        
+        // Bad vs Good code
+        BadCode badCode = new BadCode();
+        GoodCode goodCode = new GoodCode();
+        
+        List<String> badResult = badCode.proc(testData, "a");
+        List<String> goodResult = goodCode.filterAndUppercaseStrings(testData, "a");
+        
+        System.out.println("Bad code result: " + badResult);
+        System.out.println("Good code result: " + goodResult);
+        
+        // Constants
+        BadConstants badConstants = new BadConstants();
+        GoodConstants goodConstants = new GoodConstants();
+        
+        double badPrice = badConstants.calculatePrice(100.0, 15, "VIP");
+        double goodPrice = goodConstants.calculatePrice(100.0, 15, "VIP");
+        
+        System.out.println("\nBad constants price: $" + badPrice);
+        System.out.println("Good constants price: $" + goodPrice);
+        
+        // Error handling
+        BadErrorHandling badErrorHandling = new BadErrorHandling();
+        GoodErrorHandling goodErrorHandling = new GoodErrorHandling();
+        
+        Person person = new Person();
+        // Set some fields to null to test error handling
+        
+        try {
+            String badFullName = badErrorHandling.getFullName(null);
+            System.out.println("\nBad error handling with null: " + badFullName);
+        } catch (Exception e) {
+            System.out.println("\nBad error handling threw exception: " + e.getMessage());
+        }
+        
+        String goodFullName = goodErrorHandling.getFullName(null);
+        System.out.println("Good error handling with null: " + goodFullName);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateCodeQuality();
+    }
+}
+\end{lstlisting}
+

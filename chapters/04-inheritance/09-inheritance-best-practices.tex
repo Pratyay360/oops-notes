@@ -1,0 +1,94 @@
+\section{Inheritance Best Practices}
+
+\begin{bestpractice}{Favor Composition Over Inheritance}
+Use inheritance when there's a clear "is-a" relationship. Use composition for "has-a" relationships.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Composition vs Inheritance]
+// Good: Clear "is-a" relationship
+public class Dog extends Animal {
+    // Dog IS an Animal
+}
+
+// Good: Composition for "has-a" relationship
+public class Car {
+    private Engine engine;  // Car HAS an Engine
+    private Wheel[] wheels; // Car HAS wheels
+    
+    public Car() {
+        this.engine = new Engine();
+        this.wheels = new Wheel[4];
+        for (int i = 0; i < 4; i++) {
+            wheels[i] = new Wheel();
+        }
+    }
+}
+
+// Avoid: Inheritance when composition would be better
+public class Car extends Vehicle {
+    // Car IS a Vehicle - good
+}
+
+// Avoid: Unnecessary inheritance
+public class Point extends ArrayList<Integer> {
+    // Point is NOT a List - bad design
+    // Should use composition instead
+}
+\end{lstlisting}
+
+\begin{bestpractice}{Follow Liskov Substitution Principle}
+Subclasses should be substitutable for their base classes without altering program correctness.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Liskov Substitution Principle]
+// Good: Rectangle and Square follow LSP
+public class Rectangle {
+    protected double width;
+    protected double height;
+    
+    public void setWidth(double width) {
+        this.width = width;
+    }
+    
+    public void setHeight(double height) {
+        this.height = height;
+    }
+    
+    public double getArea() {
+        return width * height;
+    }
+}
+
+// Bad: Square extends Rectangle violates LSP
+public class Square extends Rectangle {
+    @Override
+    public void setWidth(double width) {
+        this.width = width;
+        this.height = width;  // Forces height = width
+    }
+    
+    @Override
+    public void setHeight(double height) {
+        this.height = height;
+        this.width = height;  // Forces width = height
+    }
+}
+
+// Better: Use separate classes or interfaces
+public interface Shape {
+    double getArea();
+}
+
+public class Rectangle implements Shape {
+    private double width;
+    private double height;
+    
+    // Implementation...
+}
+
+public class Square implements Shape {
+    private double side;
+    
+    // Implementation...
+}
+\end{lstlisting}

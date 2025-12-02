@@ -1,0 +1,95 @@
+\section{Constructors}
+
+A \concept{constructor} is a special method used to initialize objects. It has the same name as the class and no return type.
+
+\subsection{Types of Constructors}
+
+\begin{lstlisting}[language=Java, caption=Constructor Types]
+public class Book {
+    private String title;
+    private String author;
+    private double price;
+    private int pageCount;
+    
+    // Default constructor (no-argument)
+    public Book() {
+        this.title = "Unknown Title";
+        this.author = "Unknown Author";
+        this.price = 0.0;
+        this.pageCount = 0;
+        System.out.println("Default constructor called");
+    }
+    
+    // Parameterized constructor
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+        this.price = 0.0;
+        this.pageCount = 0;
+        System.out.println("Parameterized constructor (2 args) called");
+    }
+    
+    // Full parameterized constructor
+    public Book(String title, String author, double price, int pageCount) {
+        this.title = title;
+        this.author = author;
+        this.price = price;
+        this.pageCount = pageCount;
+        System.out.println("Full parameterized constructor called");
+    }
+    
+    // Copy constructor
+    public Book(Book other) {
+        this.title = other.title;
+        this.author = other.author;
+        this.price = other.price;
+        this.pageCount = other.pageCount;
+        System.out.println("Copy constructor called");
+    }
+    
+    // Constructor chaining using this()
+    public Book(String title, String author, double price) {
+        this(title, author, price, 0);  // Calls the full constructor
+        System.out.println("Constructor chaining example");
+    }
+}
+\end{lstlisting}
+
+\subsection{Constructor Rules and Best Practices}
+
+\begin{lstlisting}[language=Java, caption=Constructor Best Practices]
+public class Employee {
+    private final int id;           // Must be initialized in constructor
+    private String name;
+    private double salary;
+    private String department;
+    
+    // Good: Initialize all fields and validate input
+    public Employee(int id, String name, double salary, String department) {
+        // Validate parameters
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID must be positive");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+        if (salary < 0) {
+            throw new IllegalArgumentException("Salary cannot be negative");
+        }
+        
+        this.id = id;
+        this.name = name.trim();
+        this.salary = salary;
+        this.department = department != null ? department : "Unassigned";
+    }
+    
+    // Factory method alternative to constructor
+    public static Employee createIntern(int id, String name) {
+        return new Employee(id, name, 0.0, "Internship");
+    }
+    
+    public static Employee createManager(int id, String name, double salary) {
+        return new Employee(id, name, salary, "Management");
+    }
+}
+\end{lstlisting}

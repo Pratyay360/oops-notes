@@ -1,0 +1,66 @@
+\section{Final Classes and Methods}
+
+The \javainline{final} keyword can be used to prevent inheritance or method overriding.
+
+\begin{lstlisting}[language=Java, caption=Final Classes and Methods]
+// Final class cannot be extended
+public final class ImmutableString {
+    private final String value;
+    
+    public ImmutableString(String value) {
+        this.value = value;
+    }
+    
+    public String getValue() {
+        return value;
+    }
+    
+    // Final method cannot be overridden
+    public final int getLength() {
+        return value.length();
+    }
+    
+    // This class cannot be extended
+}
+
+// This would cause compilation error
+// public class ExtendedString extends ImmutableString {
+//     // Error: Cannot inherit from final class
+// }
+
+public class ParentClass {
+    // Final method - cannot be overridden by subclasses
+    public final void finalMethod() {
+        System.out.println("This is a final method");
+    }
+    
+    // Regular method - can be overridden
+    public void regularMethod() {
+        System.out.println("This is a regular method");
+    }
+    
+    // Final static method - cannot be hidden
+    public static final void staticFinalMethod() {
+        System.out.println("This is a final static method");
+    }
+}
+
+public class ChildClass extends ParentClass {
+    // This is allowed
+    @Override
+    public void regularMethod() {
+        System.out.println("Overridden regular method");
+    }
+    
+    // This would cause compilation error
+    // @Override
+    // public void finalMethod() {
+    //     System.out.println("Cannot override final method");
+    // }
+    
+    // This would cause compilation error
+    // public static void staticFinalMethod() {
+    //     System.out.println("Cannot hide final static method");
+    // }
+}
+\end{lstlisting}

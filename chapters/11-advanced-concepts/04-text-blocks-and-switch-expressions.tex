@@ -1,0 +1,100 @@
+\section{Text Blocks and Switch Expressions}
+
+Modern Java introduces several features that streamline common coding patterns, improving readability and reducing boilerplate. Among these are Text Blocks and Switch Expressions.
+
+\subsection{Text Blocks (Java 15+)}
+Text Blocks simplify the declaration of multi-line string literals, eliminating the need for escape sequences (\javainline{\textbackslash{}n}, \javainline{\textbackslash{}t}, etc.) for newlines and indentation. This is particularly useful for embedding snippets of HTML, XML, SQL, or JSON directly into Java code.
+
+\begin{lstlisting}[language=Java, caption=Traditional vs. Text Block String]
+public class TextBlockExample {
+    public static void main(String[] args) {
+        // Traditional multi-line string (pre-Java 15)
+        String traditionalHtml = "<!DOCTYPE html>\n" +
+                                 "<html>\n" +
+                                 "    <body>\n" +
+                                 "        <h1>Hello, World!</h1>\n" +
+                                 "    </body>\n" +
+                                 "</html>";
+        System.out.println("---" + " Traditional HTML ---" + "\n" + traditionalHtml);
+
+        // Text Block (Java 15+)
+        String textBlockHtml = """
+                <!DOCTYPE html>
+                <html>
+                    <body>
+                        <h1>Hello, World!</h1>
+                    </body>
+                </html>""";
+        System.out.println("---" + " Text Block HTML ---" + "\n" + textBlockHtml);
+        
+        // Text blocks also handle JSON and SQL cleanly
+        String json = """
+                {
+                    \"name\": \"Alice\",
+                    \"age\": 30,
+                    \"city\": \"New York\"
+                }""";
+        System.out.println("\n---" + " JSON with Text Block ---" + "\n" + json);
+        
+        String sql = """
+                SELECT id, name, email
+                FROM users
+                WHERE status = 'active'
+                ORDER BY name;""";
+        System.out.println("\n---" + " SQL with Text Block ---" + "\n" + sql);
+    }
+}
+\end{lstlisting}
+
+\subsection{Switch Expressions (Java 14+)}
+Switch expressions, standard since Java 14, extend the \javainline{switch} statement to be used as an expression, meaning it can return a value. This often leads to more concise and readable code, especially when assigning values based on different cases. They also introduce the \javainline{\textrightarrow{}} (arrow) syntax, which implicitly breaks, and allow for multiple case labels separated by commas.
+
+\begin{lstlisting}[language=Java, caption=Traditional Switch Statement vs. Switch Expression]
+public class SwitchExpressionExample {
+    public static void main(String[] args) {
+        String day = "MONDAY";
+
+        // Traditional switch statement (pre-Java 14)
+        String typeOfDayTraditional;
+        switch (day) {
+            case "MONDAY":
+            case "TUESDAY":
+            case "WEDNESDAY":
+            case "THURSDAY":
+            case "FRIDAY":
+                typeOfDayTraditional = "Weekday";
+                break;
+            case "SATURDAY":
+            case "SUNDAY":
+                typeOfDayTraditional = "Weekend";
+                break;
+            default:
+                typeOfDayTraditional = "Unknown";
+                break;
+        }
+        System.out.println("Traditional: " + day + " is a " + typeOfDayTraditional);
+
+        // Switch Expression (Java 14+)
+        String typeOfDayModern = switch (day) {
+            case "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY" -> "Weekday";
+            case "SATURDAY", "SUNDAY" -> "Weekend";
+            default -> {
+                // Can contain multiple statements and use yield
+                System.out.println("Warning: Invalid day provided.");
+                yield "Unknown";
+            }
+        };
+        System.out.println("Modern:      " + day + " is a " + typeOfDayModern);
+        
+        // Switch expression with an enum
+        enum TrafficLight { RED, YELLOW, GREEN }
+        TrafficLight light = TrafficLight.YELLOW;
+        String action = switch (light) {
+            case RED -> "Stop";
+            case YELLOW -> "Prepare to stop";
+            case GREEN -> "Go";
+        };
+        System.out.println("Traffic light action: " + action);
+    }
+}
+\end{lstlisting}

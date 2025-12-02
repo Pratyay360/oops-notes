@@ -1,0 +1,71 @@
+\section{Encapsulation Best Practices}
+
+\subsection{When to Use Private}
+
+\begin{lstlisting}[language=Java, caption=Private Usage Best Practices]
+public class WellEncapsulatedClass {
+    // Always make fields private unless there's a good reason not to
+    private int id;
+    private String name;
+    private List<String> data;
+    
+    // Private helper methods for internal logic
+    private boolean validateId(int id) {
+        return id > 0;
+    }
+    
+    private void processData() {
+        // Internal processing logic
+    }
+    
+    // Private constructors for factory methods
+    private WellEncapsulatedClass(int id, String name) {
+        if (validateId(id)) {
+            this.id = id;
+            this.name = name;
+            this.data = new ArrayList<>();
+        } else {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+    }
+    
+    // Factory method instead of public constructor
+    public static WellEncapsulatedClass createValidInstance(int id, String name) {
+        return new WellEncapsulatedClass(id, name);
+    }
+}
+\end{lstlisting}
+
+\subsection{Validation in Setters}
+
+\begin{lstlisting}[language=Java, caption=Input Validation in Setters]
+public class ValidatedEmail {
+    private String email;
+    
+    public void setEmail(String email) {
+        if (email == null) {
+            throw new IllegalArgumentException("Email cannot be null");
+        }
+        
+        if (email.trim().isEmpty()) {
+            throw new IllegalArgumentException("Email cannot be empty");
+        }
+        
+        if (!isValidEmail(email)) {
+            throw new IllegalArgumentException("Invalid email format");
+        }
+        
+        this.email = email.toLowerCase().trim();
+    }
+    
+    private boolean isValidEmail(String email) {
+        // Simple email validation
+        return email.contains("@") && email.contains(".") && 
+               email.indexOf("@") < email.lastIndexOf(".");
+    }
+    
+    public String getEmail() {
+        return email;
+    }
+}
+\end{lstlisting}

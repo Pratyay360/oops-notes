@@ -1,0 +1,186 @@
+\section{Common Exception Handling Pitfalls}
+
+
+\begin{warning}{Exception Anti-Patterns}
+Avoid common mistakes that make exception handling ineffective.
+\end{warning}
+
+\begin{lstlisting}[language=Java, caption=Common Exception Handling Pitfalls]
+public class ExceptionPitfalls {
+    
+    // Pitfall 1: Catching Exception too broadly
+    public void catchTooBroadly() {
+        try {
+            riskyOperation();
+        } catch (Exception e) {
+            // Bad: Catches everything, including RuntimeException
+            System.out.println("Something went wrong"); // Not helpful
+        }
+    }
+    
+    // Pitfall 2: Swallowing exceptions
+    public void swallowExceptions() {
+        try {
+            riskyOperation();
+        } catch (IOException e) {
+            // Bad: Exception is caught but ignored
+            // No logging, no re-throwing, no handling
+        }
+    }
+    
+    // Pitfall 3: Using exceptions for flow control
+    public boolean useExceptionsForFlowControl(String input) {
+        try {
+            int number = Integer.parseInt(input);
+            return number > 0;
+        } catch (NumberFormatException e) {
+            // Bad: Using exception for normal flow control
+            return false;
+        }
+    }
+    
+    // Better: Proper validation instead of exception
+    public boolean properValidation(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            return false;
+        }
+        
+        try {
+            int number = Integer.parseInt(input);
+            return number > 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+    
+    // Pitfall 4: Throwing generic exceptions
+    public void throwGenericException(String data) {
+        if (data == null) {
+            throw new RuntimeException("Data is null"); // Not specific
+        }
+    }
+    
+    // Better: Throw specific exceptions
+    public void throwSpecificException(String data) {
+        if (data == null) {
+            throw new IllegalArgumentException("Data cannot be null");
+        }
+    }
+    
+    // Pitfall 5: Catching but not handling
+    public void catchButNotHandle() {
+        try {
+            riskyOperation();
+        } catch (IOException e) {
+            // Bad: Caught but not properly handled
+            System.out.println("Error occurred"); // Vague message
+            // No recovery attempt
+            // No logging of details
+        }
+    }
+    
+    // Better: Proper exception handling
+    public void properExceptionHandling() {
+        try {
+            riskyOperation();
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + e.getMessage());
+            System.err.println("Please check file path and permissions");
+            // Maybe try alternative approach
+        } catch (IOException e) {
+            System.err.println("I/O error: " + e.getMessage());
+            System.err.println("Please check file system status");
+            // Log full stack trace for debugging
+            e.printStackTrace();
+        }
+    }
+    
+    // Pitfall 6: Finally block with exceptions
+    public void finallyWithExceptions() {
+        try {
+            riskyOperation();
+        } catch (IOException e) {
+            System.err.println("Error in risky operation: " + e.getMessage());
+        } finally {
+            try {
+                cleanup();
+            } catch (Exception e) {
+                // Bad: Exception in finally can hide original exception
+                System.err.println("Cleanup failed: " + e.getMessage());
+            }
+        }
+    }
+    
+    // Better: Safe finally block
+    public void safeFinallyBlock() {
+        try {
+            riskyOperation();
+        } catch (IOException e) {
+            System.err.println("Error in risky operation: " + e.getMessage());
+        } finally {
+            try {
+                cleanup();
+            } catch (Exception e) {
+                // Log but don't hide original exception
+                System.err.println("Cleanup failed: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    // Pitfall 7: Over-logging
+    public void overLogging() {
+        try {
+            riskyOperation();
+        } catch (Exception e) {
+            // Bad: Logging too much information
+            System.out.println("EXCEPTION CAUGHT: " + e.toString());
+            System.out.println("CLASS: " + e.getClass().getName());
+            System.out.println("MESSAGE: " + e.getMessage());
+            System.out.println("CAUSE: " + e.getCause());
+            e.printStackTrace(); // May be too verbose for production
+        }
+    }
+    
+    // Better: Appropriate logging
+    public void appropriateLogging() {
+        try {
+            riskyOperation();
+        } catch (Exception e) {
+            // Log appropriate level of detail
+            System.err.println("Error in operation: " + e.getMessage());
+            
+            // Log stack trace only in debug mode
+            if (isDebugMode()) {
+                e.printStackTrace();
+            }
+            
+            // Consider using a logging framework
+            logger.error("Operation failed", e);
+        }
+    }
+    
+    private void riskyOperation() throws IOException {
+        // Simulate risky operation
+        if (Math.random() > 0.7) {
+            throw new IOException("Simulated I/O error");
+        }
+    }
+    
+    private void cleanup() {
+        // Simulate cleanup that might fail
+        if (Math.random() > 0.8) {
+            throw new RuntimeException("Cleanup failed");
+        }
+    }
+    
+    private boolean isDebugMode() {
+        return System.getProperty("debug", "false").equals("true");
+    }
+    
+    // Mock logger
+    private static final java.util.logging.Logger logger = 
+        java.util.logging.Logger.getLogger(ExceptionPitfalls.class.getName());
+}
+\end{lstlisting}
+

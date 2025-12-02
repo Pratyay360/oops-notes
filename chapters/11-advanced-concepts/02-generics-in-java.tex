@@ -1,0 +1,534 @@
+\section{Generics in Java}
+
+
+\concept{Generics} enable types (classes and interfaces) to be parameters when defining classes, interfaces, and methods. This provides stronger type checking at compile time and eliminates the need for casting.
+
+\subsection{Generic Classes}
+
+\begin{lstlisting}[language=Java, caption=Generic Class Example]
+public class GenericClassExample {
+    
+    // Generic Box class
+    static class Box<T> {
+        private T content;
+        
+        public Box() {
+            this.content = null;
+        }
+        
+        public Box(T content) {
+            this.content = content;
+        }
+        
+        public void setContent(T content) {
+            this.content = content;
+        }
+        
+        public T getContent() {
+            return content;
+        }
+        
+        public boolean isEmpty() {
+            return content == null;
+        }
+        
+        @Override
+        public String toString() {
+            return "Box{content=" + content + "}";
+        }
+    }
+    
+    // Generic Pair class
+    static class Pair<K, V> {
+        private K key;
+        private V value;
+        
+        public Pair(K key, V value) {
+            this.key = key;
+            this.value = value;
+        }
+        
+        public K getKey() { return key; }
+        public V getValue() { return value; }
+        
+        public void setKey(K key) { this.key = key; }
+        public void setValue(V value) { this.value = value; }
+        
+        @Override
+        public String toString() {
+            return "Pair{key=" + key + ", value=" + value + "}";
+        }
+    }
+    
+    // Generic Container class with multiple type parameters
+    static class Container<T, U, V> {
+        private T first;
+        private U second;
+        private V third;
+        
+        public Container(T first, U second, V third) {
+            this.first = first;
+            this.second = second;
+            this.third = third;
+        }
+        
+        public T getFirst() { return first; }
+        public U getSecond() { return second; }
+        public V getThird() { return third; }
+        
+        public void setFirst(T first) { this.first = first; }
+        public void setSecond(U second) { this.second = second; }
+        public void setThird(V third) { this.third = third; }
+        
+        @Override
+        public String toString() {
+            return String.format("Container{first=%s, second=%s, third=%s}", 
+                               first, second, third);
+        }
+    }
+    
+    public static void demonstrateGenericClasses() {
+        // Using Box with different types
+        Box<String> stringBox = new Box<>("Hello World");
+        Box<Integer> integerBox = new Box<>(42);
+        Box<Double> doubleBox = new Box<>();
+        doubleBox.setContent(3.14159);
+        
+        System.out.println("String box: " + stringBox);
+        System.out.println("Integer box: " + integerBox);
+        System.out.println("Double box: " + doubleBox);
+        
+        // Using Pair
+        Pair<String, Integer> studentScore = new Pair<>("Alice", 95);
+        Pair<String, String> cityCountry = new Pair<>("New York", "USA");
+        Pair<Integer, Boolean> availability = new Pair<>(101, true);
+        
+        System.out.println("\nStudent score: " + studentScore);
+        System.out.println("City and country: " + cityCountry);
+        System.out.println("Product availability: " + availability);
+        
+        // Using Container
+        Container<String, Integer, Double> productInfo = 
+            new Container<>("Laptop", 10, 999.99);
+        
+        System.out.println("\nProduct info: " + productInfo);
+        System.out.println("Product name: " + productInfo.getFirst());
+        System.out.println("Quantity: " + productInfo.getSecond());
+        System.out.println("Price: $" + productInfo.getThird());
+    }
+    
+    public static void main(String[] args) {
+        demonstrateGenericClasses();
+    }
+}
+\end{lstlisting}
+
+\subsection{Generic Methods}
+
+\begin{lstlisting}[language=Java, caption=Generic Methods Example]
+import java.util.*;
+
+public class GenericMethodsExample {
+    
+    // Generic method to swap elements in an array
+    public static <T> void swap(T[] array, int i, int j) {
+        if (i >= 0 && i < array.length && j >= 0 && j < array.length) {
+            T temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+        }
+    }
+    
+    // Generic method to find maximum element
+    public static <T extends Comparable<T>> T findMaximum(T[] array) {
+        if (array == null || array.length == 0) {
+            return null;
+        }
+        
+        T max = array[0];
+        for (int i = 1; i < array.length; i++) {
+            if (array[i].compareTo(max) > 0) {
+                max = array[i];
+            }
+        }
+        return max;
+    }
+    
+    // Generic method to count occurrences
+    public static <T> int countOccurrences(T[] array, T target) {
+        if (array == null) {
+            return 0;
+        }
+        
+        int count = 0;
+        for (T element : array) {
+            if (Objects.equals(element, target)) {
+                count++;
+            }
+        }
+        return count;
+    }
+    
+    // Generic method to reverse array
+    public static <T> T[] reverseArray(T[] array) {
+        if (array == null) {
+            return null;
+        }
+        
+        int left = 0;
+        int right = array.length - 1;
+        
+        while (left < right) {
+            swap(array, left, right);
+            left++;
+            right--;
+        }
+        
+        return array;
+    }
+    
+    // Generic method to filter array
+    public static <T> List<T> filterArray(T[] array, Predicate<T> predicate) {
+        List<T> result = new ArrayList<>();
+        if (array != null) {
+            for (T element : array) {
+                if (predicate.test(element)) {
+                    result.add(element);
+                }
+            }
+        }
+        return result;
+    }
+    
+    // Generic method to convert array to list
+    public static <T> List<T> arrayToList(T[] array) {
+        List<T> list = new ArrayList<>();
+        if (array != null) {
+            Collections.addAll(list, array);
+        }
+        return list;
+    }
+    
+    // Generic method with multiple type parameters
+    public static <K, V> Map<K, V> createMap(K[] keys, V[] values) {
+        if (keys == null || values == null || keys.length != values.length) {
+            throw new IllegalArgumentException("Keys and values arrays must be non-null and of equal length");
+        }
+        
+        Map<K, V> map = new HashMap<>();
+        for (int i = 0; i < keys.length; i++) {
+            map.put(keys[i], values[i]);
+        }
+        return map;
+    }
+    
+    // Generic method to print array
+    public static <T> void printArray(T[] array, String label) {
+        System.out.print(label + ": [");
+        if (array != null) {
+            for (int i = 0; i < array.length; i++) {
+                System.out.print(array[i]);
+                if (i < array.length - 1) {
+                    System.out.print(", ");
+                }
+            }
+        }
+        System.out.println("]");
+    }
+    
+    public static void demonstrateGenericMethods() {
+        // Working with Integer array
+        Integer[] numbers = {5, 2, 8, 1, 9, 3, 7, 4, 6};
+        printArray(numbers, "Original numbers");
+        
+        // Find maximum
+        Integer maxNumber = findMaximum(numbers);
+        System.out.println("Maximum number: " + maxNumber);
+        
+        // Count occurrences
+        int countOf5 = countOccurrences(numbers, 5);
+        System.out.println("Count of 5: " + countOf5);
+        
+        // Swap elements
+        swap(numbers, 0, 4);
+        printArray(numbers, "After swapping 0 and 4");
+        
+        // Reverse array
+        reverseArray(numbers);
+        printArray(numbers, "After reversing");
+        
+        // Filter even numbers
+        List<Integer> evenNumbers = filterArray(numbers, n -> n % 2 == 0);
+        System.out.println("Even numbers: " + evenNumbers);
+        
+        // Working with String array
+        String[] words = {"apple", "banana", "cherry", "date", "elderberry"};
+        printArray(words, "Original words");
+        
+        // Find maximum (lexicographically)
+        String maxWord = findMaximum(words);
+        System.out.println("Maximum word: " + maxWord);
+        
+        // Filter words starting with 'a'
+        List<String> wordsStartingWithA = filterArray(words, word -> word.startsWith("a"));
+        System.out.println("Words starting with 'a': " + wordsStartingWithA);
+        
+        // Create map from arrays
+        String[] keys = {"name", "age", "city"};
+        String[] values = {"Alice", "25", "New York"};
+        Map<String, String> personMap = createMap(keys, values);
+        System.out.println("Person map: " + personMap);
+        
+        // Convert array to list
+        List<String> wordList = arrayToList(words);
+        System.out.println("Word list: " + wordList);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateGenericMethods();
+    }
+}
+\end{lstlisting}
+
+\subsection{Bounded Type Parameters}
+
+\begin{lstlisting}[language=Java, caption=Bounded Type Parameters Example]
+import java.util.*;
+
+public class BoundedTypeParametersExample {
+    
+    // Shape interface for demonstration
+    interface Shape {
+        double getArea();
+        double getPerimeter();
+        String getName();
+    }
+    
+    // Concrete shape implementations
+    static class Circle implements Shape {
+        private double radius;
+        
+        public Circle(double radius) {
+            this.radius = radius;
+        }
+        
+        @Override
+        public double getArea() {
+            return Math.PI * radius * radius;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * Math.PI * radius;
+        }
+        
+        @Override
+        public String getName() {
+            return "Circle";
+        }
+    }
+    
+    static class Rectangle implements Shape {
+        private double width;
+        private double height;
+        
+        public Rectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        @Override
+        public double getArea() {
+            return width * height;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * (width + height);
+        }
+        
+        @Override
+        public String getName() {
+            return "Rectangle";
+        }
+    }
+    
+    // Generic class with bounded type parameter
+    static class ShapeCalculator<T extends Shape> {
+        private List<T> shapes;
+        
+        public ShapeCalculator() {
+            this.shapes = new ArrayList<>();
+        }
+        
+        public void addShape(T shape) {
+            shapes.add(shape);
+        }
+        
+        public double calculateTotalArea() {
+            return shapes.stream()
+                       .mapToDouble(Shape::getArea)
+                       .sum();
+        }
+        
+        public double calculateTotalPerimeter() {
+            return shapes.stream()
+                       .mapToDouble(Shape::getPerimeter)
+                       .sum();
+        }
+        
+        public T findLargestShapeByArea() {
+            return shapes.stream()
+                       .max(Comparator.comparingDouble(Shape::getArea))
+                       .orElse(null);
+        }
+        
+        public List<T> getShapesWithAreaGreaterThan(double threshold) {
+            return shapes.stream()
+                       .filter(shape -> shape.getArea() > threshold)
+                       .collect(Collectors.toList());
+        }
+        
+        public void displayAllShapes() {
+            System.out.println("All shapes:");
+            shapes.forEach(shape -> 
+                System.out.println("  " + shape.getName() + 
+                                  " - Area: " + String.format("%.2f", shape.getArea()) +
+                                  ", Perimeter: " + String.format("%.2f", shape.getPerimeter())));
+        }
+    }
+    
+    // Generic method with multiple bounds
+    public static <T extends Number & Comparable<T>> T findMaxInRange(T[] array, T min, T max) {
+        T result = null;
+        
+        for (T element : array) {
+            if (element.compareTo(min) >= 0 && element.compareTo(max) <= 0) {
+                if (result == null || element.compareTo(result) > 0) {
+                    result = element;
+                }
+            }
+        }
+        
+        return result;
+    }
+    
+    // Generic method with upper bounded wildcard
+    public static double sumOfList(List<? extends Number> list) {
+        return list.stream()
+                  .mapToDouble(Number::doubleValue)
+                  .sum();
+    }
+    
+    // Generic method with lower bounded wildcard
+    public static void addNumbers(List<? super Integer> list) {
+        for (int i = 1; i <= 5; i++) {
+            list.add(i);
+        }
+    }
+    
+    // Generic class with multiple bounds
+    static class Calculator<T extends Number & Comparable<T>> {
+        private List<T> numbers;
+        
+        public Calculator() {
+            this.numbers = new ArrayList<>();
+        }
+        
+        public void addNumber(T number) {
+            numbers.add(number);
+        }
+        
+        public T findMaximum() {
+            return numbers.stream()
+                       .max(Comparator.naturalOrder())
+                       .orElse(null);
+        }
+        
+        public T findMinimum() {
+            return numbers.stream()
+                       .min(Comparator.naturalOrder())
+                       .orElse(null);
+        }
+        
+        public double getAverage() {
+            return numbers.stream()
+                       .mapToDouble(Number::doubleValue)
+                       .average()
+                       .orElse(0.0);
+        }
+        
+        public List<T> getNumbersInRange(T min, T max) {
+            return numbers.stream()
+                       .filter(num -> num.compareTo(min) >= 0 && num.compareTo(max) <= 0)
+                       .collect(Collectors.toList());
+        }
+    }
+    
+    public static void demonstrateBoundedTypeParameters() {
+        // Working with ShapeCalculator
+        ShapeCalculator<Shape> shapeCalculator = new ShapeCalculator<>();
+        
+        shapeCalculator.addShape(new Circle(5.0));
+        shapeCalculator.addShape(new Rectangle(4.0, 6.0));
+        shapeCalculator.addShape(new Circle(3.0));
+        shapeCalculator.addShape(new Rectangle(2.0, 8.0));
+        
+        shapeCalculator.displayAllShapes();
+        
+        System.out.println("\nTotal area: " + String.format("%.2f", shapeCalculator.calculateTotalArea()));
+        System.out.println("Total perimeter: " + String.format("%.2f", shapeCalculator.calculateTotalPerimeter()));
+        
+        Shape largestShape = shapeCalculator.findLargestShapeByArea();
+        if (largestShape != null) {
+            System.out.println("Largest shape: " + largestShape.getName() + 
+                              " (Area: " + String.format("%.2f", largestShape.getArea()) + ")");
+        }
+        
+        List<Shape> largeShapes = shapeCalculator.getShapesWithAreaGreaterThan(20.0);
+        System.out.println("Shapes with area > 20: " + largeShapes.size());
+        
+        // Working with bounded methods
+        Integer[] integers = {1, 5, 3, 8, 2, 7, 4, 6};
+        Double[] doubles = {1.1, 5.5, 3.3, 8.8, 2.2, 7.7, 4.4, 6.6};
+        
+        Integer maxInRange = findMaxInRange(integers, 3, 7);
+        System.out.println("\nMax integer in range [3, 7]: " + maxInRange);
+        
+        Double maxDoubleInRange = findMaxInRange(doubles, 2.0, 6.0);
+        System.out.println("Max double in range [2.0, 6.0]: " + maxDoubleInRange);
+        
+        // Working with wildcards
+        List<Integer> integerList = Arrays.asList(1, 2, 3, 4, 5);
+        List<Double> doubleList = Arrays.asList(1.1, 2.2, 3.3, 4.4, 5.5);
+        
+        System.out.println("\nSum of integer list: " + sumOfList(integerList));
+        System.out.println("Sum of double list: " + sumOfList(doubleList));
+        
+        List<Number> numberList = new ArrayList<>();
+        addNumbers(numberList);
+        System.out.println("Numbers added to list: " + numberList);
+        
+        // Working with Calculator
+        Calculator<Integer> intCalculator = new Calculator<>();
+        intCalculator.addNumber(10);
+        intCalculator.addNumber(20);
+        intCalculator.addNumber(30);
+        intCalculator.addNumber(40);
+        intCalculator.addNumber(50);
+        
+        System.out.println("\nInteger Calculator:");
+        System.out.println("Maximum: " + intCalculator.findMaximum());
+        System.out.println("Minimum: " + intCalculator.findMinimum());
+        System.out.println("Average: " + String.format("%.2f", intCalculator.getAverage()));
+        
+        List<Integer> inRange = intCalculator.getNumbersInRange(15, 45);
+        System.out.println("Numbers in range [15, 45]: " + inRange);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateBoundedTypeParameters();
+    }
+}
+\end{lstlisting}
+

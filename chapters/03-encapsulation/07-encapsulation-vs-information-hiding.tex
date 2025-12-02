@@ -1,0 +1,39 @@
+\section{Encapsulation vs. Information Hiding}
+
+While often used interchangeably, encapsulation and information hiding are related but distinct concepts:
+
+\begin{itemize}
+    \item \textbf{Encapsulation}: Bundling data and methods together
+    \item \textbf{Information Hiding}: Hiding implementation details and exposing only necessary interfaces
+\end{itemize}
+
+\begin{lstlisting}[language=Java, caption=Encapsulation with Information Hiding]
+public class Stack {
+    private ArrayList<Object> items = new ArrayList<>();  // Encapsulation
+    
+    // Information hiding: users don't need to know we use ArrayList
+    public void push(Object item) {
+        items.add(item);
+    }
+    
+    public Object pop() {
+        if (isEmpty()) {
+            throw new EmptyStackException();
+        }
+        return items.remove(items.size() - 1);
+    }
+    
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+    
+    public int size() {
+        return items.size();
+    }
+    
+    // Internal implementation hidden - could change to LinkedList without affecting users
+    private void resizeIfNeeded() {
+        // Internal logic hidden from users
+    }
+}
+\end{lstlisting}

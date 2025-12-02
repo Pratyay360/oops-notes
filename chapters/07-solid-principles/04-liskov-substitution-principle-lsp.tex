@@ -1,0 +1,474 @@
+\section{Liskov Substitution Principle (LSP)}
+
+
+\subsection{Definition}
+
+The \concept{Liskov Substitution Principle} states that objects of a superclass should be replaceable with objects of its subclasses without breaking the application's correctness.
+
+\subsection{LSP Violation Example}
+
+\begin{lstlisting}[language=Java, caption=LSP Violation - Breaks Substitution]
+// Bad: Rectangle-Square relationship violates LSP
+public class Rectangle {
+    protected double width;
+    protected double height;
+    
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+    
+    public void setWidth(double width) {
+        this.width = width;
+    }
+    
+    public void setHeight(double height) {
+        this.height = height;
+    }
+    
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+    
+    public double getArea() {
+        return width * height;
+    }
+    
+    // Method that assumes rectangle behavior
+    public boolean isValidRectangle() {
+        return width > 0 && height > 0;
+    }
+}
+
+// Square extends Rectangle but violates LSP
+public class Square extends Rectangle {
+    
+    public Square(double side) {
+        super(side, side);
+    }
+    
+    @Override
+    public void setWidth(double width) {
+        this.width = width;
+        this.height = width;  // Forces height = width
+    }
+    
+    @Override
+    public void setHeight(double height) {
+        this.height = height;
+        this.width = height;  // Forces width = height
+    }
+    
+    // This breaks the rectangle contract
+    @Override
+    public boolean isValidRectangle() {
+        // A square is always valid if side > 0
+        return width > 0;  // Different behavior than Rectangle
+    }
+}
+
+// Code that breaks when Square is substituted for Rectangle
+public class RectangleTest {
+    
+    public static void testRectangle(Rectangle rectangle) {
+        rectangle.setWidth(5.0);
+        rectangle.setHeight(4.0);
+        
+        // This should be true for any Rectangle
+        assert rectangle.getWidth() == 5.0 : "Width should be 5.0";
+        assert rectangle.getHeight() == 4.0 : "Height should be 4.0";
+        assert rectangle.getArea() == 20.0 : "Area should be 20.0";
+        
+        System.out.println("Rectangle test passed");
+    }
+    
+    public static void main(String[] args) {
+        Rectangle rectangle = new Rectangle(0, 0);
+        testRectangle(rectangle);  // Works fine
+        
+        Rectangle square = new Square(0);
+        testRectangle(square);  // Fails! Square breaks rectangle behavior
+    }
+}
+
+// Another LSP violation example
+public class Bird {
+    
+    public void fly() {
+        System.out.println("Bird is flying");
+    }
+    
+    public void makeSound() {
+        System.out.println("Bird is making a sound");
+    }
+}
+
+public class Penguin extends Bird {
+    
+    @Override
+    public void fly() {
+        throw new UnsupportedOperationException("Penguins cannot fly");
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println("Penguin squawking");
+    }
+    
+    public void swim() {
+        System.out.println("Penguin is swimming");
+    }
+}
+
+// Code that breaks when Penguin is substituted for Bird
+public class BirdTest {
+    
+    public static void letBirdFly(Bird bird) {
+        bird.fly();  // Throws exception for Penguin!
+    }
+    
+    public static void main(String[] args) {
+        Bird sparrow = new Bird();
+        letBirdFly(sparrow);  // Works fine
+        
+        Bird penguin = new Penguin();
+        letBirdFly(penguin);  // Crashes!
+    }
+}
+\end{lstlisting}
+
+\subsection{LSP Compliant Solution}
+
+\begin{lstlisting}[language=Java, caption=LSP Compliant - Proper Substitution]
+// Good: Separate interfaces for different behaviors
+public interface Shape {
+    double calculateArea();
+    double calculatePerimeter();
+}
+
+public interface RectangleShape extends Shape {
+    void setWidth(double width);
+    void setHeight(double height);
+    double getWidth();
+    double getHeight();
+}
+
+public interface SquareShape extends Shape {
+    void setSide(double side);
+    double getSide();
+}
+
+// Rectangle implementation
+public class Rectangle implements RectangleShape {
+    private double width;
+    private double height;
+    
+    public Rectangle(double width, double height) {
+        if (width <= 0 || height <= 0) {
+            throw new IllegalArgumentException("Width and height must be positive");
+        }
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public void setWidth(double width) {
+        if (width > 0) this.width = width;
+    }
+    
+    @Override
+    public void setHeight(double height) {
+        if (height > 0) this.height = height;
+    }
+    
+    @Override
+    public double getWidth() { return width; }
+    
+    @Override
+    public double getHeight() { return height; }
+    
+    @Override
+    public double calculateArea() {
+        return width * height;
+    }
+    
+    @Override
+    public double calculatePerimeter() {
+        return 2 * (width + height);
+    }
+    
+    public boolean isSquare() {
+        return Math.abs(width - height) < 0.001;
+    }
+}
+
+// Square implementation
+public class Square implements SquareShape {
+    private double side;
+    
+    public Square(double side) {
+        if (side <= 0) {
+            throw new IllegalArgumentException("Side must be positive");
+        }
+        this.side = side;
+    }
+    
+    @Override
+    public void setSide(double side) {
+        if (side > 0) this.side = side;
+    }
+    
+    @Override
+    public double getSide() { return side; }
+    
+    @Override
+    public double calculateArea() {
+        return side * side;
+    }
+    
+    @Override
+    public double calculatePerimeter() {
+        return 4 * side;
+    }
+}
+
+// Better bird hierarchy
+public interface Bird {
+    void makeSound();
+    void eat();
+}
+
+public interface FlyingBird extends Bird {
+    void fly();
+}
+
+public interface SwimmingBird extends Bird {
+    void swim();
+}
+
+// Sparrow - can fly
+public class Sparrow implements FlyingBird {
+    
+    @Override
+    public void makeSound() {
+        System.out.println("Sparrow chirping");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println("Sparrow eating seeds");
+    }
+    
+    @Override
+    public void fly() {
+        System.out.println("Sparrow flying");
+    }
+}
+
+// Penguin - can swim but cannot fly
+public class Penguin implements SwimmingBird {
+    
+    @Override
+    public void makeSound() {
+        System.out.println("Penguin squawking");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println("Penguin eating fish");
+    }
+    
+    @Override
+    public void swim() {
+        System.out.println("Penguin swimming");
+    }
+}
+
+// Duck - can both fly and swim
+public class Duck implements FlyingBird, SwimmingBird {
+    
+    @Override
+    public void makeSound() {
+        System.out.println("Duck quacking");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println("Duck eating bread and plants");
+    }
+    
+    @Override
+    public void fly() {
+        System.out.println("Duck flying");
+    }
+    
+    @Override
+    public void swim() {
+        System.out.println("Duck swimming");
+    }
+}
+
+// Code that works with proper substitution
+public class BirdSanctuary {
+    
+    public void makeAllBirdsSing(List<Bird> birds) {
+        for (Bird bird : birds) {
+            bird.makeSound();  // Works for all birds
+        }
+    }
+    
+    public void letFlyingBirdsFly(List<FlyingBird> flyingBirds) {
+        for (FlyingBird bird : flyingBirds) {
+            bird.fly();  // Works only for flying birds
+        }
+    }
+    
+    public void letSwimmingBirdsSwim(List<SwimmingBird> swimmingBirds) {
+        for (SwimmingBird bird : swimmingBirds) {
+            bird.swim();  // Works only for swimming birds
+        }
+    }
+    
+    public static void main(String[] args) {
+        List<Bird> allBirds = List.of(
+            new Sparrow(),
+            new Penguin(),
+            new Duck()
+        );
+        
+        List<FlyingBird> flyingBirds = List.of(
+            new Sparrow(),
+            new Duck()
+        );
+        
+        List<SwimmingBird> swimmingBirds = List.of(
+            new Penguin(),
+            new Duck()
+        );
+        
+        BirdSanctuary sanctuary = new BirdSanctuary();
+        
+        sanctuary.makeAllBirdsSing(allBirds);
+        sanctuary.letFlyingBirdsFly(flyingBirds);
+        sanctuary.letSwimmingBirdsSwim(swimmingBirds);
+    }
+}
+
+// Another LSP example with proper inheritance
+public abstract class Vehicle {
+    protected String brand;
+    protected int year;
+    protected double speed;
+    
+    public Vehicle(String brand, int year) {
+        this.brand = brand;
+        this.year = year;
+        this.speed = 0.0;
+    }
+    
+    public abstract void start();
+    public abstract void stop();
+    public abstract void accelerate(double amount);
+    
+    // Common methods that work for all vehicles
+    public void brake(double amount) {
+        speed = Math.max(0, speed - amount);
+        System.out.println(brand + " braking to " + speed + " km/h");
+    }
+    
+    public String getBrand() { return brand; }
+    public int getYear() { return year; }
+    public double getSpeed() { return speed; }
+    protected void setSpeed(double speed) { this.speed = speed; }
+}
+
+public class Car extends Vehicle {
+    private int numberOfDoors;
+    
+    public Car(String brand, int year, int doors) {
+        super(brand, year);
+        this.numberOfDoors = doors;
+    }
+    
+    @Override
+    public void start() {
+        System.out.println("Starting car engine");
+        setSpeed(0.0);
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Stopping car engine");
+        setSpeed(0.0);
+    }
+    
+    @Override
+    public void accelerate(double amount) {
+        if (amount > 0) {
+            setSpeed(getSpeed() + amount);
+            System.out.println("Car accelerating to " + getSpeed() + " km/h");
+        }
+    }
+    
+    public int getNumberOfDoors() { return numberOfDoors; }
+}
+
+public class ElectricCar extends Car {
+    private double batteryLevel;
+    
+    public ElectricCar(String brand, int year, int doors, double batteryLevel) {
+        super(brand, year, doors);
+        this.batteryLevel = Math.max(0, Math.min(100, batteryLevel));
+    }
+    
+    @Override
+    public void start() {
+        if (batteryLevel > 0) {
+            System.out.println("Starting electric car");
+            setSpeed(0.0);
+        } else {
+            System.out.println("Cannot start: Battery is dead");
+        }
+    }
+    
+    @Override
+    public void accelerate(double amount) {
+        if (batteryLevel > 0 && amount > 0) {
+            setSpeed(getSpeed() + amount);
+            batteryLevel -= amount * 0.1;  // Consume battery
+            System.out.println("Electric car accelerating to " + getSpeed() + " km/h");
+            System.out.println("Battery level: " + batteryLevel + "%");
+        } else {
+            System.out.println("Cannot accelerate: Battery is dead");
+        }
+    }
+    
+    public double getBatteryLevel() { return batteryLevel; }
+    public void charge(double amount) {
+        batteryLevel = Math.min(100, batteryLevel + amount);
+        System.out.println("Charging battery to " + batteryLevel + "%");
+    }
+}
+
+// Code that works with proper substitution
+public class VehicleTest {
+    
+    public static void testVehicle(Vehicle vehicle) {
+        // These operations should work for any Vehicle subclass
+        vehicle.start();
+        vehicle.accelerate(50.0);
+        vehicle.brake(20.0);
+        vehicle.stop();
+        
+        System.out.println("Vehicle test completed for " + vehicle.getBrand());
+    }
+    
+    public static void main(String[] args) {
+        Vehicle car = new Car("Toyota", 2020, 4);
+        Vehicle electricCar = new ElectricCar("Tesla", 2023, 4, 80.0);
+        
+        testVehicle(car);  // Works fine
+        testVehicle(electricCar);  // Also works fine - LSP satisfied
+    }
+}
+\end{lstlisting}
+

@@ -1,0 +1,249 @@
+\section{List Interface and Implementations}
+
+
+The List interface represents an ordered collection that allows duplicate elements.
+
+\subsection{ArrayList Implementation}
+
+\begin{lstlisting}[language=Java, caption=ArrayList with OOP Concepts]
+import java.util.*;
+
+public class ArrayListExample {
+    
+    // Custom class to demonstrate OOP with collections
+    static class Student {
+        private int id;
+        private String name;
+        private double gpa;
+        
+        public Student(int id, String name, double gpa) {
+            this.id = id;
+            this.name = name;
+            this.gpa = gpa;
+        }
+        
+        // Getters
+        public int getId() { return id; }
+        public String getName() { return name; }
+        public double getGpa() { return gpa; }
+        
+        @Override
+        public String toString() {
+            return String.format("Student{id=%d, name='%s', gpa=%.2f}", id, name, gpa);
+        }
+        
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Student other = (Student) obj;
+            return id == other.id;
+        }
+        
+        @Override
+        public int hashCode() {
+            return Objects.hash(id);
+        }
+    }
+    
+    public static void demonstrateArrayList() {
+        // Creating ArrayList
+        List<Student> students = new ArrayList<>();
+        
+        // Adding elements
+        students.add(new Student(1, "Alice Johnson", 3.8));
+        students.add(new Student(2, "Bob Smith", 3.5));
+        students.add(new Student(3, "Charlie Brown", 3.9));
+        
+        System.out.println("Initial students: " + students);
+        
+        // Inserting at specific position
+        students.add(1, new Student(4, "Diana Prince", 3.7));
+        System.out.println("After insertion: " + students);
+        
+        // Accessing elements
+        Student firstStudent = students.get(0);
+        System.out.println("First student: " + firstStudent.getName());
+        
+        // Searching
+        Student searchStudent = new Student(2, "Bob Smith", 3.5);
+        int index = students.indexOf(searchStudent);
+        System.out.println("Bob found at index: " + index);
+        
+        // Removing elements
+        students.remove(2); // Remove by index
+        students.remove(searchStudent); // Remove by object
+        System.out.println("After removals: " + students);
+        
+        // Iterating with different methods
+        System.out.println("\nIterating with for-each:");
+        for (Student student : students) {
+            System.out.println("  " + student.getName() + " (GPA: " + student.getGpa() + ")");
+        }
+        
+        System.out.println("\nIterating with iterator:");
+        Iterator<Student> iterator = students.iterator();
+        while (iterator.hasNext()) {
+            Student student = iterator.next();
+            System.out.println("  " + student.getName() + " (ID: " + student.getId() + ")");
+        }
+        
+        // Sorting with Comparator (OOP concept)
+        students.sort(Comparator.comparingDouble(Student::getGpa).reversed());
+        System.out.println("\nSorted by GPA (descending): " + students);
+        
+        // Filtering with streams (functional programming)
+        List<Student> highGpaStudents = students.stream()
+            .filter(student -> student.getGpa() >= 3.7)
+            .collect(Collectors.toList());
+        
+        System.out.println("\nHigh GPA students: " + highGpaStudents);
+        
+        // Using removeIf with lambda
+        students.removeIf(student -> student.getGpa() < 3.6);
+        System.out.println("After removing low GPA students: " + students);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateArrayList();
+    }
+}
+\end{lstlisting}
+
+\subsection{LinkedList Implementation}
+
+\begin{lstlisting}[language=Java, caption=LinkedList with OOP Concepts]
+public class LinkedListExample {
+    
+    // Task class for demonstration
+    static class Task {
+        private String description;
+        private int priority;
+        private boolean isCompleted;
+        
+        public Task(String description, int priority) {
+            this.description = description;
+            this.priority = priority;
+            this.isCompleted = false;
+        }
+        
+        // Getters and setters
+        public String getDescription() { return description; }
+        public int getPriority() { return priority; }
+        public boolean isCompleted() { return isCompleted; }
+        
+        public void complete() {
+            this.isCompleted = true;
+        }
+        
+        @Override
+        public String toString() {
+            return String.format("Task{desc='%s', priority=%d, completed=%s}", 
+                              description, priority, isCompleted);
+        }
+    }
+    
+    // TaskManager class using LinkedList
+    static class TaskManager {
+        private LinkedList<Task> tasks;
+        
+        public TaskManager() {
+            this.tasks = new LinkedList<>();
+        }
+        
+        // Add task to end of list
+        public void addTask(Task task) {
+            tasks.addLast(task);
+            System.out.println("Added task: " + task.getDescription());
+        }
+        
+        // Add high priority task to beginning
+        public void addHighPriorityTask(Task task) {
+            if (task.getPriority() <= 2) {
+                tasks.addFirst(task);
+                System.out.println("Added high priority task at front: " + task.getDescription());
+            } else {
+                tasks.addLast(task);
+                System.out.println("Added task: " + task.getDescription());
+            }
+        }
+        
+        // Complete next task
+        public Task completeNextTask() {
+            if (tasks.isEmpty()) {
+                System.out.println("No tasks to complete");
+                return null;
+            }
+            
+            Task nextTask = tasks.removeFirst();
+            nextTask.complete();
+            System.out.println("Completed task: " + nextTask.getDescription());
+            return nextTask;
+        }
+        
+        // Get all pending tasks
+        public List<Task> getPendingTasks() {
+            return tasks.stream()
+                     .filter(task -> !task.isCompleted())
+                     .collect(Collectors.toList());
+        }
+        
+        // Get tasks by priority
+        public List<Task> getTasksByPriority(int maxPriority) {
+            return tasks.stream()
+                     .filter(task -> task.getPriority() <= maxPriority)
+                     .collect(Collectors.toList());
+        }
+        
+        // Display all tasks
+        public void displayAllTasks() {
+            System.out.println("Current tasks:");
+            int index = 1;
+            for (Task task : tasks) {
+                System.out.println(index++ + ". " + task.getDescription() + 
+                                  " (Priority: " + task.getPriority() + 
+                                  ", Completed: " + task.isCompleted() + ")");
+            }
+        }
+        
+        // Clear completed tasks
+        public void clearCompletedTasks() {
+            tasks.removeIf(Task::isCompleted);
+            System.out.println("Cleared completed tasks");
+        }
+    }
+    
+    public static void demonstrateLinkedList() {
+        TaskManager taskManager = new TaskManager();
+        
+        // Add tasks
+        taskManager.addTask(new Task("Write report", 3));
+        taskManager.addHighPriorityTask(new Task("Fix critical bug", 1));
+        taskManager.addTask(new Task("Update documentation", 2));
+        taskManager.addHighPriorityTask(new Task("Client meeting", 1));
+        taskManager.addTask(new Task("Code review", 3));
+        
+        taskManager.displayAllTasks();
+        
+        // Complete some tasks
+        System.out.println("\nCompleting tasks:");
+        taskManager.completeNextTask();
+        taskManager.completeNextTask();
+        
+        taskManager.displayAllTasks();
+        
+        // Get high priority tasks
+        List<Task> highPriorityTasks = taskManager.getTasksByPriority(2);
+        System.out.println("\nHigh priority tasks: " + highPriorityTasks);
+        
+        // Get pending tasks
+        List<Task> pendingTasks = taskManager.getPendingTasks();
+        System.out.println("Pending tasks: " + pendingTasks);
+    }
+    
+    public static void main(String[] args) {
+        demonstrateLinkedList();
+    }
+}
+\end{lstlisting}
+

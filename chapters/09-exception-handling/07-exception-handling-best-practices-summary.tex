@@ -1,0 +1,31 @@
+\section{Exception Handling Best Practices Summary}
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{7cm}|p{4cm}|}
+\hline
+\textbf{Practice} & \textbf{Description} & \textbf{Benefit} \\
+\hline
+Be Specific & Catch specific exceptions before generic ones & Better error handling \\
+\hline
+Use Finally & Always clean up resources in finally block & Prevent resource leaks \\
+\hline
+Try-with-Resources & Use try-with-resources for AutoCloseable objects & Automatic cleanup \\
+\hline
+Custom Exceptions & Create meaningful custom exceptions & Better domain modeling \\
+\hline
+Exception Chaining & Preserve original exception information & Better debugging \\
+\hline
+Log Properly & Log sufficient context for debugging & Easier troubleshooting \\
+\hline
+Don't Swallow & Never catch exceptions without handling & Prevent silent failures \\
+\hline
+Fail Fast & Validate early and throw exceptions & Clear error detection \\
+\hline
+Document Exceptions & Document exceptions in Javadoc & Better API usage \\
+\hline
+\end{tabular}
+\caption{Exception Handling Best Practices}
+\end{table}
+

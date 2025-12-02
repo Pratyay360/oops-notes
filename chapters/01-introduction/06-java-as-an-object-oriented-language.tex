@@ -1,0 +1,30 @@
+\section{Java as an Object-Oriented Language}
+
+Java was designed from the ground up as an object-oriented programming language. Key features that make Java OOP-friendly:
+
+\begin{itemize}
+    \item \textbf{Everything is an object} (except primitive types)
+    \item \textbf{Strong encapsulation} with access modifiers
+    \item \textbf{Single inheritance} with interfaces for multiple inheritance
+    \item \textbf{Polymorphism} through method overriding and overloading
+    \item \textbf{Abstraction} through abstract classes and interfaces
+    \item \textbf{Automatic memory management} with garbage collection
+\end{itemize}
+
+\begin{lstlisting}[language=Java, caption=Java's Object-Oriented Nature]
+public class JavaOOPExample {
+    public static void main(String[] args) {
+        // Even the main method is inside a class
+        String text = "Hello, World!";  // String is an object
+        Integer number = 42;           // Wrapper class makes primitive an object
+        
+        // Arrays are objects
+        int[] numbers = {1, 2, 3, 4, 5};
+        
+        // Everything has methods
+        System.out.println(text.toUpperCase());
+        System.out.println(number.toString());
+        System.out.println("Length: " + numbers.length);
+    }
+}
+\end{lstlisting}

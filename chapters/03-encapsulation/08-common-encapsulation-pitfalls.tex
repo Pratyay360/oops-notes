@@ -1,0 +1,78 @@
+\section{Common Encapsulation Pitfalls}
+
+\begin{warning}{Exposing Internal State}
+Avoid returning references to mutable internal objects.
+\end{warning}
+
+\begin{lstlisting}[language=Java, caption=Encapsulation Pitfalls and Solutions]
+public class EncapsulationPitfalls {
+    
+    // Pitfall 1: Exposing mutable objects
+    private List<String> internalList = new ArrayList<>();
+    
+    public List<String> getInternalListBad() {
+        return internalList;  // Exposes internal list
+    }
+    
+    public List<String> getInternalListGood() {
+        return new ArrayList<>(internalList);  // Returns copy
+    }
+    
+    public List<String> getInternalListBetter() {
+        return Collections.unmodifiableList(internalList);  // Read-only view
+    }
+    
+    // Pitfall 2: Exposing array references
+    private int[] internalArray = {1, 2, 3, 4, 5};
+    
+    public int[] getArrayBad() {
+        return internalArray;  // Exposes internal array
+    }
+    
+    public int[] getArrayGood() {
+        return internalArray.clone();  // Returns copy
+    }
+    
+    // Pitfall 3: Inconsistent validation
+    public void setAge(int age) {
+        if (age > 0) {  // Inconsistent validation
+            this.age = age;
+        }
+    }
+    
+    public void updateAge(int age) {
+        if (age >= 0 && age <= 120) {  // Different validation rules
+            this.age = age;
+        }
+    }
+    
+    // Solution: Centralized validation
+    private int age;
+    
+    private boolean isValidAge(int age) {
+        return age >= 0 && age <= 120;
+    }
+    
+    public void setAge(int age) {
+        if (isValidAge(age)) {
+            this.age = age;
+        } else {
+            throw new IllegalArgumentException("Invalid age: " + age);
+        }
+    }
+    
+    // Pitfall 4: Leaking \javainline{this} from constructor
+    public class LeakingThis {
+        public LeakingThis() {
+            // register(this);  // Dangerous: object not fully constructed
+        }
+    }
+    
+    // Solution: Use factory methods
+    public static LeakingThis createInstance() {
+        LeakingThis instance = new LeakingThis();
+        // register(instance);  // Safe: object fully constructed
+        return instance;
+    }
+}
+\end{lstlisting}

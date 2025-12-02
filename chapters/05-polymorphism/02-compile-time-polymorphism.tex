@@ -1,0 +1,172 @@
+\section{Compile-Time Polymorphism (Method Overloading)}
+
+Method overloading allows multiple methods with the same name but different parameters in the same class.
+
+\subsection{Basic Method Overloading}
+
+\begin{lstlisting}[language=Java, caption=Method Overloading Examples]
+public class Calculator {
+    
+    // Overloaded methods for addition
+    public int add(int a, int b) {
+        System.out.println("Adding two integers");
+        return a + b;
+    }
+    
+    public double add(double a, double b) {
+        System.out.println("Adding two doubles");
+        return a + b;
+    }
+    
+    public int add(int a, int b, int c) {
+        System.out.println("Adding three integers");
+        return a + b + c;
+    }
+    
+    // Overloaded methods for multiplication
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+    
+    public double multiply(double a, double b) {
+        return a * b;
+    }
+    
+    public int multiply(int a, int b, int c) {
+        return a * b * c;
+    }
+    
+    // Overloaded methods with different parameter types
+    public String concatenate(String str1, String str2) {
+        return str1 + str2;
+    }
+    
+    public String concatenate(String str1, String str2, String str3) {
+        return str1 + str2 + str3;
+    }
+    
+    public String concatenate(String str, int num) {
+        return str + num;
+    }
+    
+    // Overloaded methods with varargs
+    public int sum(int... numbers) {
+        int total = 0;
+        for (int num : numbers) {
+            total += num;
+        }
+        return total;
+    }
+    
+    public double sum(double... numbers) {
+        double total = 0.0;
+        for (double num : numbers) {
+            total += num;
+        }
+        return total;
+    }
+    
+    // Demonstration
+    public static void main(String[] args) {
+        Calculator calc = new Calculator();
+        
+        // Different add methods called based on parameters
+        System.out.println(calc.add(5, 3));           // Calls add(int, int)
+        System.out.println(calc.add(5.5, 3.2));       // Calls add(double, double)
+        System.out.println(calc.add(1, 2, 3));        // Calls add(int, int, int)
+        
+        // Different concatenate methods
+        System.out.println(calc.concatenate("Hello", "World"));
+        System.out.println(calc.concatenate("Num: ", 42));
+        
+        // Varargs methods
+        System.out.println(calc.sum(1, 2, 3, 4, 5));
+        System.out.println(calc.sum(1.1, 2.2, 3.3));
+    }
+}
+\end{lstlisting}
+
+\subsection{Overloading Rules and Edge Cases}
+
+\begin{lstlisting}[language=Java, caption=Method Overloading Rules and Edge Cases]
+public class OverloadingRules {
+    
+    // Valid overloads - different parameter types
+    public void process(int num) {
+        System.out.println("Processing integer: " + num);
+    }
+    
+    public void process(double num) {
+        System.out.println("Processing double: " + num);
+    }
+    
+    public void process(String str) {
+        System.out.println("Processing string: " + str);
+    }
+    
+    // Valid overloads - different number of parameters
+    public void display(String name) {
+        System.out.println("Name: " + name);
+    }
+    
+    public void display(String name, int age) {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+    
+    public void display(String name, int age, String city) {
+        System.out.println("Name: " + name + ", Age: " + age + ", City: " + city);
+    }
+    
+    // Valid overloads - different parameter order
+    public void print(String text, int number) {
+        System.out.println("Text: " + text + ", Number: " + number);
+    }
+    
+    public void print(int number, String text) {
+        System.out.println("Number: " + number + ", Text: " + text);
+    }
+    
+    // Edge case: Type promotion and widening
+    public void calculate(int x) {
+        System.out.println("Integer version: " + x);
+    }
+    
+    public void calculate(long x) {
+        System.out.println("Long version: " + x);
+    }
+    
+    public void calculate(double x) {
+        System.out.println("Double version: " + x);
+    }
+    
+    // Edge case: Varargs and regular parameters
+    public void process(String... items) {
+        System.out.println("Varargs version");
+        for (String item : items) {
+            System.out.println("  " + item);
+        }
+    }
+    
+    public void process(String item) {
+        System.out.println("Single parameter version: " + item);
+    }
+    
+    // Demonstration of method resolution
+    public static void demonstrateMethodResolution() {
+        OverloadingRules obj = new OverloadingRules();
+        
+        // Type promotion examples
+        obj.calculate(10);        // Calls calculate(int)
+        obj.calculate(10L);       // Calls calculate(long)
+        obj.calculate(10.5);      // Calls calculate(double)
+        obj.calculate('A');       // Calls calculate(int) - char promoted to int
+        
+        // Ambiguity issues
+        // obj.process(10);        // Error: ambiguous between process(int) and process(long)
+        
+        // Varargs vs regular parameters
+        obj.process("Hello");     // Calls process(String) - more specific
+        obj.process("Hello", "World"); // Calls process(String...)
+    }
+}
+\end{lstlisting}

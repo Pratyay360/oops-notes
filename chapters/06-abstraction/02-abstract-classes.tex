@@ -1,0 +1,306 @@
+\section{Abstract Classes}
+
+An \concept{abstract class} is a class that cannot be instantiated and may contain abstract methods (methods without implementation).
+
+\subsection{Abstract Class Basics}
+
+\begin{lstlisting}[language=Java, caption=Abstract Class Fundamentals]
+// Abstract class definition
+public abstract class Vehicle {
+    protected String brand;
+    protected String model;
+    protected int year;
+    protected double speed;
+    
+    // Constructor for abstract class
+    public Vehicle(String brand, String model, int year) {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+        this.speed = 0.0;
+    }
+    
+    // Concrete method - has implementation
+    public void displayInfo() {
+        System.out.println("Vehicle: " + year + " " + brand + " " + model);
+        System.out.println("Current speed: " + speed + " km/h");
+    }
+    
+    // Abstract method - no implementation, must be overridden
+    public abstract void start();
+    public abstract void stop();
+    public abstract void accelerate(double amount);
+    public abstract void brake(double amount);
+    
+    // Abstract method with parameters
+    public abstract boolean needsMaintenance();
+    
+    // Template method - defines algorithm structure
+    public final void driveTrip(double distance) {
+        System.out.println("Starting trip of " + distance + " km");
+        start();
+        accelerate(60.0);  // Highway speed
+        
+        // Simulate driving
+        for (int i = 0; i < distance / 10; i++) {
+            System.out.println("Driving... (" + (i * 10) + " km)");
+        }
+        
+        brake(60.0);
+        stop();
+        System.out.println("Trip completed");
+        
+        if (needsMaintenance()) {
+            System.out.println("Vehicle needs maintenance!");
+        }
+    }
+    
+    // Getters and setters
+    public String getBrand() { return brand; }
+    public String getModel() { return model; }
+    public int getYear() { return year; }
+    public double getSpeed() { return speed; }
+    public void setSpeed(double speed) { this.speed = speed; }
+}
+
+// Concrete subclass implementing abstract methods
+public class Car extends Vehicle {
+    private int numberOfDoors;
+    private String fuelType;
+    private double mileage;
+    
+    public Car(String brand, String model, int year, int doors, String fuelType) {
+        super(brand, model, year);
+        this.numberOfDoors = doors;
+        this.fuelType = fuelType;
+        this.mileage = 0.0;
+    }
+    
+    // Implementing abstract methods
+    @Override
+    public void start() {
+        System.out.println("Starting " + fuelType + " engine of " + brand + " " + model);
+        speed = 0.0;
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Stopping " + brand + " " + model);
+        speed = 0.0;
+    }
+    
+    @Override
+    public void accelerate(double amount) {
+        speed += amount;
+        mileage += amount / 10;  // Simplified mileage calculation
+        System.out.println(brand + " " + model + " accelerating to " + speed + " km/h");
+    }
+    
+    @Override
+    public void brake(double amount) {
+        speed = Math.max(0, speed - amount);
+        System.out.println(brand + " " + model + " slowing to " + speed + " km/h");
+    }
+    
+    @Override
+    public boolean needsMaintenance() {
+        return mileage > 10000; // Needs maintenance after 10,000 km
+    }
+    
+    // Car-specific methods
+    public void openTrunk() {
+        System.out.println("Opening trunk of " + brand + " " + model);
+    }
+    
+    public void honk() {
+        System.out.println(brand + " " + model + " honks: Beep! Beep!");
+    }
+    
+    // Getters
+    public int getNumberOfDoors() { return numberOfDoors; }
+    public String getFuelType() { return fuelType; }
+    public double getMileage() { return mileage; }
+}
+
+// Another concrete subclass
+public class Motorcycle extends Vehicle {
+    private String type;
+    private boolean hasHelmet;
+    private double engineCC;
+    
+    public Motorcycle(String brand, String model, int year, String type, double engineCC) {
+        super(brand, model, year);
+        this.type = type;
+        this.engineCC = engineCC;
+        this.hasHelmet = false;
+    }
+    
+    @Override
+    public void start() {
+        System.out.println("Kick-starting " + engineCC + "cc motorcycle");
+        speed = 0.0;
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Stopping motorcycle");
+        speed = 0.0;
+    }
+    
+    @Override
+    public void accelerate(double amount) {
+        speed += amount * 1.2;  // Motorcycles accelerate faster
+        System.out.println(brand + " " + model + " accelerating to " + speed + " km/h");
+    }
+    
+    @Override
+    public void brake(double amount) {
+        speed = Math.max(0, speed - amount * 1.1);  // Better braking
+        System.out.println(brand + " " + model + " slowing to " + speed + " km/h");
+    }
+    
+    @Override
+    public boolean needsMaintenance() {
+        return speed > 200;  // High-speed riding requires maintenance
+    }
+    
+    // Motorcycle-specific methods
+    public void wheelie() {
+        if (speed > 20 && speed < 80) {
+            System.out.println("Doing a wheelie!");
+        } else {
+            System.out.println("Cannot do wheelie at current speed");
+        }
+    }
+    
+    public void putOnHelmet() {
+        hasHelmet = true;
+        System.out.println("Helmet on - safe to ride!");
+    }
+    
+    public void takeOffHelmet() {
+        hasHelmet = false;
+        System.out.println("Helmet off");
+    }
+    
+    // Getters
+    public String getType() { return type; }
+    public double getEngineCC() { return engineCC; }
+    public boolean hasHelmet() { return hasHelmet; }
+}
+\end{lstlisting}
+
+\subsection{Abstract Class Features and Rules}
+
+\begin{lstlisting}[language=Java, caption=Abstract Class Features and Rules]
+public abstract class AbstractClassFeatures {
+    
+    // Abstract class can have both abstract and concrete methods
+    public abstract void abstractMethod();  // Must be overridden
+    
+    public void concreteMethod() {  // Can be used as-is or overridden
+        System.out.println("This is a concrete method in abstract class");
+    }
+    
+    // Abstract class can have constructors
+    protected String name;
+    
+    public AbstractClassFeatures(String name) {
+        this.name = name;
+        System.out.println("AbstractClassFeatures constructor called for " + name);
+    }
+    
+    // Abstract class can have static methods
+    public static void staticMethod() {
+        System.out.println("Static method in abstract class");
+    }
+    
+    // Abstract class can have final methods (cannot be overridden)
+    public final void finalMethod() {
+        System.out.println("Final method in abstract class - cannot be overridden");
+    }
+    
+    // Abstract class can have fields
+    protected int value;
+    private static int count = 0;
+    
+    // Abstract class can have static initializer
+    static {
+        System.out.println("Static initializer in abstract class");
+        count = 0;
+    }
+    
+    // Abstract class can have instance initializer
+    {
+        value = 100;
+        count++;
+        System.out.println("Instance initializer in abstract class");
+    }
+}
+
+// Rules for abstract classes:
+// 1. Cannot be instantiated directly
+// 2. Can have constructors (called from subclass constructors)
+// 3. Can have both abstract and concrete methods
+// 4. Can have static methods and fields
+// 5. Can have final methods and fields
+// 6. Subclass must implement all abstract methods or be abstract itself
+
+public class ConcreteImplementation extends AbstractClassFeatures {
+    
+    // Must implement all abstract methods
+    @Override
+    public void abstractMethod() {
+        System.out.println("Implementation of abstract method in " + name);
+    }
+    
+    // Can override concrete methods (optional)
+    @Override
+    public void concreteMethod() {
+        System.out.println("Overridden concrete method in subclass");
+        super.concreteMethod();  // Call parent implementation
+    }
+    
+    public ConcreteImplementation(String name) {
+        super(name);  // Must call superclass constructor
+        System.out.println("ConcreteImplementation constructor called");
+    }
+    
+    // Cannot override final methods
+    /*
+    @Override
+    public void finalMethod() {  // Compilation error
+        System.out.println("Cannot override final method");
+    }
+    */
+}
+
+// Abstract subclass doesn't need to implement all abstract methods
+public abstract class PartialImplementation extends AbstractClassFeatures {
+    
+    @Override
+    public void abstractMethod() {
+        System.out.println("Partial implementation of abstract method");
+    }
+    
+    // Can add new abstract methods
+    public abstract void newAbstractMethod();
+    
+    public PartialImplementation(String name) {
+        super(name);
+    }
+}
+
+// Concrete class must implement all abstract methods
+public class FullImplementation extends PartialImplementation {
+    
+    @Override
+    public void newAbstractMethod() {
+        System.out.println("Implementation of new abstract method");
+    }
+    
+    public FullImplementation(String name) {
+        super(name);
+    }
+}
+\end{lstlisting}

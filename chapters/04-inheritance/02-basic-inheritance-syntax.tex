@@ -1,0 +1,109 @@
+\section{Basic Inheritance Syntax}
+
+In Java, inheritance is implemented using the \javainline{extends} keyword.
+
+\begin{lstlisting}[language=Java, caption=Basic Inheritance Example]
+// Superclass (Parent class)
+public class Animal {
+    protected String name;
+    protected int age;
+    protected String species;
+    
+    public Animal(String name, int age, String species) {
+        this.name = name;
+        this.age = age;
+        this.species = species;
+    }
+    
+    public void eat() {
+        System.out.println(name + " is eating");
+    }
+    
+    public void sleep() {
+        System.out.println(name + " is sleeping");
+    }
+    
+    public void makeSound() {
+        System.out.println(name + " makes a generic animal sound");
+    }
+    
+    public String getInfo() {
+        return name + " is a " + age + "-year-old " + species;
+    }
+    
+    // Getters and setters
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public String getSpecies() { return species; }
+}
+
+// Subclass (Child class)
+public class Dog extends Animal {
+    private String breed;
+    private boolean isTrained;
+    
+    public Dog(String name, int age, String breed) {
+        // Call superclass constructor
+        super(name, age, "Dog");
+        this.breed = breed;
+        this.isTrained = false;
+    }
+    
+    // New method specific to Dog
+    public void wagTail() {
+        System.out.println(name + " is wagging its tail");
+    }
+    
+    public void fetch() {
+        System.out.println(name + " is fetching the ball");
+    }
+    
+    // Override superclass method
+    @Override
+    public void makeSound() {
+        System.out.println(name + " says: Woof! Woof!");
+    }
+    
+    // Extend superclass method
+    @Override
+    public String getInfo() {
+        return super.getInfo() + " of breed " + breed;
+    }
+    
+    // Getters and setters for Dog-specific properties
+    public String getBreed() { return breed; }
+    public boolean isTrained() { return isTrained; }
+    public void setTrained(boolean trained) { this.isTrained = trained; }
+}
+
+// Another subclass
+public class Cat extends Animal {
+    private boolean isIndoor;
+    private String favoriteToy;
+    
+    public Cat(String name, int age, boolean isIndoor) {
+        super(name, age, "Cat");
+        this.isIndoor = isIndoor;
+        this.favoriteToy = "yarn";
+    }
+    
+    // Cat-specific methods
+    public void purr() {
+        System.out.println(name + " is purring");
+    }
+    
+    public void climb() {
+        System.out.println(name + " is climbing");
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " says: Meow!");
+    }
+    
+    @Override
+    public String getInfo() {
+        return super.getInfo() + " (" + (isIndoor ? "indoor" : "outdoor") + " cat)";
+    }
+}
+\end{lstlisting}

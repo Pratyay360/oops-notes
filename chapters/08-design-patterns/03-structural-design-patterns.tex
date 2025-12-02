@@ -1,0 +1,557 @@
+\section{Structural Design Patterns}
+
+
+Structural patterns explain how to assemble objects and classes into larger structures while keeping these structures flexible and efficient.
+
+\subsection{Adapter Pattern}
+
+The \concept{Adapter Pattern} allows incompatible interfaces to work together by wrapping an object with an adapter that makes it compatible.
+
+\begin{lstlisting}[language=Java, caption=Adapter Pattern Implementation]
+// Target interface
+public interface MediaPlayer {
+    void play(String audioType, String fileName);
+}
+
+// Adaptee classes with incompatible interfaces
+public class Mp3Player {
+    
+    public void playMp3(String fileName) {
+        System.out.println("Playing MP3 file: " + fileName);
+    }
+}
+
+public class Mp4Player {
+    
+    public void playMp4(String fileName) {
+        System.out.println("Playing MP4 file: " + fileName);
+    }
+}
+
+public class VlcPlayer {
+    
+    public void playVlc(String fileName) {
+        System.out.println("Playing VLC file: " + fileName);
+    }
+}
+
+// Adapter classes
+public class Mp3Adapter implements MediaPlayer {
+    private Mp3Player mp3Player;
+    
+    public Mp3Adapter() {
+        this.mp3Player = new Mp3Player();
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("mp3".equalsIgnoreCase(audioType)) {
+            mp3Player.playMp3(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+public class Mp4Adapter implements MediaPlayer {
+    private Mp4Player mp4Player;
+    
+    public Mp4Adapter() {
+        this.mp4Player = new Mp4Player();
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("mp4".equalsIgnoreCase(audioType)) {
+            mp4Player.playMp4(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+public class VlcAdapter implements MediaPlayer {
+    private VlcPlayer vlcPlayer;
+    
+    public VlcAdapter() {
+        this.vlcPlayer = new VlcPlayer();
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("vlc".equalsIgnoreCase(audioType)) {
+            vlcPlayer.playVlc(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+// Another adapter example with different interfaces
+public interface AdvancedMediaPlayer {
+    void playVlc(String fileName);
+    void playMp4(String fileName);
+}
+
+public class AdvancedMediaPlayerImpl implements AdvancedMediaPlayer {
+    
+    @Override
+    public void playVlc(String fileName) {
+        System.out.println("Playing VLC file: " + fileName);
+    }
+    
+    @Override
+    public void playMp4(String fileName) {
+        System.out.println("Playing MP4 file: " + fileName);
+    }
+}
+
+// Media adapter that uses advanced media player
+public class MediaAdapter implements MediaPlayer {
+    private AdvancedMediaPlayer advancedMediaPlayer;
+    
+    public MediaAdapter(String audioType) {
+        if ("vlc".equalsIgnoreCase(audioType) || "mp4".equalsIgnoreCase(audioType)) {
+            advancedMediaPlayer = new AdvancedMediaPlayerImpl();
+        }
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        if ("vlc".equalsIgnoreCase(audioType)) {
+            advancedMediaPlayer.playVlc(fileName);
+        } else if ("mp4".equalsIgnoreCase(audioType)) {
+            advancedMediaPlayer.playMp4(fileName);
+        } else {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+// Client class
+public class AudioPlayer implements MediaPlayer {
+    private List<MediaPlayer> mediaPlayers;
+    
+    public AudioPlayer() {
+        mediaPlayers = new ArrayList<>();
+        // Add all available media players
+        mediaPlayers.add(new Mp3Adapter());
+        mediaPlayers.add(new Mp4Adapter());
+        mediaPlayers.add(new VlcAdapter());
+        mediaPlayers.add(new MediaAdapter("vlc"));
+        mediaPlayers.add(new MediaAdapter("mp4"));
+    }
+    
+    @Override
+    public void play(String audioType, String fileName) {
+        boolean played = false;
+        
+        for (MediaPlayer player : mediaPlayers) {
+            try {
+                player.play(audioType, fileName);
+                played = true;
+                break;
+            } catch (Exception e) {
+                // Try next player
+            }
+        }
+        
+        if (!played) {
+            System.out.println("Unsupported format: " + audioType);
+        }
+    }
+}
+
+// Real-world adapter example
+public interface PaymentProcessor {
+    boolean processPayment(double amount, String currency);
+}
+
+// Legacy payment system
+public class LegacyPaymentSystem {
+    
+    public boolean makePayment(int cents, String currencyCode) {
+        System.out.println("Legacy system processing payment: " + cents + " cents in " + currencyCode);
+        return true; // Simplified
+    }
+}
+
+// Adapter for legacy system
+public class LegacyPaymentAdapter implements PaymentProcessor {
+    private LegacyPaymentSystem legacySystem;
+    
+    public LegacyPaymentAdapter() {
+        this.legacySystem = new LegacyPaymentSystem();
+    }
+    
+    @Override
+    public boolean processPayment(double amount, String currency) {
+        // Convert dollars to cents and currency to code
+        int cents = (int) (amount * 100);
+        String currencyCode = convertCurrencyToCode(currency);
+        
+        return legacySystem.makePayment(cents, currencyCode);
+    }
+    
+    private String convertCurrencyToCode(String currency) {
+        switch (currency.toLowerCase()) {
+            case "usd": return "USD";
+            case "eur": return "EUR";
+            case "gbp": return "GBP";
+            default: return currency.toUpperCase();
+        }
+    }
+}
+
+// Modern payment system
+public class ModernPaymentSystem implements PaymentProcessor {
+    
+    @Override
+    public boolean processPayment(double amount, String currency) {
+        System.out.println("Modern system processing payment: " + amount + " " + currency);
+        return true; // Simplified
+    }
+}
+
+// Usage examples
+public class AdapterDemo {
+    public static void main(String[] args) {
+        // Audio player example
+        System.out.println("=== Audio Player Demo ===");
+        AudioPlayer audioPlayer = new AudioPlayer();
+        
+        audioPlayer.play("mp3", "song.mp3");
+        audioPlayer.play("mp4", "video.mp4");
+        audioPlayer.play("vlc", "movie.vlc");
+        audioPlayer.play("avi", "video.avi"); // Unsupported
+        
+        // Payment system example
+        System.out.println("\n=== Payment System Demo ===");
+        
+        PaymentProcessor modernProcessor = new ModernPaymentSystem();
+        PaymentProcessor legacyAdapter = new LegacyPaymentAdapter();
+        
+        System.out.println("Using modern payment system:");
+        modernProcessor.processPayment(99.99, "USD");
+        
+        System.out.println("\nUsing legacy payment system via adapter:");
+        legacyAdapter.processPayment(99.99, "USD");
+        legacyAdapter.processPayment(49.50, "EUR");
+    }
+}
+\end{lstlisting}
+
+\subsection{Decorator Pattern}
+
+The \concept{Decorator Pattern} allows adding new functionality to an object dynamically without altering its structure.
+
+\begin{lstlisting}[language=Java, caption=Decorator Pattern Implementation]
+// Component interface
+public interface Coffee {
+    String getDescription();
+    double getCost();
+}
+
+// Concrete component
+public class SimpleCoffee implements Coffee {
+    
+    @Override
+    public String getDescription() {
+        return "Simple Coffee";
+    }
+    
+    @Override
+    public double getCost() {
+        return 2.0;
+    }
+}
+
+public class Espresso implements Coffee {
+    
+    @Override
+    public String getDescription() {
+        return "Espresso";
+    }
+    
+    @Override
+    public double getCost() {
+        return 2.5;
+    }
+}
+
+public class Cappuccino implements Coffee {
+    
+    @Override
+    public String getDescription() {
+        return "Cappuccino";
+    }
+    
+    @Override
+    public double getCost() {
+        return 3.0;
+    }
+}
+
+// Decorator abstract class
+public abstract class CoffeeDecorator implements Coffee {
+    protected Coffee coffee;
+    
+    public CoffeeDecorator(Coffee coffee) {
+        this.coffee = coffee;
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription();
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost();
+    }
+}
+
+// Concrete decorators
+public class MilkDecorator extends CoffeeDecorator {
+    
+    public MilkDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Milk";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.5;
+    }
+}
+
+public class SugarDecorator extends CoffeeDecorator {
+    
+    public SugarDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Sugar";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.2;
+    }
+}
+
+public class VanillaDecorator extends CoffeeDecorator {
+    
+    public VanillaDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Vanilla";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.7;
+    }
+}
+
+public class CaramelDecorator extends CoffeeDecorator {
+    
+    public CaramelDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Caramel";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.8;
+    }
+}
+
+public class WhippedCreamDecorator extends CoffeeDecorator {
+    
+    public WhippedCreamDecorator(Coffee coffee) {
+        super(coffee);
+    }
+    
+    @Override
+    public String getDescription() {
+        return coffee.getDescription() + ", Whipped Cream";
+    }
+    
+    @Override
+    public double getCost() {
+        return coffee.getCost() + 0.6;
+    }
+}
+
+// Another decorator example for notifications
+public interface Notification {
+    String getMessage();
+    void send(String recipient);
+}
+
+public class BasicNotification implements Notification {
+    private String message;
+    
+    public BasicNotification(String message) {
+        this.message = message;
+    }
+    
+    @Override
+    public String getMessage() {
+        return message;
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Sending to " + recipient + ": " + message);
+    }
+}
+
+public abstract class NotificationDecorator implements Notification {
+    protected Notification notification;
+    
+    public NotificationDecorator(Notification notification) {
+        this.notification = notification;
+    }
+    
+    @Override
+    public String getMessage() {
+        return notification.getMessage();
+    }
+    
+    @Override
+    public void send(String recipient) {
+        notification.send(recipient);
+    }
+}
+
+public class EmailNotificationDecorator extends NotificationDecorator {
+    private String emailAddress;
+    
+    public EmailNotificationDecorator(Notification notification, String emailAddress) {
+        super(notification);
+        this.emailAddress = emailAddress;
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Sending via Email to " + emailAddress);
+        super.send(emailAddress);
+    }
+}
+
+public class SMSNotificationDecorator extends NotificationDecorator {
+    private String phoneNumber;
+    
+    public SMSNotificationDecorator(Notification notification, String phoneNumber) {
+        super(notification);
+        this.phoneNumber = phoneNumber;
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Sending via SMS to " + phoneNumber);
+        super.send(phoneNumber);
+    }
+}
+
+public class UrgentNotificationDecorator extends NotificationDecorator {
+    
+    public UrgentNotificationDecorator(Notification notification) {
+        super(notification);
+    }
+    
+    @Override
+    public String getMessage() {
+        return "URGENT: " + super.getMessage();
+    }
+    
+    @Override
+    public void send(String recipient) {
+        System.out.println("Marking as URGENT");
+        super.send(recipient);
+    }
+}
+
+public class TimestampNotificationDecorator extends NotificationDecorator {
+    
+    public TimestampNotificationDecorator(Notification notification) {
+        super(notification);
+    }
+    
+    @Override
+    public String getMessage() {
+        String timestamp = java.time.LocalDateTime.now().toString();
+        return "[" + timestamp + "] " + super.getMessage();
+    }
+    
+    @Override
+    public void send(String recipient) {
+        super.send(recipient);
+    }
+}
+
+// Usage examples
+public class DecoratorDemo {
+    public static void main(String[] args) {
+        // Coffee decorator example
+        System.out.println("=== Coffee Decorator Demo ===");
+        
+        Coffee simpleCoffee = new SimpleCoffee();
+        System.out.println(simpleCoffee.getDescription() + " $" + simpleCoffee.getCost());
+        
+        Coffee milkCoffee = new MilkDecorator(simpleCoffee);
+        System.out.println(milkCoffee.getDescription() + " $" + milkCoffee.getCost());
+        
+        Coffee sweetMilkCoffee = new SugarDecorator(milkCoffee);
+        System.out.println(sweetMilkCoffee.getDescription() + " $" + sweetMilkCoffee.getCost());
+        
+        Coffee fancyCoffee = new WhippedCreamDecorator(
+                                new CaramelDecorator(
+                                    new VanillaDecorator(sweetMilkCoffee)));
+        System.out.println(fancyCoffee.getDescription() + " $" + fancyCoffee.getCost());
+        
+        // Espresso with multiple decorators
+        Coffee espresso = new Espresso();
+        Coffee espressoWithMilk = new MilkDecorator(espresso);
+        Coffee espressoWithMilkAndSugar = new SugarDecorator(espressoWithMilk);
+        Coffee fancyEspresso = new WhippedCreamDecorator(espressoWithMilkAndSugar);
+        
+        System.out.println("\nEspresso variations:");
+        System.out.println(espresso.getDescription() + " $" + espresso.getCost());
+        System.out.println(fancyEspresso.getDescription() + " $" + fancyEspresso.getCost());
+        
+        // Notification decorator example
+        System.out.println("\n=== Notification Decorator Demo ===");
+        
+        Notification basicNotification = new BasicNotification("Meeting at 3 PM");
+        Notification emailNotification = new EmailNotificationDecorator(basicNotification, "user@example.com");
+        Notification urgentEmailNotification = new UrgentNotificationDecorator(emailNotification);
+        Notification timestampedUrgentEmail = new TimestampNotificationDecorator(urgentEmailNotification);
+        
+        timestampedUrgentEmail.send("John Doe");
+        
+        // SMS notification
+        Notification smsNotification = new SMSNotificationDecorator(
+                                    new UrgentNotificationDecorator(
+                                        new BasicNotification("Server down!")), 
+                                    "+1234567890");
+        smsNotification.send("Admin");
+    }
+}
+\end{lstlisting}
+

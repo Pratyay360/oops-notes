@@ -1,0 +1,384 @@
+\section{Types of Inheritance}
+
+\subsection{Single Inheritance}
+
+Java supports single inheritance, where a class can extend only one superclass.
+
+\begin{lstlisting}[language=Java, caption=Single Inheritance]
+public class Vehicle {
+    protected String brand;
+    protected int year;
+    protected double speed;
+    
+    public Vehicle(String brand, int year) {
+        this.brand = brand;
+        this.year = year;
+        this.speed = 0.0;
+    }
+    
+    public void accelerate(double amount) {
+        speed += amount;
+        System.out.println(brand + " accelerating to " + speed + " km/h");
+    }
+    
+    public void brake(double amount) {
+        speed = Math.max(0, speed - amount);
+        System.out.println(brand + " slowing to " + speed + " km/h");
+    }
+    
+    public void start() {
+        System.out.println(brand + " starting engine");
+    }
+    
+    public void stop() {
+        speed = 0;
+        System.out.println(brand + " stopping engine");
+    }
+}
+
+public class Car extends Vehicle {
+    private int numberOfDoors;
+    private String fuelType;
+    private int numberOfPassengers;
+    
+    public Car(String brand, int year, int doors, String fuelType) {
+        super(brand, year);
+        this.numberOfDoors = doors;
+        this.fuelType = fuelType;
+        this.numberOfPassengers = 0;
+    }
+    
+    public void openTrunk() {
+        System.out.println("Opening trunk of " + brand);
+    }
+    
+    public void addPassenger() {
+        if (numberOfPassengers < 5) {
+            numberOfPassengers++;
+            System.out.println("Passenger added. Total: " + numberOfPassengers);
+        } else {
+            System.out.println("Car is full");
+        }
+    }
+    
+    @Override
+    public void start() {
+        System.out.println("Starting " + fuelType + " engine of " + brand);
+        super.start();
+    }
+    
+    // Getters and setters
+    public int getNumberOfDoors() { return numberOfDoors; }
+    public String getFuelType() { return fuelType; }
+    public int getNumberOfPassengers() { return numberOfPassengers; }
+}
+\end{lstlisting}
+
+\subsection{Multilevel Inheritance}
+
+In multilevel inheritance, a class is derived from another derived class.
+
+\begin{lstlisting}[language=Java, caption=Multilevel Inheritance]
+// Level 1: Base class
+public class ElectronicDevice {
+    protected String brand;
+    protected boolean isOn;
+    protected double powerConsumption;
+    
+    public ElectronicDevice(String brand, double powerConsumption) {
+        this.brand = brand;
+        this.powerConsumption = powerConsumption;
+        this.isOn = false;
+    }
+    
+    public void turnOn() {
+        if (!isOn) {
+            isOn = true;
+            System.out.println(brand + " device turned on");
+        }
+    }
+    
+    public void turnOff() {
+        if (isOn) {
+            isOn = false;
+            System.out.println(brand + " device turned off");
+        }
+    }
+    
+    public double getPowerConsumption() {
+        return isOn ? powerConsumption : 0.0;
+    }
+    
+    public String getBrand() { return brand; }
+    public boolean isOn() { return isOn; }
+}
+
+// Level 2: Derived from ElectronicDevice
+public class Computer extends ElectronicDevice {
+    protected String processor;
+    protected int ram;
+    protected int storage;
+    
+    public Computer(String brand, String processor, int ram, int storage) {
+        super(brand, 150.0);  // Default power consumption for computers
+        this.processor = processor;
+        this.ram = ram;
+        this.storage = storage;
+    }
+    
+    public void boot() {
+        System.out.println("Booting " + brand + " computer with " + processor);
+        turnOn();
+    }
+    
+    public void shutdown() {
+        System.out.println("Shutting down " + brand + " computer");
+        turnOff();
+    }
+    
+    public void runProgram(String program) {
+        if (isOn) {
+            System.out.println("Running " + program + " on " + brand);
+        } else {
+            System.out.println("Computer is off. Cannot run " + program);
+        }
+    }
+    
+    // Getters
+    public String getProcessor() { return processor; }
+    public int getRam() { return ram; }
+    public int getStorage() { return storage; }
+}
+
+// Level 3: Derived from Computer
+public class Laptop extends Computer {
+    private double screenSize;
+    private double batteryLevel;
+    private boolean hasTouchscreen;
+    
+    public Laptop(String brand, String processor, int ram, int storage, 
+                  double screenSize, boolean hasTouchscreen) {
+        super(brand, processor, ram, storage);
+        this.screenSize = screenSize;
+        this.batteryLevel = 100.0;
+        this.hasTouchscreen = hasTouchscreen;
+    }
+    
+    public void openLid() {
+        System.out.println("Opening laptop lid");
+        if (batteryLevel > 0) {
+            boot();
+        }
+    }
+    
+    public void closeLid() {
+        System.out.println("Closing laptop lid");
+        if (isOn) {
+            // Enter sleep mode instead of full shutdown
+            System.out.println("Entering sleep mode");
+        }
+    }
+    
+    public void chargeBattery() {
+        batteryLevel = Math.min(100.0, batteryLevel + 10.0);
+        System.out.println("Charging battery: " + batteryLevel + "%");
+    }
+    
+    @Override
+    public void turnOn() {
+        if (batteryLevel > 0) {
+            super.turnOn();
+        } else {
+            System.out.println("Battery is dead. Cannot turn on laptop");
+        }
+    }
+    
+    @Override
+    public double getPowerConsumption() {
+        return super.getPowerConsumption() + (isOn ? 5.0 : 0.0);  // Additional power for screen
+    }
+    
+    // Getters
+    public double getScreenSize() { return screenSize; }
+    public double getBatteryLevel() { return batteryLevel; }
+    public boolean hasTouchscreen() { return hasTouchscreen; }
+}
+\end{lstlisting}
+
+\subsection{Hierarchical Inheritance}
+
+In hierarchical inheritance, multiple classes inherit from the same base class.
+
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance]
+// Base class
+public class Shape {
+    protected String name;
+    protected String color;
+    
+    public Shape(String name, String color) {
+        this.name = name;
+        this.color = color;
+    }
+    
+    public abstract double getArea();
+    public abstract double getPerimeter();
+    
+    public void displayInfo() {
+        System.out.println("Shape: " + name + ", Color: " + color);
+        System.out.println("Area: " + getArea());
+        System.out.println("Perimeter: " + getPerimeter());
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public String getColor() { return color; }
+    
+    // Setters
+    public void setColor(String color) { this.color = color; }
+}
+
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Circle]
+// Derived class 1
+public class Circle extends Shape {
+    private double radius;
+    
+    public Circle(double radius, String color) {
+        super("Circle", color);
+        this.radius = radius;
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+    
+    public void resize(double newRadius) {
+        this.radius = newRadius;
+        System.out.println("Circle resized to radius: " + newRadius);
+    }
+    
+    public double getRadius() { return radius; }
+}
+
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Rectangle]
+// Derived class 2
+public class Rectangle extends Shape {
+    protected double width;
+    protected double height;
+    
+    public Rectangle(double width, double height, String color) {
+        super("Rectangle", color);
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+    
+    public void resize(double newWidth, double newHeight) {
+        this.width = newWidth;
+        this.height = newHeight;
+        System.out.println("Rectangle resized to " + newWidth + "x" + newHeight);
+    }
+    
+    // Getters
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+}
+
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Triangle]
+// Derived class 3
+public class Triangle extends Shape {
+    private double side1;
+    private double side2;
+    private double side3;
+    
+    public Triangle(double side1, double side2, double side3, String color) {
+        super("Triangle", color);
+        if (isValidTriangle(side1, side2, side3)) {
+            this.side1 = side1;
+            this.side2 = side2;
+            this.side3 = side3;
+        } else {
+            throw new IllegalArgumentException("Invalid triangle sides");
+        }
+    }
+    
+    private boolean isValidTriangle(double a, double b, double c) {
+        return a + b > c && a + c > b && b + c > a;
+    }
+    
+    @Override
+    public double getArea() {
+        // Heron's formula
+        double s = getPerimeter() / 2;
+        return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return side1 + side2 + side3;
+    }
+    
+    public String getTriangleType() {
+        if (side1 == side2 && side2 == side3) {
+            return "Equilateral";
+        } else if (side1 == side2 || side2 == side3 || side1 == side3) {
+            return "Isosceles";
+        } else {
+            return "Scalene";
+        }
+    }
+    
+    // Getters
+    public double getSide1() { return side1; }
+    public double getSide2() { return side2; }
+    public double getSide3() { return side3; }
+}
+
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Square]
+// Derived class 4
+public class Square extends Rectangle {
+    public Square(double side, String color) {
+        super(side, side, color);
+        this.name = "Square";
+    }
+    
+    @Override
+    public void resize(double newWidth, double newHeight) {
+        if (Math.abs(newWidth - newHeight) < 0.001) {
+            super.resize(newWidth, newHeight);
+        } else {
+            System.out.println("Square must have equal sides");
+        }
+    }
+    
+    public void resize(double newSide) {
+        super.resize(newSide, newSide);
+    }
+    
+    public double getSide() {
+        return width;  // width == height for square
+    }
+}
+\end{lstlisting}

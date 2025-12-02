@@ -1,0 +1,71 @@
+\section{Collections Framework Architecture}
+
+
+The Collections Framework is built on several core interfaces that define the contract for different types of collections.
+
+\subsection{Core Interfaces}
+
+\begin{lstlisting}[language=Java, caption=Core Collection Interfaces]
+// Collection interface hierarchy
+// Collection (root interface)
+// ├── List (ordered collection, allows duplicates)
+// ├── Set (unordered collection, no duplicates)
+// └── Queue (FIFO ordering)
+//
+// Map (separate hierarchy, key-value pairs)
+
+import java.util.*;
+
+public class CoreInterfacesDemo {
+    
+    public static void demonstrateCollectionInterfaces() {
+        // List - Ordered collection with duplicates
+        List<String> list = new ArrayList<>();
+        list.add("Apple");
+        list.add("Banana");
+        list.add("Apple"); // Duplicates allowed
+        list.add("Orange");
+        
+        System.out.println("List: " + list);
+        System.out.println("Size: " + list.size());
+        System.out.println("Element at index 1: " + list.get(1));
+        
+        // Set - Unordered collection without duplicates
+        Set<String> set = new HashSet<>();
+        set.add("Apple");
+        set.add("Banana");
+        set.add("Apple"); // Duplicate ignored
+        set.add("Orange");
+        
+        System.out.println("\nSet: " + set);
+        System.out.println("Size: " + set.size());
+        System.out.println("Contains 'Apple': " + set.contains("Apple"));
+        
+        // Queue - FIFO ordering
+        Queue<String> queue = new LinkedList<>();
+        queue.offer("First");
+        queue.offer("Second");
+        queue.offer("Third");
+        
+        System.out.println("\nQueue: " + queue);
+        System.out.println("Poll (remove first): " + queue.poll());
+        System.out.println("Queue after poll: " + queue);
+        
+        // Map - Key-value pairs
+        Map<String, Integer> map = new HashMap<>();
+        map.put("Apple", 5);
+        map.put("Banana", 3);
+        map.put("Orange", 7);
+        map.put("Apple", 10); // Value updated
+        
+        System.out.println("\nMap: " + map);
+        System.out.println("Apple count: " + map.get("Apple"));
+        System.out.println("Contains key 'Banana': " + map.containsKey("Banana"));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateCollectionInterfaces();
+    }
+}
+\end{lstlisting}
+

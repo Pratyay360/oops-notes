@@ -1,0 +1,62 @@
+\section{Java Exception Hierarchy}
+
+
+Java has a well-defined exception hierarchy that all exceptions inherit from.
+
+\begin{lstlisting}[language=Java, caption=Java Exception Hierarchy]
+// Java Exception Hierarchy (simplified)
+// Throwable
+// ├── Error (serious problems, usually not recoverable)
+// │   ├── OutOfMemoryError
+// │   ├── StackOverflowError
+// │   └── VirtualMachineError
+// └── Exception (recoverable problems)
+//     ├── RuntimeException (unchecked exceptions)
+//     │   ├── NullPointerException
+//     │   ├── IllegalArgumentException
+//     │   ├── ArrayIndexOutOfBoundsException
+//     │   └── ArithmeticException
+//     └── Checked Exceptions (must be caught or declared)
+//         ├── IOException
+//         │   ├── FileNotFoundException
+//         │   └── EOFException
+//         ├── SQLException
+//         ├── ClassNotFoundException
+//         └── InterruptedException
+
+public class ExceptionHierarchyDemo {
+    
+    public static void demonstrateExceptionTypes() {
+        // Checked exception - must be handled or declared
+        try {
+            Thread.sleep(1000); // Throws InterruptedException
+        } catch (InterruptedException e) {
+            System.out.println("Thread was interrupted: " + e.getMessage());
+        }
+        
+        // Unchecked exception - doesn't need to be declared
+        String text = null;
+        try {
+            int length = text.length(); // Throws NullPointerException
+        } catch (NullPointerException e) {
+            System.out.println("Null pointer caught: " + e.getMessage());
+        }
+        
+        // Error - serious problem
+        try {
+            causeStackOverflow();
+        } catch (StackOverflowError e) {
+            System.out.println("Stack overflow caught: " + e.getMessage());
+        }
+    }
+    
+    private static void causeStackOverflow() {
+        causeStackOverflow(); // Infinite recursion
+    }
+    
+    public static void main(String[] args) {
+        demonstrateExceptionTypes();
+    }
+}
+\end{lstlisting}
+

@@ -1,0 +1,57 @@
+\section{Common Pitfalls and How to Avoid Them}
+
+\begin{warning}{Null Pointer Exceptions}
+Always check for null before accessing object methods or fields.
+\end{warning}
+
+\begin{warning}{Memory Leaks}
+Be careful with static collections that hold object references indefinitely.
+\end{warning}
+
+\begin{lstlisting}[language=Java, caption=Common Pitfalls and Solutions]
+public class PitfallsAndSolutions {
+    
+    // Pitfall 1: Not checking for null
+    public void badNullCheck(String text) {
+        // This can throw NullPointerException
+        System.out.println(text.length());
+    }
+    
+    public void goodNullCheck(String text) {
+        if (text != null) {
+            System.out.println(text.length());
+        } else {
+            System.out.println("Text is null");
+        }
+    }
+    
+    // Pitfall 2: Memory leak with static collection
+    private static final List<Object> CACHE = new ArrayList<>();
+    
+    public void addToCache(Object obj) {
+        CACHE.add(obj);  // Objects never removed from cache
+    }
+    
+    // Solution: Use weak references or implement cache eviction
+    private static final Map<Object, WeakReference<Object>> WEAK_CACHE = new HashMap<>();
+    
+    public void addToWeakCache(Object key, Object value) {
+        WEAK_CACHE.put(key, new WeakReference<>(value));
+    }
+    
+    // Pitfall 3: Exposing internal state
+    private List<String> items = new ArrayList<>();
+    
+    public List<String> getItemsBad() {
+        return items;  // Exposes internal list
+    }
+    
+    public List<String> getItemsGood() {
+        return new ArrayList<>(items);  // Returns copy
+    }
+    
+    public List<String> getItemsUnmodifiable() {
+        return Collections.unmodifiableList(items);  // Read-only view
+    }
+}
+\end{lstlisting}

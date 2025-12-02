@@ -1,0 +1,117 @@
+\section{Constructor Chaining and Inheritance}
+
+Understanding how constructors work in inheritance hierarchies is crucial.
+
+\begin{lstlisting}[language=Java, caption=Constructor Chaining: Vehicle]
+public class Vehicle {
+    protected String brand;
+    protected int year;
+    protected String vin;
+    
+    // Default constructor
+    public Vehicle() {
+        this("Unknown Brand", 2023, "UNKNOWN");
+        System.out.println("Vehicle default constructor called");
+    }
+    
+    // Parameterized constructor
+    public Vehicle(String brand, int year, String vin) {
+        this.brand = brand;
+        this.year = year;
+        this.vin = vin;
+        System.out.println("Vehicle parameterized constructor called");
+    }
+    
+    // Copy constructor
+    public Vehicle(Vehicle other) {
+        this.brand = other.brand;
+        this.year = other.year;
+        this.vin = other.vin;
+        System.out.println("Vehicle copy constructor called");
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=Constructor Chaining: Car extends Vehicle]
+public class Car extends Vehicle {
+    private int numberOfDoors;
+    private String fuelType;
+    
+    // Default constructor
+    public Car() {
+        // Implicit call to super() happens here
+        this("Unknown", 4, "Gasoline");
+        System.out.println("Car default constructor called");
+    }
+    
+    // Parameterized constructor
+    public Car(String brand, int doors, String fuelType) {
+        // Explicit call to superclass constructor
+        super(brand, 2023, generateVIN());
+        this.numberOfDoors = doors;
+        this.fuelType = fuelType;
+        System.out.println("Car parameterized constructor called");
+    }
+    
+    // Full parameterized constructor
+    public Car(String brand, int year, String vin, int doors, String fuelType) {
+        super(brand, year, vin);
+        this.numberOfDoors = doors;
+        this.fuelType = fuelType;
+        System.out.println("Car full parameterized constructor called");
+    }
+    
+    // Copy constructor
+    public Car(Car other) {
+        super(other);  // Call superclass copy constructor
+        this.numberOfDoors = other.numberOfDoors;
+        this.fuelType = other.fuelType;
+        System.out.println("Car copy constructor called");
+    }
+    
+    private static String generateVIN() {
+        return "VIN" + System.currentTimeMillis();
+    }
+}
+
+public class ElectricCar extends Car {
+    private int batteryCapacity;
+    private int range;
+    
+    // Default constructor
+    public ElectricCar() {
+        // Calls Car() -> Vehicle()
+        this("Tesla", 100, 400);
+        System.out.println("ElectricCar default constructor called");
+    }
+    
+    // Parameterized constructor
+    public ElectricCar(String brand, int batteryCapacity, int range) {
+        // Calls Car(String, int, String) -> Vehicle(String, int, String)
+        super(brand, 4, "Electric");
+        this.batteryCapacity = batteryCapacity;
+        this.range = range;
+        System.out.println("ElectricCar parameterized constructor called");
+    }
+    
+    // Full parameterized constructor
+    public ElectricCar(String brand, int year, String vin, int doors, 
+                       String fuelType, int batteryCapacity, int range) {
+        super(brand, year, vin, doors, fuelType);
+        this.batteryCapacity = batteryCapacity;
+        this.range = range;
+        System.out.println("ElectricCar full parameterized constructor called");
+    }
+}
+
+// Constructor execution order demonstration
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        System.out.println("Creating ElectricCar with default constructor:");
+        ElectricCar tesla = new ElectricCar();
+        
+        System.out.println("\nCreating ElectricCar with parameterized constructor:");
+        ElectricCar bmw = new ElectricCar("BMW", 120, 500);
+    }
+}
+\end{lstlisting}

@@ -1,0 +1,61 @@
+\section{UML Class Diagrams}
+
+UML (Unified Modeling Language) class diagrams provide a visual representation of classes and their relationships.
+
+\begin{center}
+\captionof{figure}{UML Class Diagram showing Student-Course Relationship}
+\begin{tikzpicture}[scale=0.8, transform shape]
+    % Student class
+    \node[class] (student) at (0,0) {
+        \begin{tabular}{l}
+        \extbf{Student}\\\hline
+        - name: String\\
+        - age: int\\
+        - studentId: String\\
+        - gpa: double\\\hline
+        + Student()\\
+        + Student(name, age, id)\\
+        + study(): void\\
+        + takeExam(): void\\
+        + getName(): String\\
+        + setName(name): void
+        \end{tabular}
+    };
+    
+    % Course class
+    \node[class] (course) at (6,0) {
+        \begin{tabular}{l}
+        \extbf{Course}\\\hline
+        - courseCode: String\\
+        - title: String\\
+        - credits: int\\\hline
+        + Course(code, title, credits)\\
+        + getCourseCode(): String\\
+        + getTitle(): String\\
+        + getCredits(): int
+        \end{tabular}
+    };
+    
+    % Enrollment class (association)
+    \node[class] (enrollment) at (3,-4) {
+        \begin{tabular}{l}
+        \extbf{Enrollment}\\\hline
+        - grade: char\\
+        - semester: String\\\hline
+        + Enrollment(grade, semester)\\
+        + getGrade(): char\\
+        + setGrade(grade): void
+        \end{tabular}
+    };
+    
+    % Relationships
+    \draw[arrow] (student) -- (enrollment);
+    \draw[arrow] (course) -- (enrollment);
+    
+    % Multiplicity
+    \node[above] at (1.5,0) {1};
+    \node[above] at (4.5,0) {*};
+    \node[left] at (0,-2) {*};
+    \node[right] at (6,-2) {1};
+\end{tikzpicture}
+\end{center}

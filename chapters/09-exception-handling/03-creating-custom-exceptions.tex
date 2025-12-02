@@ -1,0 +1,195 @@
+\section{Creating Custom Exceptions}
+
+
+Creating custom exceptions allows you to handle domain-specific errors in a more meaningful way.
+
+\subsection{Custom Exception Types}
+
+\begin{lstlisting}[language=Java, caption=Custom Exception Classes]
+// Custom checked exception
+public class InsufficientFundsException extends Exception {
+    private double currentBalance;
+    private double requestedAmount;
+    
+    public InsufficientFundsException(double currentBalance, double requestedAmount) {
+        super(String.format("Insufficient funds: Available $%.2f, Requested $%.2f", 
+                              currentBalance, requestedAmount));
+        this.currentBalance = currentBalance;
+        this.requestedAmount = requestedAmount;
+    }
+    
+    public double getCurrentBalance() {
+        return currentBalance;
+    }
+    
+    public double getRequestedAmount() {
+        return requestedAmount;
+    }
+    
+    public double getShortfall() {
+        return requestedAmount - currentBalance;
+    }
+}
+
+// Custom unchecked exception
+public class InvalidAccountException extends RuntimeException {
+    private String accountNumber;
+    private String reason;
+    
+    public InvalidAccountException(String accountNumber, String reason) {
+        super(String.format("Invalid account %s: %s", accountNumber, reason));
+        this.accountNumber = accountNumber;
+        this.reason = reason;
+    }
+    
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+    
+    public String getReason() {
+        return reason;
+    }
+}
+
+// Custom exception with additional functionality
+public class TransactionException extends Exception {
+    private String transactionId;
+    private String errorCode;
+    private boolean isRecoverable;
+    
+    public TransactionException(String transactionId, String errorCode, 
+                              String message, boolean isRecoverable) {
+        super(message);
+        this.transactionId = transactionId;
+        this.errorCode = errorCode;
+        this.isRecoverable = isRecoverable;
+    }
+    
+    public TransactionException(String transactionId, String errorCode, 
+                              String message, boolean isRecoverable, Throwable cause) {
+        super(message, cause);
+        this.transactionId = transactionId;
+        this.errorCode = errorCode;
+        this.isRecoverable = isRecoverable;
+    }
+    
+    public String getTransactionId() {
+        return transactionId;
+    }
+    
+    public String getErrorCode() {
+        return errorCode;
+    }
+    
+    public boolean isRecoverable() {
+        return isRecoverable;
+    }
+    
+    public String getSeverity() {
+        if (errorCode.startsWith("CRITICAL")) {
+            return "CRITICAL";
+        } else if (errorCode.startsWith("WARNING")) {
+            return "WARNING";
+        } else {
+            return "INFO";
+        }
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("TransactionException[id=%s, code=%s, severity=%s, recoverable=%s]: %s", 
+                          transactionId, errorCode, getSeverity(), isRecoverable, getMessage());
+    }
+}
+
+// Business-specific exceptions
+public class BankingException extends Exception {
+    protected String operation;
+    protected String accountNumber;
+    protected java.time.LocalDateTime timestamp;
+    
+    public BankingException(String operation, String accountNumber, String message) {
+        super(message);
+        this.operation = operation;
+        this.accountNumber = accountNumber;
+        this.timestamp = java.time.LocalDateTime.now();
+    }
+    
+    public BankingException(String operation, String accountNumber, String message, Throwable cause) {
+        super(message, cause);
+        this.operation = operation;
+        this.accountNumber = accountNumber;
+        this.timestamp = java.time.LocalDateTime.now();
+    }
+    
+    public String getOperation() {
+        return operation;
+    }
+    
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+    
+    public java.time.LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+}
+
+public class AccountLockedException extends BankingException {
+    private java.time.LocalDateTime lockTime;
+    private String lockReason;
+    private java.time.LocalDateTime unlockTime;
+    
+    public AccountLockedException(String accountNumber, String lockReason, 
+                               java.time.LocalDateTime unlockTime) {
+        super("ACCOUNT_LOCKED", accountNumber, "Account is locked");
+        this.lockTime = java.time.LocalDateTime.now();
+        this.lockReason = lockReason;
+        this.unlockTime = unlockTime;
+    }
+    
+    public java.time.LocalDateTime getLockTime() {
+        return lockTime;
+    }
+    
+    public String getLockReason() {
+        return lockReason;
+    }
+    
+    public java.time.LocalDateTime getUnlockTime() {
+        return unlockTime;
+    }
+    
+    public boolean isLockExpired() {
+        return java.time.LocalDateTime.now().isAfter(unlockTime);
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("AccountLockedException[account=%s, reason=%s, locked=%s, unlock=%s]: %s", 
+                          accountNumber, lockReason, lockTime, unlockTime, getMessage());
+    }
+}
+
+public class DuplicateTransactionException extends BankingException {
+    private String originalTransactionId;
+    private String duplicateTransactionId;
+    
+    public DuplicateTransactionException(String accountNumber, String originalTransactionId, 
+                                   String duplicateTransactionId) {
+        super("DUPLICATE_TRANSACTION", accountNumber, 
+                "Duplicate transaction detected");
+        this.originalTransactionId = originalTransactionId;
+        this.duplicateTransactionId = duplicateTransactionId;
+    }
+    
+    public String getOriginalTransactionId() {
+        return originalTransactionId;
+    }
+    
+    public String getDuplicateTransactionId() {
+        return duplicateTransactionId;
+    }
+}
+\end{lstlisting}
+

@@ -1,0 +1,360 @@
+\section{Set Interface and Implementations}
+
+
+The Set interface represents a collection that contains no duplicate elements.
+
+\subsection{HashSet Implementation}
+
+\begin{lstlisting}[language=Java, caption=HashSet with OOP Concepts]
+import java.util.*;
+
+public class HashSetExample {
+    
+    // Product class for demonstration
+    static class Product {
+        private String id;
+        private String name;
+        private double price;
+        private String category;
+        
+        public Product(String id, String name, double price, String category) {
+            this.id = id;
+            this.name = name;
+            this.price = price;
+            this.category = category;
+        }
+        
+        // Getters
+        public String getId() { return id; }
+        public String getName() { return name; }
+        public double getPrice() { return price; }
+        public String getCategory() { return category; }
+        
+        @Override
+        public String toString() {
+            return String.format("Product{id='%s', name='%s', price=$%.2f, category='%s'}", 
+                              id, name, price, category);
+        }
+        
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            Product other = (Product) obj;
+            return Objects.equals(id, other.id);
+        }
+        
+        @Override
+        public int hashCode() {
+            return Objects.hash(id);
+        }
+    }
+    
+    // Inventory management class
+    static class Inventory {
+        private Set<Product> products;
+        private Map<String, Set<Product>> productsByCategory;
+        
+        public Inventory() {
+            this.products = new HashSet<>();
+            this.productsByCategory = new HashMap<>();
+        }
+        
+        // Add product
+        public void addProduct(Product product) {
+            if (products.add(product)) {
+                System.out.println("Added product: " + product.getName());
+                
+                // Add to category map
+                productsByCategory.computeIfAbsent(product.getCategory(), 
+                    k -> new HashSet<>()).add(product);
+            } else {
+                System.out.println("Product already exists: " + product.getName());
+            }
+        }
+        
+        // Remove product
+        public boolean removeProduct(String productId) {
+            return products.removeIf(product -> product.getId().equals(productId));
+        }
+        
+        // Find product by ID
+        public Optional<Product> findProductById(String productId) {
+            return products.stream()
+                         .filter(product -> product.getId().equals(productId))
+                         .findFirst();
+        }
+        
+        // Get products by category
+        public Set<Product> getProductsByCategory(String category) {
+            return productsByCategory.getOrDefault(category, Collections.emptySet());
+        }
+        
+        // Get products in price range
+        public Set<Product> getProductsInPriceRange(double min, double max) {
+            return products.stream()
+                         .filter(product -> product.getPrice() >= min && product.getPrice() <= max)
+                         .collect(Collectors.toSet());
+        }
+        
+        // Get all categories
+        public Set<String> getAllCategories() {
+            return productsByCategory.keySet();
+        }
+        
+        // Display inventory
+        public void displayInventory() {
+            System.out.println("Current Inventory:");
+            System.out.println("Total products: " + products.size());
+            
+            // Group by category
+            Map<String, Long> categoryCounts = products.stream()
+                .collect(Collectors.groupingBy(Product::getCategory, Collectors.counting()));
+            
+            categoryCounts.forEach((category, count) -> 
+                System.out.println("  " + category + ": " + count + " products"));
+        }
+        
+        // Calculate total inventory value
+        public double calculateTotalValue() {
+            return products.stream()
+                         .mapToDouble(Product::getPrice)
+                         .sum();
+        }
+        
+        // Get expensive products
+        public Set<Product> getExpensiveProducts(double threshold) {
+            return products.stream()
+                         .filter(product -> product.getPrice() > threshold)
+                         .collect(Collectors.toSet());
+        }
+    }
+    
+    public static void demonstrateHashSet() {
+        Inventory inventory = new Inventory();
+        
+        // Add products
+        inventory.addProduct(new Product("P001", "Laptop", 999.99, "Electronics"));
+        inventory.addProduct(new Product("P002", "Mouse", 29.99, "Electronics"));
+        inventory.addProduct(new Product("P003", "Keyboard", 79.99, "Electronics"));
+        inventory.addProduct(new Product("P004", "Monitor", 299.99, "Electronics"));
+        inventory.addProduct(new Product("P005", "Desk Chair", 199.99, "Furniture"));
+        inventory.addProduct(new Product("P006", "Desk", 499.99, "Furniture"));
+        
+        // Try to add duplicate
+        inventory.addProduct(new Product("P001", "Laptop", 899.99, "Electronics"));
+        
+        inventory.displayInventory();
+        
+        // Find product
+        Optional<Product> foundProduct = inventory.findProductById("P003");
+        foundProduct.ifPresent(product -> 
+            System.out.println("\nFound product: " + product.getName()));
+        
+        // Get products by category
+        System.out.println("\nElectronics products: " + 
+                          inventory.getProductsByCategory("Electronics"));
+        
+        // Get products in price range
+        System.out.println("\nProducts between $50 and $300: " + 
+                          inventory.getProductsInPriceRange(50.0, 300.0));
+        
+        // Calculate total value
+        System.out.println("\nTotal inventory value: $" + 
+                          String.format("%.2f", inventory.calculateTotalValue()));
+        
+        // Get expensive products
+        System.out.println("\nExpensive products (>$200): " + 
+                          inventory.getExpensiveProducts(200.0));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateHashSet();
+    }
+}
+\end{lstlisting}
+
+\subsection{TreeSet Implementation}
+
+\begin{lstlisting}[language=Java, caption=TreeSet with OOP Concepts]
+public class TreeSetExample {
+    
+    // Employee class for demonstration
+    static class Employee implements Comparable<Employee> {
+        private String name;
+        private int id;
+        private String department;
+        private double salary;
+        
+        public Employee(String name, int id, String department, double salary) {
+            this.name = name;
+            this.id = id;
+            this.department = department;
+            this.salary = salary;
+        }
+        
+        // Natural ordering by ID
+        @Override
+        public int compareTo(Employee other) {
+            return Integer.compare(this.id, other.id);
+        }
+        
+        // Getters
+        public String getName() { return name; }
+        public int getId() { return id; }
+        public String getDepartment() { return department; }
+        public double getSalary() { return salary; }
+        
+        @Override
+        public String toString() {
+            return String.format("Employee{id=%d, name='%s', dept='%s', salary=$%.2f}", 
+                              id, name, department, salary);
+        }
+    }
+    
+    // Employee management system
+    static class EmployeeManager {
+        private TreeSet<Employee> employees;
+        private Map<String, TreeSet<Employee>> employeesByDepartment;
+        
+        public EmployeeManager() {
+            this.employees = new TreeSet<>();
+            this.employeesByDepartment = new HashMap<>();
+        }
+        
+        // Add employee
+        public void addEmployee(Employee employee) {
+            if (employees.add(employee)) {
+                System.out.println("Added employee: " + employee.getName());
+                
+                // Add to department map
+                employeesByDepartment.computeIfAbsent(employee.getDepartment(), 
+                    k -> new TreeSet<>()).add(employee);
+            } else {
+                System.out.println("Employee with ID " + employee.getId() + " already exists");
+            }
+        }
+        
+        // Get employees by salary range
+        public Set<Employee> getEmployeesBySalaryRange(double min, double max) {
+            return employees.stream()
+                         .filter(emp -> emp.getSalary() >= min && emp.getSalary() <= max)
+                         .collect(Collectors.toSet());
+        }
+        
+        // Get highest paid employee
+        public Optional<Employee> getHighestPaidEmployee() {
+            return employees.stream()
+                         .max(Comparator.comparingDouble(Employee::getSalary));
+        }
+        
+        // Get employees by department
+        public Set<Employee> getEmployeesByDepartment(String department) {
+            return employeesByDepartment.getOrDefault(department, new TreeSet<>());
+        }
+        
+        // Get all departments
+        public Set<String> getAllDepartments() {
+            return employeesByDepartment.keySet();
+        }
+        
+        // Give raise to all employees in department
+        public void giveRaiseToDepartment(String department, double percentage) {
+            Set<Employee> deptEmployees = employeesByDepartment.get(department);
+            if (deptEmployees != null) {
+                System.out.println("Giving " + percentage + "% raise to " + department + " department");
+                
+                for (Employee emp : deptEmployees) {
+                    // Note: In real implementation, we'd update the employee objects
+                    double newSalary = emp.getSalary() * (1 + percentage / 100);
+                    System.out.println("  " + emp.getName() + ": $" + 
+                                      String.format("%.2f", emp.getSalary()) + " -> $" + 
+                                      String.format("%.2f", newSalary));
+                }
+            }
+        }
+        
+        // Display employees sorted by different criteria
+        public void displayEmployeesSortedById() {
+            System.out.println("Employees sorted by ID:");
+            employees.forEach(emp -> System.out.println("  " + emp));
+        }
+        
+        public void displayEmployeesSortedBySalary() {
+            System.out.println("\nEmployees sorted by salary:");
+            employees.stream()
+                   .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+                   .forEach(emp -> System.out.println("  " + emp));
+        }
+        
+        public void displayEmployeesSortedByName() {
+            System.out.println("\nEmployees sorted by name:");
+            employees.stream()
+                   .sorted(Comparator.comparing(Employee::getName))
+                   .forEach(emp -> System.out.println("  " + emp));
+        }
+        
+        // Get employee statistics
+        public void displayEmployeeStatistics() {
+            System.out.println("\nEmployee Statistics:");
+            System.out.println("Total employees: " + employees.size());
+            
+            Map<String, Long> deptCounts = employees.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+            
+            System.out.println("Employees by department:");
+            deptCounts.forEach((dept, count) -> 
+                System.out.println("  " + dept + ": " + count));
+            
+            DoubleSummaryStatistics salaryStats = employees.stream()
+                .mapToDouble(Employee::getSalary)
+                .summaryStatistics();
+            
+            System.out.println("Salary statistics:");
+            System.out.println("  Average: $" + String.format("%.2f", salaryStats.getAverage()));
+            System.out.println("  Min: $" + String.format("%.2f", salaryStats.getMin()));
+            System.out.println("  Max: $" + String.format("%.2f", salaryStats.getMax()));
+        }
+    }
+    
+    public static void demonstrateTreeSet() {
+        EmployeeManager manager = new EmployeeManager();
+        
+        // Add employees
+        manager.addEmployee(new Employee("Alice Johnson", 101, "Engineering", 85000.0));
+        manager.addEmployee(new Employee("Bob Smith", 102, "Marketing", 65000.0));
+        manager.addEmployee(new Employee("Charlie Brown", 103, "Engineering", 92000.0));
+        manager.addEmployee(new Employee("Diana Prince", 104, "HR", 55000.0));
+        manager.addEmployee(new Employee("Eve Wilson", 105, "Engineering", 78000.0));
+        manager.addEmployee(new Employee("Frank Miller", 106, "Sales", 72000.0));
+        
+        // Display employees
+        manager.displayEmployeesSortedById();
+        manager.displayEmployeesSortedBySalary();
+        manager.displayEmployeesSortedByName();
+        
+        // Department operations
+        System.out.println("\nEngineering department: " + 
+                          manager.getEmployeesByDepartment("Engineering"));
+        
+        manager.giveRaiseToDepartment("Engineering", 5.0);
+        
+        // Statistics
+        manager.displayEmployeeStatistics();
+        
+        // Salary range queries
+        System.out.println("\nEmployees earning $70,000-$90,000: " + 
+                          manager.getEmployeesBySalaryRange(70000.0, 90000.0));
+        
+        // Highest paid employee
+        manager.getHighestPaidEmployee().ifPresent(emp -> 
+            System.out.println("\nHighest paid employee: " + emp.getName() + 
+                              " ($" + String.format("%.2f", emp.getSalary()) + ")"));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateTreeSet();
+    }
+}
+\end{lstlisting}
+

@@ -1,0 +1,208 @@
+\section{Abstract Classes and Polymorphism}
+
+Abstract classes provide a base for polymorphic hierarchies.
+
+\begin{lstlisting}[language=Java, caption=Abstract Classes and Polymorphism]
+public abstract class Shape {
+    protected String name;
+    protected String color;
+    
+    public Shape(String name, String color) {
+        this.name = name;
+        this.color = color;
+    }
+    
+    // Abstract methods must be overridden by subclasses
+    public abstract double getArea();
+    public abstract double getPerimeter();
+    
+    // Concrete method - can be used as-is or overridden
+    public void displayInfo() {
+        System.out.println("Shape: " + name);
+        System.out.println("Color: " + color);
+        System.out.println("Area: " + getArea());
+        System.out.println("Perimeter: " + getPerimeter());
+    }
+    
+    // Template method - defines algorithm structure
+    public final void draw() {
+        System.out.println("Starting to draw " + name);
+        prepareCanvas();
+        drawShape();
+        addDetails();
+        finishDrawing();
+    }
+    
+    protected void prepareCanvas() {
+        System.out.println("Preparing canvas");
+    }
+    
+    protected abstract void drawShape();  // Must be implemented
+    
+    protected void addDetails() {
+        System.out.println("Adding details to " + name);
+    }
+    
+    protected void finishDrawing() {
+        System.out.println("Finished drawing " + name);
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public String getColor() { return color; }
+    public void setColor(String color) { this.color = color; }
+}
+
+public class Circle extends Shape {
+    private double radius;
+    
+    public Circle(double radius, String color) {
+        super("Circle", color);
+        this.radius = radius;
+    }
+    
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * Math.PI * radius;
+    }
+    
+    @Override
+    protected void drawShape() {
+        System.out.println("Drawing a circle with radius " + radius);
+    }
+    
+    @Override
+    protected void addDetails() {
+        super.addDetails();
+        System.out.println("Adding center point and radius markings");
+    }
+    
+    public double getRadius() { return radius; }
+    public void setRadius(double radius) { this.radius = radius; }
+}
+
+public class Rectangle extends Shape {
+    protected double width;
+    protected double height;
+    
+    public Rectangle(double width, double height, String color) {
+        super("Rectangle", color);
+        this.width = width;
+        this.height = height;
+    }
+    
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return 2 * (width + height);
+    }
+    
+    @Override
+    protected void drawShape() {
+        System.out.println("Drawing a rectangle " + width + " x " + height);
+    }
+    
+    @Override
+    protected void addDetails() {
+        super.addDetails();
+        System.out.println("Adding corner measurements");
+    }
+    
+    // Getters and setters
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+    public void setWidth(double width) { this.width = width; }
+    public void setHeight(double height) { this.height = height; }
+}
+
+public class Triangle extends Shape {
+    private double side1;
+    private double side2;
+    private double side3;
+    
+    public Triangle(double side1, double side2, double side3, String color) {
+        super("Triangle", color);
+        if (isValidTriangle(side1, side2, side3)) {
+            this.side1 = side1;
+            this.side2 = side2;
+            this.side3 = side3;
+        } else {
+            throw new IllegalArgumentException("Invalid triangle sides");
+        }
+    }
+    
+    private boolean isValidTriangle(double a, double b, double c) {
+        return a + b > c && a + c > b && b + c > a;
+    }
+    
+    @Override
+    public double getArea() {
+        double s = getPerimeter() / 2;
+        return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    }
+    
+    @Override
+    public double getPerimeter() {
+        return side1 + side2 + side3;
+    }
+    
+    @Override
+    protected void drawShape() {
+        System.out.println("Drawing a triangle with sides " + 
+                          side1 + ", " + side2 + ", " + side3);
+    }
+    
+    @Override
+    protected void addDetails() {
+        super.addDetails();
+        System.out.println("Adding angle measurements");
+    }
+    
+    // Getters
+    public double getSide1() { return side1; }
+    public double getSide2() { return side2; }
+    public double getSide3() { return side3; }
+}
+
+public class ShapePolymorphismDemo {
+    public static void main(String[] args) {
+        // Polymorphic array of shapes
+        Shape[] shapes = {
+            new Circle(5.0, "Red"),
+            new Rectangle(4.0, 6.0, "Blue"),
+            new Triangle(3.0, 4.0, 5.0, "Green"),
+            new Circle(3.5, "Yellow"),
+            new Rectangle(2.0, 8.0, "Purple")
+        };
+        
+        // Polymorphic operations
+        System.out.println("=== Shape Information ===");
+        for (Shape shape : shapes) {
+            shape.displayInfo();
+            System.out.println();
+        }
+        
+        System.out.println("=== Drawing Shapes ===");
+        for (Shape shape : shapes) {
+            shape.draw();  // Template method with polymorphic behavior
+            System.out.println();
+        }
+        
+        // Calculate total area
+        double totalArea = 0;
+        for (Shape shape : shapes) {
+            totalArea += shape.getArea();  // Polymorphic method call
+        }
+        System.out.println("Total area of all shapes: " + totalArea);
+    }
+}
+\end{lstlisting}

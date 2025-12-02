@@ -1,0 +1,229 @@
+\section{Runtime Polymorphism (Method Overriding)}
+
+Runtime polymorphism occurs when a subclass provides a specific implementation of a method that is already defined in its superclass.
+
+\subsection{Basic Method Overriding}
+
+\begin{lstlisting}[language=Java, caption=Method Overriding Examples]
+public class Animal {
+    protected String name;
+    protected int age;
+    
+    public Animal(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    // Method to be overridden
+    public void makeSound() {
+        System.out.println(name + " makes a generic animal sound");
+    }
+    
+    // Method to be overridden
+    public void move() {
+        System.out.println(name + " moves in a generic way");
+    }
+    
+    // Method to be overridden
+    public void eat() {
+        System.out.println(name + " eats food");
+    }
+    
+    // Non-overridable method
+    public final void sleep() {
+        System.out.println(name + " is sleeping");
+    }
+    
+    // Getters
+    public String getName() { return name; }
+    public int getAge() { return age; }
+}
+
+public class Dog extends Animal {
+    private String breed;
+    
+    public Dog(String name, int age, String breed) {
+        super(name, age);
+        this.breed = breed;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " barks: Woof! Woof!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " runs on four legs");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats dog food");
+    }
+    
+    // Dog-specific method
+    public void wagTail() {
+        System.out.println(name + " wags its tail happily");
+    }
+    
+    public String getBreed() { return breed; }
+}
+
+public class Cat extends Animal {
+    private boolean isIndoor;
+    
+    public Cat(String name, int age, boolean isIndoor) {
+        super(name, age);
+        this.isIndoor = isIndoor;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " meows: Meow! Meow!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " walks gracefully");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats cat food");
+    }
+    
+    // Cat-specific method
+    public void purr() {
+        System.out.println(name + " purrs contentedly");
+    }
+    
+    public boolean isIndoor() { return isIndoor; }
+}
+
+public class Bird extends Animal {
+    private double wingspan;
+    
+    public Bird(String name, int age, double wingspan) {
+        super(name, age);
+        this.wingspan = wingspan;
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " chirps: Tweet! Tweet!");
+    }
+    
+    @Override
+    public void move() {
+        System.out.println(name + " flies in the sky");
+    }
+    
+    @Override
+    public void eat() {
+        System.out.println(name + " eats seeds and insects");
+    }
+    
+    // Bird-specific method
+    public void fly() {
+        System.out.println(name + " soars through the air");
+    }
+    
+    public double getWingspan() { return wingspan; }
+}
+\end{lstlisting}
+
+\subsection{Polymorphic Behavior Demonstration}
+
+\begin{lstlisting}[language=Java, caption=Runtime Polymorphism in Action]
+public class PolymorphismDemo {
+    
+    public static void demonstratePolymorphism() {
+        // Polymorphic references - superclass reference to subclass objects
+        Animal animal1 = new Dog("Buddy", 3, "Golden Retriever");
+        Animal animal2 = new Cat("Whiskers", 2, true);
+        Animal animal3 = new Bird("Tweety", 1, 0.5);
+        
+        // Array of different animals
+        Animal[] animals = {
+            new Dog("Max", 5, "Labrador"),
+            new Cat("Luna", 3, false),
+            new Bird("Sky", 2, 0.8),
+            new Dog("Bella", 4, "Poodle")
+        };
+        
+        // Polymorphic method calls
+        System.out.println("=== Individual Animal Actions ===");
+        animal1.makeSound();  // Calls Dog's makeSound
+        animal2.makeSound();  // Calls Cat's makeSound
+        animal3.makeSound();  // Calls Bird's makeSound
+        
+        System.out.println("\n=== Array of Animals ===");
+        for (Animal animal : animals) {
+            animal.makeSound();  // Each calls its own implementation
+            animal.move();      // Polymorphic behavior
+            animal.eat();       // Polymorphic behavior
+            animal.sleep();     // Calls final method from Animal
+            System.out.println();
+        }
+        
+        // Type checking and casting
+        System.out.println("=== Type-Specific Operations ===");
+        for (Animal animal : animals) {
+            // Check actual type before type-specific operations
+            if (animal instanceof Dog) {
+                Dog dog = (Dog) animal;
+                dog.wagTail();
+                System.out.println("Breed: " + dog.getBreed());
+            } else if (animal instanceof Cat) {
+                Cat cat = (Cat) animal;
+                cat.purr();
+                System.out.println("Indoor: " + cat.isIndoor());
+            } else if (animal instanceof Bird) {
+                Bird bird = (Bird) animal;
+                bird.fly();
+                System.out.println("Wingspan: " + bird.getWingspan());
+            }
+        }
+    }
+    
+    // Polymorphic method parameter
+    public static void makeAnimalPerform(Animal animal) {
+        System.out.println("Making " + animal.getName() + " perform:");
+        animal.makeSound();
+        animal.move();
+        System.out.println();
+    }
+    
+    // Polymorphic return type
+    public static Animal createRandomAnimal() {
+        Random random = new Random();
+        int choice = random.nextInt(3);
+        
+        switch (choice) {
+            case 0:
+                return new Dog("Random Dog", random.nextInt(10) + 1, "Mixed");
+            case 1:
+                return new Cat("Random Cat", random.nextInt(10) + 1, random.nextBoolean());
+            case 2:
+                return new Bird("Random Bird", random.nextInt(5) + 1, random.nextDouble() + 0.5);
+            default:
+                return new Animal("Generic Animal", 5);
+        }
+    }
+    
+    public static void main(String[] args) {
+        demonstratePolymorphism();
+        
+        System.out.println("=== Polymorphic Method Calls ===");
+        makeAnimalPerform(new Dog("Rex", 4, "German Shepherd"));
+        makeAnimalPerform(new Cat("Mittens", 2, true));
+        
+        System.out.println("=== Random Animals ===");
+        for (int i = 0; i < 3; i++) {
+            Animal randomAnimal = createRandomAnimal();
+            makeAnimalPerform(randomAnimal);
+        }
+    }
+}
+\end{lstlisting}

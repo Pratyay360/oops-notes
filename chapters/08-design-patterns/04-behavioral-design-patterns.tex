@@ -1,0 +1,746 @@
+\section{Behavioral Design Patterns}
+
+
+Behavioral patterns are concerned with algorithms and the assignment of responsibilities between objects.
+
+\subsection{Observer Pattern}
+
+The \concept{Observer Pattern} defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+
+\begin{lstlisting}[language=Java, caption=Observer Pattern Implementation]
+import java.util.ArrayList;
+import java.util.List;
+
+// Subject interface
+public interface Subject {
+    void registerObserver(Observer observer);
+    void removeObserver(Observer observer);
+    void notifyObservers();
+}
+
+// Observer interface
+public interface Observer {
+    void update(String message);
+    String getName();
+}
+
+// Concrete subject
+public class WeatherStation implements Subject {
+    private List<Observer> observers;
+    private float temperature;
+    private float humidity;
+    private float pressure;
+    
+    public WeatherStation() {
+        this.observers = new ArrayList<>();
+        this.temperature = 0.0f;
+        this.humidity = 0.0f;
+        this.pressure = 0.0f;
+    }
+    
+    @Override
+    public void registerObserver(Observer observer) {
+        if (!observers.contains(observer)) {
+            observers.add(observer);
+            System.out.println("Observer registered: " + observer.getName());
+        }
+    }
+    
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+        System.out.println("Observer removed: " + observer.getName());
+    }
+    
+    @Override
+    public void notifyObservers() {
+        String message = String.format("Weather Update - Temp: %.1f°C, Humidity: %.1f%%, Pressure: %.1f hPa", 
+                                     temperature, humidity, pressure);
+        
+        for (Observer observer : observers) {
+            observer.update(message);
+        }
+    }
+    
+    // Weather data update methods
+    public void setTemperature(float temperature) {
+        this.temperature = temperature;
+        measurementsChanged();
+    }
+    
+    public void setHumidity(float humidity) {
+        this.humidity = humidity;
+        measurementsChanged();
+    }
+    
+    public void setPressure(float pressure) {
+        this.pressure = pressure;
+        measurementsChanged();
+    }
+    
+    public void setMeasurements(float temperature, float humidity, float pressure) {
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.pressure = pressure;
+        measurementsChanged();
+    }
+    
+    private void measurementsChanged() {
+        notifyObservers();
+    }
+    
+    // Getters
+    public float getTemperature() { return temperature; }
+    public float getHumidity() { return humidity; }
+    public float getPressure() { return pressure; }
+}
+
+// Concrete observers
+public class TemperatureDisplay implements Observer {
+    private String name;
+    private float lastTemperature;
+    
+    public TemperatureDisplay(String name) {
+        this.name = name;
+        this.lastTemperature = 0.0f;
+    }
+    
+    @Override
+    public void update(String message) {
+        System.out.println(name + " received: " + message);
+        // Extract temperature from message (simplified)
+        String[] parts = message.split("Temp: ");
+        if (parts.length > 1) {
+            String tempStr = parts[1].split("°")[0];
+            lastTemperature = Float.parseFloat(tempStr);
+            displayTemperature();
+        }
+    }
+    
+    private void displayTemperature() {
+        System.out.println(name + " displaying temperature: " + lastTemperature + "°C");
+        
+        if (lastTemperature > 30.0f) {
+            System.out.println(name + " WARNING: High temperature!");
+        } else if (lastTemperature < 0.0f) {
+            System.out.println(name + " WARNING: Freezing temperature!");
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+public class HumidityDisplay implements Observer {
+    private String name;
+    private float lastHumidity;
+    
+    public HumidityDisplay(String name) {
+        this.name = name;
+        this.lastHumidity = 0.0f;
+    }
+    
+    @Override
+    public void update(String message) {
+        System.out.println(name + " received: " + message);
+        // Extract humidity from message (simplified)
+        String[] parts = message.split("Humidity: ");
+        if (parts.length > 1) {
+            String humidityStr = parts[1].split("%")[0];
+            lastHumidity = Float.parseFloat(humidityStr);
+            displayHumidity();
+        }
+    }
+    
+    private void displayHumidity() {
+        System.out.println(name + " displaying humidity: " + lastHumidity + "%");
+        
+        if (lastHumidity > 80.0f) {
+            System.out.println(name + " WARNING: High humidity!");
+        } else if (lastHumidity < 20.0f) {
+            System.out.println(name + " WARNING: Low humidity!");
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+public class WeatherAlertSystem implements Observer {
+    private String name;
+    private List<String> alerts;
+    
+    public WeatherAlertSystem(String name) {
+        this.name = name;
+        this.alerts = new ArrayList<>();
+    }
+    
+    @Override
+    public void update(String message) {
+        System.out.println(name + " received: " + message);
+        analyzeWeather(message);
+    }
+    
+    private void analyzeWeather(String message) {
+        // Simple weather analysis
+        if (message.contains("Temp:")) {
+            String[] parts = message.split("Temp: ");
+            if (parts.length > 1) {
+                String tempStr = parts[1].split("°")[0];
+                float temperature = Float.parseFloat(tempStr);
+                
+                if (temperature > 35.0f) {
+                    addAlert("EXTREME HEAT WARNING");
+                } else if (temperature < -10.0f) {
+                    addAlert("EXTREME COLD WARNING");
+                }
+            }
+        }
+        
+        if (message.contains("Pressure:")) {
+            String[] parts = message.split("Pressure: ");
+            if (parts.length > 1) {
+                String pressureStr = parts[1].split(" ")[0];
+                float pressure = Float.parseFloat(pressureStr);
+                
+                if (pressure < 1000.0f) {
+                    addAlert("LOW PRESSURE - Storm possible");
+                } else if (pressure > 1020.0f) {
+                    addAlert("HIGH PRESSURE - Clear weather");
+                }
+            }
+        }
+    }
+    
+    private void addAlert(String alert) {
+        if (!alerts.contains(alert)) {
+            alerts.add(alert);
+            System.out.println(name + " ALERT: " + alert);
+        }
+    }
+    
+    public void displayAlerts() {
+        System.out.println(name + " Active Alerts:");
+        for (String alert : alerts) {
+            System.out.println("  - " + alert);
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+// Another observer example - Stock market
+public class Stock implements Subject {
+    private String symbol;
+    private double price;
+    private List<Observer> observers;
+    
+    public Stock(String symbol, double initialPrice) {
+        this.symbol = symbol;
+        this.price = initialPrice;
+        this.observers = new ArrayList<>();
+    }
+    
+    @Override
+    public void registerObserver(Observer observer) {
+        if (!observers.contains(observer)) {
+            observers.add(observer);
+        }
+    }
+    
+    @Override
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+    
+    @Override
+    public void notifyObservers() {
+        String message = String.format("%s price changed to $%.2f", symbol, price);
+        for (Observer observer : observers) {
+            observer.update(message);
+        }
+    }
+    
+    public void setPrice(double newPrice) {
+        if (this.price != newPrice) {
+            double oldPrice = this.price;
+            this.price = newPrice;
+            
+            double changePercent = ((newPrice - oldPrice) / oldPrice) * 100;
+            String changeMessage = String.format("%s price changed from $%.2f to $%.2f (%.2f%%)", 
+                                              symbol, oldPrice, newPrice, changePercent);
+            
+            for (Observer observer : observers) {
+                observer.update(changeMessage);
+            }
+        }
+    }
+    
+    public String getSymbol() { return symbol; }
+    public double getPrice() { return price; }
+}
+
+public class StockTrader implements Observer {
+    private String name;
+    private String stockSymbol;
+    private double buyPrice;
+    private double sellPrice;
+    
+    public StockTrader(String name, String stockSymbol, double buyPrice, double sellPrice) {
+        this.name = name;
+        this.stockSymbol = stockSymbol;
+        this.buyPrice = buyPrice;
+        this.sellPrice = sellPrice;
+    }
+    
+    @Override
+    public void update(String message) {
+        if (message.contains(stockSymbol)) {
+            System.out.println(name + " received stock update: " + message);
+            analyzeStock(message);
+        }
+    }
+    
+    private void analyzeStock(String message) {
+        // Extract price from message (simplified)
+        String[] parts = message.split("\\$");
+        if (parts.length > 1) {
+            String priceStr = parts[1].split(" ")[0];
+            double currentPrice = Double.parseDouble(priceStr);
+            
+            if (currentPrice <= buyPrice) {
+                System.out.println(name + " BUY signal for " + stockSymbol + " at $" + currentPrice);
+            } else if (currentPrice >= sellPrice) {
+                System.out.println(name + " SELL signal for " + stockSymbol + " at $" + currentPrice);
+            }
+        }
+    }
+    
+    @Override
+    public String getName() {
+        return name;
+    }
+}
+
+// Usage examples
+public class ObserverDemo {
+    public static void main(String[] args) {
+        // Weather station example
+        System.out.println("=== Weather Station Demo ===");
+        
+        WeatherStation weatherStation = new WeatherStation();
+        
+        TemperatureDisplay tempDisplay1 = new TemperatureDisplay("Living Room");
+        TemperatureDisplay tempDisplay2 = new TemperatureDisplay("Bedroom");
+        HumidityDisplay humidityDisplay = new HumidityDisplay("Basement");
+        WeatherAlertSystem alertSystem = new WeatherAlertSystem("Weather Alert");
+        
+        weatherStation.registerObserver(tempDisplay1);
+        weatherStation.registerObserver(tempDisplay2);
+        weatherStation.registerObserver(humidityDisplay);
+        weatherStation.registerObserver(alertSystem);
+        
+        // Simulate weather changes
+        weatherStation.setMeasurements(25.0f, 60.0f, 1013.0f);
+        weatherStation.setTemperature(35.5f);
+        weatherStation.setHumidity(85.0f);
+        weatherStation.setPressure(995.0f);
+        
+        alertSystem.displayAlerts();
+        
+        // Stock market example
+        System.out.println("\n=== Stock Market Demo ===");
+        
+        Stock appleStock = new Stock("AAPL", 150.0);
+        Stock googleStock = new Stock("GOOGL", 2500.0);
+        
+        StockTrader trader1 = new StockTrader("Trader John", "AAPL", 145.0, 155.0);
+        StockTrader trader2 = new StockTrader("Trader Jane", "GOOGL", 2400.0, 2600.0);
+        StockTrader trader3 = new StockTrader("Trader Bob", "AAPL", 140.0, 160.0);
+        
+        appleStock.registerObserver(trader1);
+        appleStock.registerObserver(trader3);
+        googleStock.registerObserver(trader2);
+        
+        // Simulate stock price changes
+        appleStock.setPrice(148.5);
+        appleStock.setPrice(142.0); // Should trigger buy signal
+        appleStock.setPrice(156.0); // Should trigger sell signal
+        
+        googleStock.setPrice(2450.0);
+        googleStock.setPrice(2650.0); // Should trigger sell signal
+    }
+}
+\end{lstlisting}
+
+\subsection{Strategy Pattern}
+
+The \concept{Strategy Pattern} defines a family of algorithms, encapsulates each one, and makes them interchangeable.
+
+\begin{lstlisting}[language=Java, caption=Strategy Pattern Implementation]
+// Strategy interface
+public interface PaymentStrategy {
+    boolean pay(double amount);
+    void collectPaymentDetails();
+}
+
+// Concrete strategies
+public class CreditCardPayment implements PaymentStrategy {
+    private String cardNumber;
+    private String cardHolder;
+    private String cvv;
+    private String expiryDate;
+    
+    public CreditCardPayment(String cardNumber, String cardHolder, String cvv, String expiryDate) {
+        this.cardNumber = cardNumber;
+        this.cardHolder = cardHolder;
+        this.cvv = cvv;
+        this.expiryDate = expiryDate;
+    }
+    
+    @Override
+    public boolean pay(double amount) {
+        System.out.println("Processing credit card payment of $" + amount);
+        System.out.println("Card: ****-****-****-" + cardNumber.substring(cardNumber.length() - 4));
+        
+        // Simulate credit card processing
+        if (validateCard()) {
+            System.out.println("Credit card payment successful");
+            return true;
+        } else {
+            System.out.println("Credit card payment failed");
+            return false;
+        }
+    }
+    
+    @Override
+    public void collectPaymentDetails() {
+        System.out.println("Collecting credit card details:");
+        System.out.println("  Card Number: " + maskCardNumber());
+        System.out.println("  Card Holder: " + cardHolder);
+        System.out.println("  Expiry Date: " + expiryDate);
+    }
+    
+    private boolean validateCard() {
+        // Simple validation
+        return cardNumber != null && cardNumber.length() == 16 &&
+               cvv != null && cvv.length() == 3 &&
+               expiryDate != null && !expiryDate.isEmpty();
+    }
+    
+    private String maskCardNumber() {
+        return "****-****-****-" + cardNumber.substring(cardNumber.length() - 4);
+    }
+}
+
+public class PayPalPayment implements PaymentStrategy {
+    private String email;
+    private String password;
+    
+    public PayPalPayment(String email, String password) {
+        this.email = email;
+        this.password = password;
+    }
+    
+    @Override
+    public boolean pay(double amount) {
+        System.out.println("Processing PayPal payment of $" + amount);
+        System.out.println("Account: " + email);
+        
+        // Simulate PayPal processing
+        if (validateAccount()) {
+            System.out.println("PayPal payment successful");
+            return true;
+        } else {
+            System.out.println("PayPal payment failed");
+            return false;
+        }
+    }
+    
+    @Override
+    public void collectPaymentDetails() {
+        System.out.println("Collecting PayPal details:");
+        System.out.println("  Email: " + email);
+    }
+    
+    private boolean validateAccount() {
+        // Simple validation
+        return email != null && email.contains("@") && 
+               password != null && password.length() >= 8;
+    }
+}
+
+public class BitcoinPayment implements PaymentStrategy {
+    private String walletAddress;
+    private String privateKey;
+    
+    public BitcoinPayment(String walletAddress, String privateKey) {
+        this.walletAddress = walletAddress;
+        this.privateKey = privateKey;
+    }
+    
+    @Override
+    public boolean pay(double amount) {
+        System.out.println("Processing Bitcoin payment of $" + amount);
+        System.out.println("Wallet: " + walletAddress);
+        
+        // Simulate Bitcoin processing
+        if (validateWallet()) {
+            System.out.println("Bitcoin payment successful");
+            return true;
+        } else {
+            System.out.println("Bitcoin payment failed");
+            return false;
+        }
+    }
+    
+    @Override
+    public void collectPaymentDetails() {
+        System.out.println("Collecting Bitcoin details:");
+        System.out.println("  Wallet Address: " + walletAddress);
+    }
+    
+    private boolean validateWallet() {
+        // Simple validation
+        return walletAddress != null && walletAddress.startsWith("1") && 
+               privateKey != null && privateKey.length() >= 32;
+    }
+}
+
+// Context class
+public class PaymentContext {
+    private PaymentStrategy paymentStrategy;
+    
+    public PaymentContext(PaymentStrategy paymentStrategy) {
+        this.paymentStrategy = paymentStrategy;
+    }
+    
+    public void setPaymentStrategy(PaymentStrategy paymentStrategy) {
+        this.paymentStrategy = paymentStrategy;
+    }
+    
+    public boolean executePayment(double amount) {
+        if (paymentStrategy == null) {
+            System.out.println("No payment strategy selected");
+            return false;
+        }
+        
+        paymentStrategy.collectPaymentDetails();
+        return paymentStrategy.pay(amount);
+    }
+    
+    public void displayAvailableStrategies() {
+        System.out.println("Available payment strategies:");
+        System.out.println("1. Credit Card");
+        System.out.println("2. PayPal");
+        System.out.println("3. Bitcoin");
+    }
+}
+
+// Another strategy example - sorting algorithms
+public interface SortStrategy {
+    void sort(int[] array);
+    String getStrategyName();
+}
+
+public class BubbleSort implements SortStrategy {
+    
+    @Override
+    public void sort(int[] array) {
+        System.out.println("Using Bubble Sort");
+        int n = array.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (array[j] > array[j + 1]) {
+                    // swap array[j] and array[j+1]
+                    int temp = array[j];
+                    array[j] = array[j + 1];
+                    array[j + 1] = temp;
+                }
+            }
+        }
+    }
+    
+    @Override
+    public String getStrategyName() {
+        return "Bubble Sort";
+    }
+}
+
+public class QuickSort implements SortStrategy {
+    
+    @Override
+    public void sort(int[] array) {
+        System.out.println("Using Quick Sort");
+        quickSort(array, 0, array.length - 1);
+    }
+    
+    private void quickSort(int[] array, int low, int high) {
+        if (low < high) {
+            int pi = partition(array, low, high);
+            quickSort(array, low, pi - 1);
+            quickSort(array, pi + 1, high);
+        }
+    }
+    
+    private int partition(int[] array, int low, int high) {
+        int pivot = array[high];
+        int i = (low - 1);
+        
+        for (int j = low; j < high; j++) {
+            if (array[j] < pivot) {
+                i++;
+                int temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+        }
+        
+        int temp = array[i + 1];
+        array[i + 1] = array[high];
+        array[high] = temp;
+        
+        return i + 1;
+    }
+    
+    @Override
+    public String getStrategyName() {
+        return "Quick Sort";
+    }
+}
+
+public class MergeSort implements SortStrategy {
+    
+    @Override
+    public void sort(int[] array) {
+        System.out.println("Using Merge Sort");
+        mergeSort(array, 0, array.length - 1);
+    }
+    
+    private void mergeSort(int[] array, int left, int right) {
+        if (left < right) {
+            int mid = left + (right - left) / 2;
+            mergeSort(array, left, mid);
+            mergeSort(array, mid + 1, right);
+            merge(array, left, mid, right);
+        }
+    }
+    
+    private void merge(int[] array, int left, int mid, int right) {
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+        
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+        
+        for (int i = 0; i < n1; ++i)
+            L[i] = array[left + i];
+        for (int j = 0; j < n2; ++j)
+            R[j] = array[mid + 1 + j];
+        
+        int i = 0, j = 0;
+        int k = left;
+        
+        while (i < n1 && j < n2) {
+            if (L[i] <= R[j]) {
+                array[k] = L[i];
+                i++;
+            } else {
+                array[k] = R[j];
+                j++;
+            }
+            k++;
+        }
+        
+        while (i < n1) {
+            array[k] = L[i];
+            i++;
+            k++;
+        }
+        
+        while (j < n2) {
+            array[k] = R[j];
+            j++;
+            k++;
+        }
+    }
+    
+    @Override
+    public String getStrategyName() {
+        return "Merge Sort";
+    }
+}
+
+// Sort context
+public class SortContext {
+    private SortStrategy sortStrategy;
+    
+    public SortContext(SortStrategy sortStrategy) {
+        this.sortStrategy = sortStrategy;
+    }
+    
+    public void setSortStrategy(SortStrategy sortStrategy) {
+        this.sortStrategy = sortStrategy;
+    }
+    
+    public void performSort(int[] array) {
+        if (sortStrategy == null) {
+            System.out.println("No sort strategy selected");
+            return;
+        }
+        
+        System.out.println("Original array: " + java.util.Arrays.toString(array));
+        sortStrategy.sort(array);
+        System.out.println("Sorted array: " + java.util.Arrays.toString(array));
+        System.out.println("Strategy used: " + sortStrategy.getStrategyName());
+    }
+}
+
+// Usage examples
+public class StrategyDemo {
+    public static void main(String[] args) {
+        // Payment strategy example
+        System.out.println("=== Payment Strategy Demo ===");
+        
+        PaymentContext paymentContext = new PaymentContext(null);
+        paymentContext.displayAvailableStrategies();
+        
+        // Credit card payment
+        PaymentStrategy creditCard = new CreditCardPayment("1234567890123456", "John Doe", "123", "12/25");
+        paymentContext.setPaymentStrategy(creditCard);
+        paymentContext.executePayment(99.99);
+        
+        // PayPal payment
+        PaymentStrategy payPal = new PayPalPayment("john@example.com", "password123");
+        paymentContext.setPaymentStrategy(payPal);
+        paymentContext.executePayment(49.99);
+        
+        // Bitcoin payment
+        PaymentStrategy bitcoin = new BitcoinPayment("1A2b3C4d5E6f7G8h9I", "privatekey123456789");
+        paymentContext.setPaymentStrategy(bitcoin);
+        paymentContext.executePayment(199.99);
+        
+        // Sort strategy example
+        System.out.println("\n=== Sort Strategy Demo ===");
+        
+        int[] array = {64, 34, 25, 12, 22, 11, 90};
+        
+        SortContext sortContext = new SortContext(new BubbleSort());
+        sortContext.performSort(array.clone());
+        
+        sortContext.setSortStrategy(new QuickSort());
+        sortContext.performSort(array.clone());
+        
+        sortContext.setSortStrategy(new MergeSort());
+        sortContext.performSort(array.clone());
+    }
+}
+\end{lstlisting}
+

@@ -1,0 +1,152 @@
+\section{Core Principles of OOP}
+
+Object-oriented programming is built on four fundamental principles:
+
+\subsection{Encapsulation}
+
+\concept{Encapsulation} is the bundling of data (attributes) and methods that operate on the data into a single unit (class). It also involves restricting direct access to some of an object's components, which is known as data hiding.
+
+\begin{javacode}{Encapsulation Example}
+public class BankAccount {
+    private double balance;  // Private data (hidden)
+    
+    // Public methods to access private data
+    public double getBalance() {
+        return balance;
+    }
+    
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+    
+    public boolean withdraw(double amount) {
+        if (amount > 0 && balance >= amount) {
+            balance -= amount;
+            return true;
+        }
+        return false;
+    }
+}
+\end{javacode}
+
+\subsection{Inheritance}
+
+\concept{Inheritance} is a mechanism where a new class derives attributes and methods from an existing class. This promotes code reusability and establishes a relationship between parent and child classes.
+
+\begin{javacode}{Inheritance Example}
+// Parent class
+public class Vehicle {
+    protected String brand;
+    protected int year;
+    
+    public Vehicle(String brand, int year) {
+        this.brand = brand;
+        this.year = year;
+    }
+    
+    public void start() {
+        System.out.println("Vehicle starting...");
+    }
+}
+
+// Child class
+public class Car extends Vehicle {
+    private int numberOfDoors;
+    
+    public Car(String brand, int year, int doors) {
+        super(brand, year);  // Call parent constructor
+        this.numberOfDoors = doors;
+    }
+    
+    public void honk() {
+        System.out.println("Car honking!");
+    }
+    
+    @Override
+    public void start() {
+        System.out.println("Car engine starting...");
+        super.start();  // Call parent method
+    }
+}
+\end{javacode}
+
+\subsection{Polymorphism}
+
+\concept{Polymorphism} allows objects of different classes to be treated as objects of a common superclass. It enables a single interface to represent different underlying forms (data types).
+
+\begin{javacode}{Polymorphism Example}
+public abstract class Animal {
+    public abstract void makeSound();
+}
+
+public class Dog extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Woof!");
+    }
+}
+
+public class Cat extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Meow!");
+    }
+}
+
+public class PolymorphismDemo {
+    public static void main(String[] args) {
+        Animal myDog = new Dog();
+        Animal myCat = new Cat();
+        
+        // Same method call, different behavior
+        myDog.makeSound();  // Outputs: Woof!
+        myCat.makeSound();  // Outputs: Meow!
+        
+        // Array of different animals
+        Animal[] animals = {new Dog(), new Cat(), new Dog()};
+        for (Animal animal : animals) {
+            animal.makeSound();  // Each animal makes its own sound
+        }
+    }
+}
+\end{javacode}
+
+\subsection{Abstraction}
+
+\concept{Abstraction} means hiding complex implementation details and showing only the essential features of the object. It helps to reduce programming complexity and effort.
+
+\begin{javacode}{Abstraction Example}
+// Abstract class
+public abstract class DatabaseConnection {
+    // Abstract method (no implementation)
+    public abstract void connect();
+    
+    // Concrete method (with implementation)
+    public void disconnect() {
+        System.out.println("Disconnecting from database...");
+    }
+    
+    // Template method
+    public void executeQuery(String query) {
+        connect();
+        System.out.println("Executing query: " + query);
+        disconnect();
+    }
+}
+
+public class MySQLConnection extends DatabaseConnection {
+    @Override
+    public void connect() {
+        System.out.println("Connecting to MySQL database...");
+    }
+}
+
+public class PostgreSQLConnection extends DatabaseConnection {
+    @Override
+    public void connect() {
+        System.out.println("Connecting to PostgreSQL database...");
+    }
+}
+\end{javacode}

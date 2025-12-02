@@ -1,0 +1,337 @@
+\section{Advanced Exception Handling Techniques}
+
+
+\subsection{Exception Handling with Design Patterns}
+
+\begin{lstlisting}[language=Java, caption=Exception Handling with Design Patterns]
+// Chain of Responsibility Pattern for Exception Handling
+public abstract class ExceptionHandler {
+    protected ExceptionHandler nextHandler;
+    
+    public ExceptionHandler setNext(ExceptionHandler handler) {
+        this.nextHandler = handler;
+        return handler;
+    }
+    
+    public abstract boolean handle(Exception exception, String context);
+    
+    protected boolean passToNext(Exception exception, String context) {
+        if (nextHandler != null) {
+            return nextHandler.handle(exception, context);
+        }
+        return false; // No handler could process the exception
+    }
+}
+
+public class DatabaseExceptionHandler extends ExceptionHandler {
+    
+    @Override
+    public boolean handle(Exception exception, String context) {
+        if (exception instanceof SQLException) {
+            System.err.println("Database error in " + context + ": " + exception.getMessage());
+            
+            // Try to recover
+            if (exception.getMessage().contains("connection")) {
+                System.err.println("Attempting to reconnect to database...");
+                return attemptReconnection();
+            }
+            
+            return false;
+        }
+        
+        return passToNext(exception, context);
+    }
+    
+    private boolean attemptReconnection() {
+        try {
+            // Simulate reconnection attempt
+            Thread.sleep(1000);
+            System.out.println("Database reconnection successful");
+            return true;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+    }
+}
+
+public class NetworkExceptionHandler extends ExceptionHandler {
+    
+    @Override
+    public boolean handle(Exception exception, String context) {
+        if (exception instanceof IOException || 
+            exception instanceof java.net.ConnectException) {
+            System.err.println("Network error in " + context + ": " + exception.getMessage());
+            
+            // Try to recover
+            if (exception.getMessage().contains("timeout")) {
+                System.err.println("Retrying with timeout...");
+                return retryWithTimeout();
+            }
+            
+            return false;
+        }
+        
+        return passToNext(exception, context);
+    }
+    
+    private boolean retryWithTimeout() {
+        try {
+            // Simulate retry with longer timeout
+            Thread.sleep(2000);
+            System.out.println("Network operation successful with extended timeout");
+            return true;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+    }
+}
+
+public class ValidationExceptionHandler extends ExceptionHandler {
+    
+    @Override
+    public boolean handle(Exception exception, String context) {
+        if (exception instanceof IllegalArgumentException || 
+            exception instanceof NumberFormatException) {
+            System.err.println("Validation error in " + context + ": " + exception.getMessage());
+            
+            // Provide user-friendly error message
+            String userMessage = generateUserFriendlyMessage(exception);
+            System.err.println("User message: " + userMessage);
+            
+            return true; // Handled
+        }
+        
+        return passToNext(exception, context);
+    }
+    
+    private String generateUserFriendlyMessage(Exception exception) {
+        if (exception.getMessage().contains("email")) {
+            return "Please enter a valid email address";
+        } else if (exception.getMessage().contains("phone")) {
+            return "Please enter a valid phone number";
+        } else if (exception instanceof NumberFormatException) {
+            return "Please enter a valid number";
+        } else {
+            return "Please check your input and try again";
+        }
+    }
+}
+
+public class DefaultExceptionHandler extends ExceptionHandler {
+    
+    @Override
+    public boolean handle(Exception exception, String context) {
+        System.err.println("Unhandled exception in " + context + ":");
+        System.err.println("  Type: " + exception.getClass().getSimpleName());
+        System.err.println("  Message: " + exception.getMessage());
+        System.err.println("  Stack trace:");
+        exception.printStackTrace();
+        
+        // Log to file or external service
+        logException(exception, context);
+        
+        return true; // Always handled
+    }
+    
+    private void logException(Exception exception, String context) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter("error.log", true))) {
+            writer.println("[" + java.time.LocalDateTime.now() + "] " + context + ": " + exception.toString());
+            writer.println("Stack trace:");
+            exception.printStackTrace(writer);
+        } catch (IOException e) {
+            System.err.println("Failed to log exception: " + e.getMessage());
+        }
+    }
+}
+
+// Exception handling context
+public class ExceptionHandlingContext {
+    private ExceptionHandler firstHandler;
+    
+    public ExceptionHandlingContext() {
+        setupHandlerChain();
+    }
+    
+    private void setupHandlerChain() {
+        ExceptionHandler databaseHandler = new DatabaseExceptionHandler();
+        ExceptionHandler networkHandler = new NetworkExceptionHandler();
+        ExceptionHandler validationHandler = new ValidationExceptionHandler();
+        ExceptionHandler defaultHandler = new DefaultExceptionHandler();
+        
+        // Set up the chain
+        databaseHandler.setNext(networkHandler)
+                     .setNext(validationHandler)
+                     .setNext(defaultHandler);
+        
+        this.firstHandler = databaseHandler;
+    }
+    
+    public boolean handleException(Exception exception, String context) {
+        return firstHandler.handle(exception, context);
+    }
+    
+    public void executeWithHandling(Runnable operation, String context) {
+        try {
+            operation.run();
+        } catch (Exception e) {
+            handleException(e, context);
+        }
+    }
+    
+    public <T> T executeWithHandling(java.util.concurrent.Callable<T> operation, String context) {
+        try {
+            return operation.call();
+        } catch (Exception e) {
+            handleException(e, context);
+            return null; // Or throw a wrapper exception
+        }
+    }
+}
+
+// Template Method Pattern for Exception Handling
+public abstract class RobustOperation {
+    
+    public final void execute() {
+        try {
+            preOperation();
+            doOperation();
+            postOperation();
+        } catch (Exception e) {
+            handleException(e);
+            cleanup();
+            throw e; // Re-throw if necessary
+        } finally {
+            cleanup();
+        }
+    }
+    
+    protected void preOperation() throws Exception {
+        // Default implementation - can be overridden
+        System.out.println("Starting operation: " + getOperationName());
+    }
+    
+    protected abstract void doOperation() throws Exception;
+    
+    protected void postOperation() throws Exception {
+        // Default implementation - can be overridden
+        System.out.println("Operation completed successfully: " + getOperationName());
+    }
+    
+    protected void handleException(Exception e) {
+        System.err.println("Error in " + getOperationName() + ": " + e.getMessage());
+        logError(e);
+    }
+    
+    protected void cleanup() {
+        // Default implementation - can be overridden
+        System.out.println("Cleaning up resources for: " + getOperationName());
+    }
+    
+    protected abstract String getOperationName();
+    
+    private void logError(Exception e) {
+        // Log error details
+        System.err.println("Error details:");
+        System.err.println("  Timestamp: " + java.time.LocalDateTime.now());
+        System.err.println("  Exception: " + e.getClass().getSimpleName());
+        System.err.println("  Message: " + e.getMessage());
+    }
+}
+
+public class FileOperation extends RobustOperation {
+    private String filename;
+    private String content;
+    
+    public FileOperation(String filename, String content) {
+        this.filename = filename;
+        this.content = content;
+    }
+    
+    @Override
+    protected void doOperation() throws Exception {
+        try (FileWriter writer = new FileWriter(filename)) {
+            writer.write(content);
+            System.out.println("Content written to file: " + filename);
+        }
+    }
+    
+    @Override
+    protected String getOperationName() {
+        return "File Write Operation";
+    }
+    
+    @Override
+    protected void cleanup() {
+        System.out.println("File operation cleanup completed");
+    }
+}
+
+public class DatabaseOperation extends RobustOperation {
+    private String sql;
+    private DatabaseConnection connection;
+    
+    public DatabaseOperation(DatabaseConnection connection, String sql) {
+        this.connection = connection;
+        this.sql = sql;
+    }
+    
+    @Override
+    protected void doOperation() throws Exception {
+        connection.connect();
+        try {
+            connection.executeUpdate(sql);
+            System.out.println("SQL executed successfully: " + sql);
+        } finally {
+            connection.disconnect();
+        }
+    }
+    
+    @Override
+    protected String getOperationName() {
+        return "Database Operation";
+    }
+    
+    @Override
+    protected void cleanup() {
+        if (connection != null) {
+            try {
+                connection.disconnect();
+            } catch (Exception e) {
+                System.err.println("Error during cleanup: " + e.getMessage());
+            }
+        }
+    }
+}
+
+// Mock database connection
+class DatabaseConnection {
+    private boolean connected;
+    
+    public void connect() throws SQLException {
+        if (!connected) {
+            // Simulate connection
+            connected = true;
+            System.out.println("Database connected");
+        }
+    }
+    
+    public void disconnect() throws SQLException {
+        if (connected) {
+            // Simulate disconnection
+            connected = false;
+            System.out.println("Database disconnected");
+        }
+    }
+    
+    public void executeUpdate(String sql) throws SQLException {
+        if (!connected) {
+            throw new SQLException("Not connected to database");
+        }
+        // Simulate SQL execution
+        System.out.println("Executing: " + sql);
+    }
+}
+\end{lstlisting}
+

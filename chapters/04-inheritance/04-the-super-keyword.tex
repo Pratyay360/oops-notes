@@ -1,0 +1,91 @@
+\section{The \javainline{super} Keyword}
+
+The \javainline{super} keyword is used to refer to the immediate parent class.
+
+\begin{lstlisting}[language=Java, caption=super Keyword Usage]
+public class Person {
+    protected String name;
+    protected int age;
+    protected String address;
+    
+    public Person(String name, int age, String address) {
+        this.name = name;
+        this.age = age;
+        this.address = address;
+    }
+    
+    public void introduce() {
+        System.out.println("Hi, I'm " + name + ", " + age + " years old");
+    }
+    
+    public void celebrateBirthday() {
+        age++;
+        System.out.println("Happy birthday " + name + "! Now " + age + " years old");
+    }
+    
+    // Getters and setters
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public String getAddress() { return address; }
+}
+
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee subclass)]
+public class Employee extends Person {
+    private String employeeId;
+    private String department;
+    private double salary;
+    
+    public Employee(String name, int age, String address, 
+                    String employeeId, String department, double salary) {
+        // 1. Call superclass constructor
+        super(name, age, address);
+        this.employeeId = employeeId;
+        this.department = department;
+        this.salary = salary;
+    }
+    
+    @Override
+    public void introduce() {
+        // 2. Call superclass method
+        super.introduce();
+        System.out.println("I work in " + department + " department");
+        System.out.println("My employee ID is " + employeeId);
+    }
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee methods 1)]
+    
+    @Override
+    public void celebrateBirthday() {
+        // 3. Extend superclass method
+        super.celebrateBirthday();
+        System.out.println("Birthday bonus added to salary!");
+        salary += 100;  // Birthday bonus
+    }
+    
+    // 4. Access superclass fields
+    public void updateContactInfo(String newAddress) {
+        super.address = newAddress;  // Access protected field
+        System.out.println("Contact information updated for " + super.name);
+    }
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption=super Keyword Usage (Employee methods 2)]
+    
+    public void work() {
+        System.out.println(name + " is working in " + department);
+    }
+    
+    public void giveRaise(double percentage) {
+        salary *= (1 + percentage / 100);
+        System.out.println("New salary: " + salary);
+    }
+    
+    // Getters and setters
+    public String getEmployeeId() { return employeeId; }
+    public String getDepartment() { return department; }
+    public double getSalary() { return salary; }
+}
+\end{lstlisting}

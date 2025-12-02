@@ -1,0 +1,122 @@
+\section{Design Pattern Best Practices}
+
+
+\begin{bestpractice}{Don't Overuse Patterns}
+Use patterns only when they solve a real problem, not just because you can.
+\end{bestpractice}
+
+\begin{bestpractice}{Understand the Problem First}
+Identify the specific problem before choosing a pattern to solve it.
+\end{bestpractice}
+
+\begin{bestpractice}{Keep It Simple}
+Start with the simplest solution that works, then refactor to patterns if needed.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Pattern Usage Best Practices]
+public class PatternBestPractices {
+    
+    // Good: Simple solution that evolves to pattern when needed
+    public class SimpleLogger {
+        private List<String> logs = new ArrayList<>();
+        
+        public void log(String message) {
+            logs.add(message);
+            System.out.println(message);
+        }
+        
+        public List<String> getLogs() {
+            return new ArrayList<>(logs);
+        }
+    }
+    
+    // Bad: Using Singleton when not needed
+    public class UnnecessarySingleton {
+        private static UnnecessarySingleton instance;
+        
+        private UnnecessarySingleton() {}
+        
+        public static UnnecessarySingleton getInstance() {
+            if (instance == null) {
+                instance = new UnnecessarySingleton();
+            }
+            return instance;
+        }
+        
+        public void doSomething() {
+            // This doesn't need to be a singleton
+        }
+    }
+    
+    // Good: Pattern used appropriately
+    public class AppropriateSingleton {
+        private static AppropriateSingleton instance;
+        private Connection databaseConnection;
+        
+        private AppropriateSingleton() {
+            // Expensive resource initialization
+            databaseConnection = createDatabaseConnection();
+        }
+        
+        public static AppropriateSingleton getInstance() {
+            if (instance == null) {
+                synchronized (AppropriateSingleton.class) {
+                    if (instance == null) {
+                        instance = new AppropriateSingleton();
+                    }
+                }
+            }
+            return instance;
+        }
+        
+        private Connection createDatabaseConnection() {
+            // Complex connection logic
+            return null; // Simplified
+        }
+        
+        public Connection getConnection() {
+            return databaseConnection;
+        }
+    }
+    
+    // Good: Factory for object creation with variations
+    public interface Vehicle {
+        void drive();
+    }
+    
+    public class Car implements Vehicle {
+        @Override
+        public void drive() {
+            System.out.println("Driving a car");
+        }
+    }
+    
+    public class Motorcycle implements Vehicle {
+        @Override
+        public void drive() {
+            System.out.println("Riding a motorcycle");
+        }
+    }
+    
+    public class VehicleFactory {
+        public static Vehicle createVehicle(String type) {
+            switch (type.toLowerCase()) {
+                case "car":
+                    return new Car();
+                case "motorcycle":
+                    return new Motorcycle();
+                default:
+                    throw new IllegalArgumentException("Unknown vehicle type: " + type);
+            }
+        }
+    }
+    
+    // Bad: Factory when simple instantiation would work
+    public class UnnecessaryFactory {
+        public static SimpleLogger createLogger() {
+            return new SimpleLogger(); // No need for factory here
+        }
+    }
+}
+\end{lstlisting}
+

@@ -1,0 +1,443 @@
+\section{Collections and OOP Principles}
+
+
+The Collections Framework demonstrates excellent application of OOP principles.
+
+\subsection{Polymorphism in Collections}
+
+\begin{lstlisting}[language=Java, caption=Polymorphism in Collections]
+import java.util.*;
+
+public class CollectionsPolymorphism {
+    
+    // Shape interface for demonstration
+    interface Shape {
+        double getArea();
+        double getPerimeter();
+        String getName();
+    }
+    
+    // Concrete shape implementations
+    static class Circle implements Shape {
+        private double radius;
+        
+        public Circle(double radius) {
+            this.radius = radius;
+        }
+        
+        @Override
+        public double getArea() {
+            return Math.PI * radius * radius;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * Math.PI * radius;
+        }
+        
+        @Override
+        public String getName() {
+            return "Circle";
+        }
+    }
+    
+    static class Rectangle implements Shape {
+        private double width;
+        private double height;
+        
+        public Rectangle(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+        
+        @Override
+        public double getArea() {
+            return width * height;
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return 2 * (width + height);
+        }
+        
+        @Override
+        public String getName() {
+            return "Rectangle";
+        }
+    }
+    
+    static class Triangle implements Shape {
+        private double side1, side2, side3;
+        
+        public Triangle(double side1, double side2, double side3) {
+            this.side1 = side1;
+            this.side2 = side2;
+            this.side3 = side3;
+        }
+        
+        @Override
+        public double getArea() {
+            double s = (side1 + side2 + side3) / 2;
+            return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+        }
+        
+        @Override
+        public double getPerimeter() {
+            return side1 + side2 + side3;
+        }
+        
+        @Override
+        public String getName() {
+            return "Triangle";
+        }
+    }
+    
+    // Shape calculator that works with any shape
+    static class ShapeCalculator {
+        
+        // Polymorphic method - works with any Shape
+        public double calculateTotalArea(List<Shape> shapes) {
+            return shapes.stream()
+                     .mapToDouble(Shape::getArea)
+                     .sum();
+        }
+        
+        public double calculateTotalPerimeter(List<Shape> shapes) {
+            return shapes.stream()
+                     .mapToDouble(Shape::getPerimeter)
+                     .sum();
+        }
+        
+        public Shape findLargestShapeByArea(List<Shape> shapes) {
+            return shapes.stream()
+                     .max(Comparator.comparingDouble(Shape::getArea))
+                     .orElse(null);
+        }
+        
+        public Shape findSmallestShapeByPerimeter(List<Shape> shapes) {
+            return shapes.stream()
+                     .min(Comparator.comparingDouble(Shape::getPerimeter))
+                     .orElse(null);
+        }
+        
+        // Group shapes by type
+        public Map<String, List<Shape>> groupShapesByType(List<Shape> shapes) {
+            return shapes.stream()
+                     .collect(Collectors.groupingBy(Shape::getName));
+        }
+        
+        // Filter shapes by area
+        public List<Shape> findShapesWithAreaGreaterThan(List<Shape> shapes, double threshold) {
+            return shapes.stream()
+                     .filter(shape -> shape.getArea() > threshold)
+                     .collect(Collectors.toList());
+        }
+        
+        // Sort shapes by different criteria
+        public List<Shape> sortShapesByArea(List<Shape> shapes) {
+            return shapes.stream()
+                     .sorted(Comparator.comparingDouble(Shape::getArea))
+                     .collect(Collectors.toList());
+        }
+        
+        public List<Shape> sortShapesByPerimeter(List<Shape> shapes) {
+            return shapes.stream()
+                     .sorted(Comparator.comparingDouble(Shape::getPerimeter))
+                     .collect(Collectors.toList());
+        }
+        
+        // Display shape information
+        public void displayShapeInfo(Shape shape) {
+            System.out.println(String.format("%s: Area=%.2f, Perimeter=%.2f", 
+                                          shape.getName(), shape.getArea(), shape.getPerimeter()));
+        }
+        
+        public void displayAllShapes(List<Shape> shapes) {
+            System.out.println("All Shapes:");
+            shapes.forEach(this::displayShapeInfo);
+        }
+        
+        public void displayShapeStatistics(List<Shape> shapes) {
+            System.out.println("\nShape Statistics:");
+            System.out.println("Total shapes: " + shapes.size());
+            
+            Map<String, List<Shape>> groupedShapes = groupShapesByType(shapes);
+            System.out.println("Shapes by type:");
+            groupedShapes.forEach((type, shapeList) -> 
+                System.out.println("  " + type + ": " + shapeList.size()));
+            
+            DoubleSummaryStatistics areaStats = shapes.stream()
+                .mapToDouble(Shape::getArea)
+                .summaryStatistics();
+            
+            System.out.println("Area statistics:");
+            System.out.println("  Average: " + String.format("%.2f", areaStats.getAverage()));
+            System.out.println("  Min: " + String.format("%.2f", areaStats.getMin()));
+            System.out.println("  Max: " + String.format("%.2f", areaStats.getMax()));
+        }
+    }
+    
+    public static void demonstratePolymorphism() {
+        ShapeCalculator calculator = new ShapeCalculator();
+        
+        // Create different shapes
+        List<Shape> shapes = Arrays.asList(
+            new Circle(5.0),
+            new Rectangle(4.0, 6.0),
+            new Triangle(3.0, 4.0, 5.0),
+            new Circle(3.0),
+            new Rectangle(2.0, 8.0)
+        );
+        
+        // Display all shapes
+        calculator.displayAllShapes(shapes);
+        
+        // Calculate totals
+        double totalArea = calculator.calculateTotalArea(shapes);
+        double totalPerimeter = calculator.calculateTotalPerimeter(shapes);
+        
+        System.out.println("\nTotal area: " + String.format("%.2f", totalArea));
+        System.out.println("Total perimeter: " + String.format("%.2f", totalPerimeter));
+        
+        // Find largest and smallest
+        Shape largestByArea = calculator.findLargestShapeByArea(shapes);
+        Shape smallestByPerimeter = calculator.findSmallestShapeByPerimeter(shapes);
+        
+        System.out.println("\nLargest shape by area: " + largestByArea.getName());
+        calculator.displayShapeInfo(largestByArea);
+        
+        System.out.println("\nSmallest shape by perimeter: " + smallestByPerimeter.getName());
+        calculator.displayShapeInfo(smallestByPerimeter);
+        
+        // Filter shapes
+        List<Shape> largeShapes = calculator.findShapesWithAreaGreaterThan(shapes, 20.0);
+        System.out.println("\nShapes with area > 20:");
+        largeShapes.forEach(calculator::displayShapeInfo);
+        
+        // Sort shapes
+        List<Shape> sortedByArea = calculator.sortShapesByArea(shapes);
+        System.out.println("\nShapes sorted by area:");
+        sortedByArea.forEach(calculator::displayShapeInfo);
+        
+        // Statistics
+        calculator.displayShapeStatistics(shapes);
+    }
+    
+    public static void main(String[] args) {
+        demonstratePolymorphism();
+    }
+}
+\end{lstlisting}
+
+\subsection{Encapsulation in Collections}
+
+\begin{lstlisting}[language=Java, caption=Encapsulation in Collections]
+import java.util.*;
+
+public class CollectionsEncapsulation {
+    
+    // Bank account class demonstrating encapsulation
+    static class BankAccount {
+        private String accountNumber;
+        private String accountHolder;
+        private double balance;
+        private List<String> transactionHistory;
+        
+        public BankAccount(String accountNumber, String accountHolder, double initialBalance) {
+            this.accountNumber = accountNumber;
+            this.accountHolder = accountHolder;
+            this.balance = initialBalance;
+            this.transactionHistory = new ArrayList<>();
+        }
+        
+        // Public methods with validation
+        public void deposit(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Deposit amount must be positive");
+            }
+            
+            balance += amount;
+            addTransaction("DEPOSIT", amount);
+        }
+        
+        public boolean withdraw(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Withdrawal amount must be positive");
+            }
+            
+            if (amount > balance) {
+                return false; // Insufficient funds
+            }
+            
+            balance -= amount;
+            addTransaction("WITHDRAW", amount);
+            return true;
+        }
+        
+        public double getBalance() {
+            return balance; // Read-only access
+        }
+        
+        public String getAccountNumber() {
+            return accountNumber; // Read-only access
+        }
+        
+        public String getAccountHolder() {
+            return accountHolder; // Read-only access
+        }
+        
+        public List<String> getTransactionHistory() {
+            return new ArrayList<>(transactionHistory); // Return copy, not reference
+        }
+        
+        private void addTransaction(String type, double amount) {
+            String transaction = String.format("[%s] %s: $%.2f (Balance: $%.2f)", 
+                                           java.time.LocalDateTime.now(), type, amount, balance);
+            transactionHistory.add(transaction);
+        }
+    }
+    
+    // Bank class using encapsulated BankAccount
+    static class Bank {
+        private Map<String, BankAccount> accounts;
+        private String bankName;
+        
+        public Bank(String bankName) {
+            this.bankName = bankName;
+            this.accounts = new HashMap<>();
+        }
+        
+        // Create account with validation
+        public boolean createAccount(String accountNumber, String accountHolder, double initialBalance) {
+            if (accountNumber == null || accountNumber.trim().isEmpty()) {
+                throw new IllegalArgumentException("Account number cannot be null or empty");
+            }
+            
+            if (accounts.containsKey(accountNumber)) {
+                return false; // Account already exists
+            }
+            
+            BankAccount account = new BankAccount(accountNumber, accountHolder, initialBalance);
+            accounts.put(accountNumber, account);
+            System.out.println("Created account " + accountNumber + " for " + accountHolder);
+            return true;
+        }
+        
+        // Transfer money between accounts
+        public boolean transferMoney(String fromAccount, String toAccount, double amount) {
+            BankAccount source = accounts.get(fromAccount);
+            BankAccount target = accounts.get(toAccount);
+            
+            if (source == null || target == null) {
+                return false; // One or both accounts don't exist
+            }
+            
+            if (source.withdraw(amount)) {
+                target.deposit(amount);
+                System.out.println(String.format("Transferred $%.2f from %s to %s", 
+                                              amount, fromAccount, toAccount));
+                return true;
+            }
+            
+            return false; // Transfer failed
+        }
+        
+        // Get account information
+        public Optional<BankAccount> getAccount(String accountNumber) {
+            return Optional.ofNullable(accounts.get(accountNumber));
+        }
+        
+        // Get all accounts
+        public Collection<BankAccount> getAllAccounts() {
+            return accounts.values();
+        }
+        
+        // Get accounts by balance range
+        public List<BankAccount> getAccountsByBalanceRange(double min, double max) {
+            return accounts.values().stream()
+                         .filter(account -> account.getBalance() >= min && account.getBalance() <= max)
+                         .collect(Collectors.toList());
+        }
+        
+        // Calculate total bank deposits
+        public double getTotalDeposits() {
+            return accounts.values().stream()
+                         .mapToDouble(BankAccount::getBalance)
+                         .sum();
+        }
+        
+        // Display bank information
+        public void displayBankInfo() {
+            System.out.println("=== " + bankName + " ===");
+            System.out.println("Total accounts: " + accounts.size());
+            System.out.println("Total deposits: $" + String.format("%.2f", getTotalDeposits()));
+            
+            // Account statistics
+            DoubleSummaryStatistics balanceStats = accounts.values().stream()
+                .mapToDouble(BankAccount::getBalance)
+                .summaryStatistics();
+            
+            System.out.println("Balance statistics:");
+            System.out.println("  Average: $" + String.format("%.2f", balanceStats.getAverage()));
+            System.out.println("  Min: $" + String.format("%.2f", balanceStats.getMin()));
+            System.out.println("  Max: $" + String.format("%.2f", balanceStats.getMax()));
+        }
+        
+        // Display account details
+        public void displayAccountDetails(String accountNumber) {
+            Optional<BankAccount> account = getAccount(accountNumber);
+            account.ifPresent(acc -> {
+                System.out.println("\nAccount Details:");
+                System.out.println("  Number: " + acc.getAccountNumber());
+                System.out.println("  Holder: " + acc.getAccountHolder());
+                System.out.println("  Balance: $" + String.format("%.2f", acc.getBalance()));
+                
+                System.out.println("  Recent Transactions:");
+                acc.getTransactionHistory().stream()
+                     .skip(Math.max(0, acc.getTransactionHistory().size() - 5))
+                     .forEach(transaction -> System.out.println("    " + transaction));
+            });
+        }
+    }
+    
+    public static void demonstrateEncapsulation() {
+        Bank bank = new Bank("First National Bank");
+        
+        // Create accounts
+        bank.createAccount("123456", "Alice Johnson", 1000.0);
+        bank.createAccount("234567", "Bob Smith", 2500.0);
+        bank.createAccount("345678", "Charlie Brown", 500.0);
+        bank.createAccount("456789", "Diana Prince", 3000.0);
+        
+        // Try to create duplicate account
+        boolean duplicateCreated = bank.createAccount("123456", "Eve Wilson", 1500.0);
+        System.out.println("Duplicate account created: " + duplicateCreated);
+        
+        // Display bank information
+        bank.displayBankInfo();
+        
+        // Transfer money
+        System.out.println("\nTransferring money:");
+        bank.transferMoney("234567", "345678", 500.0);
+        bank.transferMoney("123456", "456789", 200.0);
+        
+        // Display updated information
+        bank.displayBankInfo();
+        
+        // Display specific account details
+        bank.displayAccountDetails("234567");
+        
+        // Get accounts by balance range
+        List<BankAccount> midRangeAccounts = bank.getAccountsByBalanceRange(1000.0, 3000.0);
+        System.out.println("\nAccounts with balance $1000-$3000:");
+        midRangeAccounts.forEach(account -> 
+            System.out.println("  " + account.getAccountHolder() + ": $" + 
+                              String.format("%.2f", account.getBalance())));
+    }
+    
+    public static void main(String[] args) {
+        demonstrateEncapsulation();
+    }
+}
+\end{lstlisting}
+

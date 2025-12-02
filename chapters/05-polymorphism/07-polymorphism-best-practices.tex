@@ -1,0 +1,108 @@
+\section{Polymorphism Best Practices}
+
+\begin{bestpractice}{Program to Interfaces, Not Implementations}
+Code against interfaces rather than concrete classes to maximize flexibility.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Programming to Interfaces]
+// Good: Programming to interface
+public class DataProcessor {
+    private List<String> data;  // Interface reference
+    
+    public DataProcessor() {
+        this.data = new ArrayList<>();  // Concrete implementation
+    }
+    
+    public void processData(Processor processor) {  // Interface parameter
+        processor.process(data);
+    }
+}
+
+// Bad: Programming to implementation
+public class DataProcessorBad {
+    private ArrayList<String> data;  // Concrete reference
+    
+    public DataProcessorBad() {
+        this.data = new ArrayList<>();
+    }
+    
+    public void processData(SpecificProcessor processor) {  // Concrete parameter
+        processor.process(data);
+    }
+}
+
+interface Processor {
+    void process(List<String> data);
+}
+
+class SpecificProcessor implements Processor {
+    @Override
+    public void process(List<String> data) {
+        // Processing logic
+    }
+}
+\end{lstlisting}
+
+\begin{bestpractice}{Use Polymorphism to Eliminate Conditionals}
+Replace type-checking conditionals with polymorphic method calls.
+\end{bestpractice}
+
+\begin{lstlisting}[language=Java, caption=Replacing Conditionals with Polymorphism]
+// Bad: Using conditionals
+public class ShapeRendererBad {
+    public void render(Object shape) {
+        if (shape instanceof Circle) {
+            Circle circle = (Circle) shape;
+            System.out.println("Rendering circle with radius " + circle.getRadius());
+        } else if (shape instanceof Rectangle) {
+            Rectangle rectangle = (Rectangle) shape;
+            System.out.println("Rendering rectangle " + rectangle.getWidth() + "x" + rectangle.getHeight());
+        } else if (shape instanceof Triangle) {
+            Triangle triangle = (Triangle) shape;
+            System.out.println("Rendering triangle");
+        }
+    }
+}
+
+// Good: Using polymorphism
+public class ShapeRenderer {
+    public void render(Shape shape) {
+        shape.render();  // Polymorphic method call
+    }
+}
+
+abstract class Shape {
+    public abstract void render();
+}
+
+class Circle extends Shape {
+    private double radius;
+    
+    @Override
+    public void render() {
+        System.out.println("Rendering circle with radius " + radius);
+    }
+    
+    public double getRadius() { return radius; }
+}
+
+class Rectangle extends Shape {
+    private double width;
+    private double height;
+    
+    @Override
+    public void render() {
+        System.out.println("Rendering rectangle " + width + "x" + height);
+    }
+    
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+}
+
+class Triangle extends Shape {
+    @Override
+    public void render() {
+        System.out.println("Rendering triangle");
+    }
+}
+\end{lstlisting}

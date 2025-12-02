@@ -5,7 +5,6 @@
 \usepackage{geometry}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\usepackage{hyperref}
 
 % ==================== PAGE LAYOUT ====================
 \geometry{
@@ -43,7 +42,7 @@
 \usepackage{capt-of}
 
 % ==================== JAVA CODE STYLE ====================
-\definecolor{javapurple}{rgb}{0.5,0,0.35}
+\definecolor{JAVAPURPLE}{rgb}{0.5,0,0.35}
 \definecolor{javagreen}{rgb}{0.25,0.5,0.35}
 \definecolor{javablue}{rgb}{0.25,0.35,0.75}
 \definecolor{javagrey}{rgb}{0.5,0.5,0.5}
@@ -52,11 +51,10 @@
 \lstdefinestyle{JavaStyle}{
     language=Java,
     basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{black},
-    stringstyle=\color{black},
-    commentstyle=\itshape\color{black},
-    % simplify comment handling and avoid extra scanning
-    % morecomment=[s][\color{javagrey}]{/**}{*/},
+    keywordstyle=\color{JAVAPURPLE},
+    stringstyle=\color{javagreen},
+    commentstyle=\itshape\color{javacomment},
+    morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
     numbers=none,
     tabsize=4,
     showspaces=false,
@@ -64,14 +62,15 @@
     breaklines=true,
     frame=none,
     captionpos=b,
-    morekeywords={}
+    morekeywords={public, private, protected, static, final, void, class, interface, extends, implements, new, this, super, return, if, else, for, while, do, switch, case, break, default, try, catch, finally, throw, throws, import, package, record, var, sealed, permits, yield}
 }
 
 \lstset{style=JavaStyle}
 
 % ==================== DIAGRAM PACKAGES ====================
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds, external}
+\tikzexternalize[prefix=tikz/]
 
 % ==================== UML CLASS DIAGRAM STYLES ====================
 \tikzstyle{class} = [rectangle, draw=black, fill=blue!10, 
@@ -96,7 +95,7 @@
 \usepackage{longtable}
 
 % ==================== BIBLIOGRAPHY ====================
-\usepackage[backend=biber, style=ieee, sorting=nyt]{biblatex}
+\usepackage[style=numeric, sorting=nyt]{biblatex}
 \addbibresource{references.bib}
 
 % ==================== INDEX ====================
@@ -105,7 +104,7 @@
 
 % ==================== CUSTOM COMMANDS ====================
 % Command for inline Java code
-\newcommand{\javainline}[1]{\texttt{\color{javapurple}#1}}
+\newcommand{\javainline}[1]{\texttt{\color{JAVAPURPLE}#1}}
 
 % Command for important concepts
 \newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
@@ -122,39 +121,47 @@
 % ==================== CUSTOM ENVIRONMENTS ====================
 % Environment for notes
 \newenvironment{note}[1][Note]{%
+    \tikzexternaldisable
     \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1]
 }{%
     \end{tcolorbox}
+    \tikzexternalenable
 }
 
 % Environment for warnings
 \newenvironment{warning}[1][Warning]{%
+    \tikzexternaldisable
     \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1]
 }{%
     \end{tcolorbox}
+    \tikzexternalenable
 }
 
 % Environment for best practices
 \newenvironment{bestpractice}[1][Best Practice]{%
+    \tikzexternaldisable
     \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1]
 }{%
     \end{tcolorbox}
+    \tikzexternalenable
 }
 
 % Environment for examples
 \newenvironment{example}[1][Example]{%
+    \tikzexternaldisable
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1]
 }{%
     \end{tcolorbox}
+    \tikzexternalenable
 }
 
 % ==================== HYPERREF SETUP ====================
+\usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
     linkcolor=blue!50!black,
     citecolor=green!50!black,
     urlcolor=red!50!black,
-    bookmarks=true,
     bookmarksopen=true,
     bookmarksnumbered=true,
     pdfstartview=FitH
@@ -174,6 +181,8 @@
     listing only,
     breakable,
     enhanced,
+    before=\tikzexternaldisable,
+    after=\tikzexternalenable,
     listing options={
         style=JavaStyle,
         language=Java,

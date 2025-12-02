@@ -1,0 +1,26 @@
+\section{Understanding Inheritance}
+
+\concept{Inheritance} is a fundamental object-oriented programming principle that allows a new class to be based on an existing class. The new class (called \keyterm{subclass} or \keyterm{derived class}) inherits attributes and methods from the existing class (called \keyterm{superclass} or \keyterm{base class}).
+
+\subsection{Why Use Inheritance?}
+
+Inheritance provides several important benefits:
+
+\begin{itemize}
+    \item \textbf{Code Reusability}: Avoid duplicating code by reusing existing functionality
+    \item \textbf{Logical Hierarchy}: Model real-world relationships naturally
+    \item \textbf{Polymorphism}: Enable objects of different types to be treated uniformly
+    \item \textbf{Maintainability}: Changes to base class automatically affect subclasses
+    \item \textbf{Extensibility}: Add new functionality without modifying existing code
+\end{itemize}
+
+\begin{example}[Real-World Inheritance]
+Consider the relationship between different types of vehicles:
+\begin{itemize}
+    \item Vehicle (base class) - has speed, brand, can start/stop
+    \item Car (inherits from Vehicle) - adds doors, passengers
+    \item Motorcycle (inherits from Vehicle) - adds type, helmet requirement
+    \item ElectricCar (inherits from Car) - adds battery, charging
+\end{itemize}
+Each subclass inherits basic vehicle properties while adding its own specific features.
+\end{example}

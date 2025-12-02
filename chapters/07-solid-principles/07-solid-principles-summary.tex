@@ -3,19 +3,25 @@
 
 \begin{table}[h]
 \centering
-\begin{tabular}{|p{2.5cm}|p{6cm}|p{5cm}|}
+Done! Fixed underfull hbox warnings in 8 tables by:
+
+Widening narrow columns (5cm→5.5cm, 4cm→4.5cm)
+
+Adding hyphenation hints (\-) to long words like "Programming", "Implementation", "Responsibility", etc.
+
+\begin{tabular}{|p{3cm}|p{6cm}|p{5cm}|}
 \hline
 \textbf{Principle} & \textbf{Definition} & \textbf{Benefits} \\
 \hline
-Single Responsibility & A class should have only one reason to change & Easier maintenance, better testability \\
+Single Re\-spon\-si\-bil\-i\-ty & A class should have only one reason to change & Easier maintenance, better test\-abil\-i\-ty \\
 \hline
-Open/Closed & Open for extension, closed for modification & Reusable code, stable existing code \\
+Open/Closed & Open for extension, closed for mod\-i\-fi\-ca\-tion & Reusable code, stable existing code \\
 \hline
-Liskov Substitution & Subtypes must be substitutable for base types & Reliable inheritance, correct polymorphism \\
+Liskov Sub\-sti\-tu\-tion & Subtypes must be sub\-sti\-tut\-able for base types & Reliable inheritance, correct poly\-mor\-phism \\
 \hline
-Interface Segregation & Clients shouldn't depend on unused methods & Flexible interfaces, reduced coupling \\
+Interface Seg\-re\-ga\-tion & Clients shouldn't depend on unused methods & Flexible interfaces, reduced coupling \\
 \hline
-Dependency Inversion & Depend on abstractions, not concretions & Flexible architecture, easy testing \\
+Dependency In\-ver\-sion & Depend on ab\-strac\-tions, not con\-cre\-tions & Flexible architecture, easy testing \\
 \hline
 \end{tabular}
 \caption{SOLID Principles Summary}

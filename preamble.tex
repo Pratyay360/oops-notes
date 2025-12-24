@@ -7,9 +7,9 @@
 
 % ==================== PAGE LAYOUT ====================
 \geometry{
-    a4paper,
-    margin=2.5cm,
-    headheight=15pt
+  a4paper,
+  margin=2.5cm,
+  headheight=15pt
 }
 
 % ==================== HEADER AND FOOTER ====================
@@ -49,21 +49,21 @@
 
 % Lightweight Java code environment (recommended for very long snippets)
 \newtcblisting{javacodeV}[2][]{
-    verbatim,
-    breakable,
-    enhanced,
-    colback=blue!5!white,
-    colframe=blue!50!black,
-    arc=2pt,
-    outer arc=2pt,
-    leftrule=2pt,
-    rightrule=0.5pt,
-    toprule=0.5pt,
-    bottomrule=0.5pt,
-    title={#2},
-    fonttitle=\bfseries,
-    % keep formatting stable
-    listing options={#1}
+  verbatim,
+  breakable,
+  enhanced,
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  arc=2pt,
+  outer arc=2pt,
+  leftrule=2pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  title={#2},
+  fonttitle=\bfseries,
+  % keep formatting stable
+  listing options={#1}
 }
 
 % ==================== JAVA CODE STYLE ====================
@@ -74,26 +74,26 @@
 \definecolor{javacomment}{rgb}{0.25,0.35,0.75}
 
 \lstdefinestyle{JavaStyle}{
-    language=Java,
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{JAVAPURPLE},
-    stringstyle=\color{javagreen},
-    commentstyle=\itshape\color{javacomment},
-    morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
-    numbers=none,
-    tabsize=4,
-    showspaces=false,
-    showstringspaces=false,
-    breaklines=true,
-    breakatwhitespace=true,
-    % keep listings simpler to avoid deep boxing work
-    postbreak=\mbox{\space},
-    frame=none,
-    captionpos=b,
-    columns=flexible,
-    % avoid expensive whitespace computations
-    keepspaces=true,
-    morekeywords={public, private, protected, static, final, void, class, interface, extends, implements, new, this, super, return, if, else, for, while, do, switch, case, break, default, try, catch, finally, throw, throws, import, package, record, var, sealed, permits, yield}
+  language=Java,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{JAVAPURPLE},
+  stringstyle=\color{javagreen},
+  commentstyle=\itshape\color{javacomment},
+  morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
+  numbers=none,
+  tabsize=4,
+  showspaces=false,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  % keep listings simpler to avoid deep boxing work
+  postbreak=\mbox{\space},
+  frame=none,
+  captionpos=b,
+  columns=flexible,
+  % avoid expensive whitespace computations
+  keepspaces=true,
+  morekeywords={public, private, protected, static, final, void, class, interface, extends, implements, new, this, super, return, if, else, for, while, do, switch, case, break, default, try, catch, finally, throw, throws, import, package, record, var, sealed, permits, yield}
 }
 
 \lstset{style=JavaStyle}
@@ -103,19 +103,19 @@
 % ==================== DIAGRAM PACKAGES ====================
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds}
-% NOTE: TikZ externalization is disabled in Crixet to avoid 
+% NOTE: TikZ externalization is disabled in Crixet to avoid
 % TeX capacity exceeded / runaway argument issues.
 % \usetikzlibrary{external}
 % \tikzexternalize[prefix=tikz/,optimize=false]
 % \tikzset{external/force remake=false}
 
 % ==================== UML CLASS DIAGRAM STYLES ====================
-\tikzstyle{class} = [rectangle, draw=black, fill=blue!10, 
-    text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
-\tikzstyle{abstractclass} = [rectangle, draw=black, fill=green!10, 
-    text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
-\tikzstyle{interface} = [rectangle, draw=black, fill=yellow!10, 
-    text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
+\tikzstyle{class} = [rectangle, draw=black, fill=blue!10,
+text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
+\tikzstyle{abstractclass} = [rectangle, draw=black, fill=green!10,
+text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
+\tikzstyle{interface} = [rectangle, draw=black, fill=yellow!10,
+text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 \tikzstyle{arrow} = [thick,->,>=stealth]
 \tikzstyle{inheritance} = [arrow, dashed]
 \tikzstyle{composition} = [arrow, diamond]
@@ -168,42 +168,42 @@
 % ==================== CUSTOM ENVIRONMENTS ====================
 % Environment for notes
 \newenvironment{note}[1][Note]{%
-    \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1, breakable]
-}{%
-    \end{tcolorbox}
+  \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1, breakable]
+  }{%
+  \end{tcolorbox}
 }
 
 % Environment for warnings
 \newenvironment{warning}[1][Warning]{%
-    \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1, breakable]
-}{%
-    \end{tcolorbox}
+  \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1, breakable]
+  }{%
+  \end{tcolorbox}
 }
 
 % Environment for best practices
 \newenvironment{bestpractice}[1][Best Practice]{%
-    \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1, breakable]
-}{%
-    \end{tcolorbox}
+  \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1, breakable]
+  }{%
+  \end{tcolorbox}
 }
 
 % Environment for examples
 \newenvironment{example}[1][Example]{%
-    \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable]
-}{%
-    \end{tcolorbox}
+  \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable]
+  }{%
+  \end{tcolorbox}
 }
 
 % ==================== HYPERREF SETUP ====================
 \usepackage{hyperref}
 \hypersetup{
-    colorlinks=true,
-    linkcolor=blue!50!black,
-    citecolor=green!50!black,
-    urlcolor=red!50!black,
-    bookmarksopen=true,
-    bookmarksnumbered=true,
-    pdfstartview=FitH
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=green!50!black,
+  urlcolor=red!50!black,
+  bookmarksopen=true,
+  bookmarksnumbered=true,
+  pdfstartview=FitH
 }
 
 % ==================== COUNTERS ====================
@@ -216,4 +216,30 @@
 
 % ==================== CUSTOM CODE LISTING ENVIRONMENTS ====================
 % Primary javacode environment using tcolorbox (breakable)
+% ==================== CUSTOM CODE LISTING ENVIRONMENTS ====================
+% Primary javacode environment using tcolorbox (breakable)
 \newtcblisting{javacode}[2][]{
+  listing only,
+  breakable,
+  enhanced,
+  listing options={
+    style=JavaStyle,
+    language=Java,
+    % safer defaults to reduce TeX memory usage
+    columns=flexible,
+    keepspaces=true,
+    #1
+  },
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  arc=2pt,
+  outer arc=2pt,
+  leftrule=2pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  title={#2},
+  fonttitle=\bfseries,
+  % reduce TeX memory usage for long code blocks
+  lowerbox=ignored
+}

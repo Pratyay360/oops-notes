@@ -1,6 +1,5 @@
 \section{Single Responsibility Principle (SRP)}
 
-
 \subsection{Definition}
 
 The \concept{Single Responsibility Principle} states that a class should have only one reason to change, meaning it should have only one primary responsibility or purpose.
@@ -11,44 +10,44 @@ The \concept{Single Responsibility Principle} states that a class should have on
 // Bad: Class with multiple responsibilities
 public class EmployeeManager {
     private List<Employee> employees = new ArrayList<>();
-    
+
     // Responsibility 1: Employee data management
     public void addEmployee(Employee employee) {
         employees.add(employee);
     }
-    
+
     public void removeEmployee(Employee employee) {
         employees.remove(employee);
     }
-    
+
     public List<Employee> getEmployees() {
         return new ArrayList<>(employees);
     }
-    
+
     // Responsibility 2: Database operations
     public void saveToDatabase() {
         try {
             // Database connection and save logic
             Connection conn = DriverManager.getConnection("jdbc:mysql://localhost/company", "user", "pass");
             Statement stmt = conn.createStatement();
-            
+
             for (Employee emp : employees) {
-                String sql = "INSERT INTO employees VALUES (" + emp.getId() + ", '" + 
+                String sql = "INSERT INTO employees VALUES (" + emp.getId() + ", '" +
                              emp.getName() + "', " + emp.getSalary() + ")";
                 stmt.executeUpdate(sql);
             }
-            
+
             conn.close();
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
-    
+
     // Responsibility 3: Report generation
     public void generateReport() {
         System.out.println("Employee Report");
         System.out.println("===============");
-        
+
         for (Employee emp : employees) {
             System.out.println("ID: " + emp.getId());
             System.out.println("Name: " + emp.getName());
@@ -56,7 +55,7 @@ public class EmployeeManager {
             System.out.println("---");
         }
     }
-    
+
     // Responsibility 4: Email notifications
     public void sendEmailNotifications() {
         for (Employee emp : employees) {
@@ -65,7 +64,7 @@ public class EmployeeManager {
             System.out.println("Body: Dear " + emp.getName() + ", welcome aboard!");
         }
     }
-    
+
     // Responsibility 5: File operations
     public void exportToFile(String filename) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filename))) {
@@ -83,14 +82,14 @@ class Employee {
     private String name;
     private double salary;
     private String email;
-    
+
     public Employee(int id, String name, double salary, String email) {
         this.id = id;
         this.name = name;
         this.salary = salary;
         this.email = email;
     }
-    
+
     // Getters
     public int getId() { return id; }
     public String getName() { return name; }
@@ -105,45 +104,45 @@ class Employee {
 // Responsibility 1: Employee data management
 public class EmployeeRepository {
     private List<Employee> employees = new ArrayList<>();
-    
+
     public void addEmployee(Employee employee) {
         employees.add(employee);
     }
-    
+
     public void removeEmployee(Employee employee) {
         employees.remove(employee);
     }
-    
+
     public Employee findById(int id) {
         return employees.stream()
                     .filter(emp -> emp.getId() == id)
                     .findFirst()
                     .orElse(null);
     }
-    
+
     public List<Employee> findAll() {
         return new ArrayList<>(employees);
     }
-    
+
     public List<Employee> findByName(String name) {
         return employees.stream()
                     .filter(emp -> emp.getName().contains(name))
                     .collect(Collectors.toList());
     }
-}
+        }
 
 // Responsibility 2: Database operations
 public class EmployeeDatabase {
     private String connectionString;
     private String username;
     private String password;
-    
+
     public EmployeeDatabase(String connectionString, String username, String password) {
         this.connectionString = connectionString;
         this.username = username;
         this.password = password;
     }
-    
+
     public void saveEmployees(List<Employee> employees) throws DatabaseException {
         try (Connection conn = createConnection()) {
             for (Employee emp : employees) {
@@ -153,13 +152,13 @@ public class EmployeeDatabase {
             throw new DatabaseException("Failed to save employees", e);
         }
     }
-    
+
     public List<Employee> loadEmployees() throws DatabaseException {
         try (Connection conn = createConnection()) {
-            List<Employee> employees = new ArrayList<>();
+            /List<Employee> employees = new ArrayList<>();
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery("SELECT * FROM employees");
-            
+
             while (rs.next()) {
                 Employee emp = new Employee(
                     rs.getInt("id"),
@@ -169,17 +168,17 @@ public class EmployeeDatabase {
                 );
                 employees.add(emp);
             }
-            
+
             return employees;
         } catch (SQLException e) {
             throw new DatabaseException("Failed to load employees", e);
         }
     }
-    
+
     private Connection createConnection() throws SQLException {
         return DriverManager.getConnection(connectionString, username, password);
     }
-    
+
     private void saveEmployee(Connection conn, Employee emp) throws SQLException {
         String sql = "INSERT INTO employees (id, name, salary, email) VALUES (?, ?, ?, ?)";
         PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -193,13 +192,13 @@ public class EmployeeDatabase {
 
 // Responsibility 3: Report generation
 public class EmployeeReportGenerator {
-    
+
     public void generateTextReport(List<Employee> employees, OutputStream output) {
         try (PrintWriter writer = new PrintWriter(output)) {
             writer.println("Employee Report");
             writer.println("===============");
             writer.println();
-            
+
             for (Employee emp : employees) {
                 writer.println("ID: " + emp.getId());
                 writer.println("Name: " + emp.getName());
@@ -209,14 +208,14 @@ public class EmployeeReportGenerator {
             }
         }
     }
-    
+
     public void generateHtmlReport(List<Employee> employees, OutputStream output) {
         try (PrintWriter writer = new PrintWriter(output)) {
             writer.println("<html><head><title>Employee Report</title></head><body>");
             writer.println("<h1>Employee Report</h1>");
             writer.println("<table border='1'>");
             writer.println("<tr><th>ID</th><th>Name</th><th>Salary</th><th>Email</th></tr>");
-            
+
             for (Employee emp : employees) {
                 writer.println("<tr>");
                 writer.println("<td>" + emp.getId() + "</td>");
@@ -225,34 +224,34 @@ public class EmployeeReportGenerator {
                 writer.println("<td>" + emp.getEmail() + "</td>");
                 writer.println("</tr>");
             }
-            
+
             writer.println("</table></body></html>");
         }
     }
-    
+
     public Map<String, Object> generateSummaryStatistics(List<Employee> employees) {
         Map<String, Object> stats = new HashMap<>();
-        
+
         double totalSalary = employees.stream()
                                  .mapToDouble(Employee::getSalary)
                                  .sum();
-        
+
         double averageSalary = employees.isEmpty() ? 0 : totalSalary / employees.size();
-        
+
         OptionalDouble maxSalary = employees.stream()
                                        .mapToDouble(Employee::getSalary)
                                        .max();
-        
+
         OptionalDouble minSalary = employees.stream()
                                        .mapToDouble(Employee::getSalary)
                                        .min();
-        
+
         stats.put("totalEmployees", employees.size());
         stats.put("totalSalary", totalSalary);
         stats.put("averageSalary", averageSalary);
         stats.put("maxSalary", maxSalary.orElse(0));
         stats.put("minSalary", minSalary.orElse(0));
-        
+
         return stats;
     }
 }
@@ -263,40 +262,40 @@ public class EmailNotificationService {
     private int smtpPort;
     private String username;
     private String password;
-    
+
     public EmailNotificationService(String smtpHost, int smtpPort, String username, String password) {
         this.smtpHost = smtpHost;
         this.smtpPort = smtpPort;
         this.username = username;
         this.password = password;
     }
-    
+
     public void sendWelcomeEmail(Employee employee) throws EmailException {
         String subject = "Welcome to the company!";
         String body = "Dear " + employee.getName() + ",\n\n" +
                      "Welcome aboard! We're excited to have you join our team.\n\n" +
                      "Best regards,\n" +
                      "HR Department";
-        
+
         sendEmail(employee.getEmail(), subject, body);
     }
-    
+
     public void sendSalaryNotification(Employee employee, double newSalary) throws EmailException {
         String subject = "Salary Update";
         String body = "Dear " + employee.getName() + ",\n\n" +
                      "Your salary has been updated to: $" + String.format("%.2f", newSalary) + "\n\n" +
                      "Best regards,\n" +
                      "HR Department";
-        
+
         sendEmail(employee.getEmail(), subject, body);
     }
-    
+
     public void sendBulkEmail(List<Employee> employees, String subject, String body) throws EmailException {
         for (Employee emp : employees) {
             sendEmail(emp.getEmail(), subject, body);
         }
     }
-    
+
     private void sendEmail(String to, String subject, String body) throws EmailException {
         try {
             // Simulate email sending
@@ -312,26 +311,26 @@ public class EmailNotificationService {
 
 // Responsibility 5: File operations
 public class EmployeeFileExporter {
-    
+
     public void exportToCsv(List<Employee> employees, String filename) throws FileExportException {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filename))) {
             writer.println("ID,Name,Salary,Email");
-            
+
             for (Employee emp : employees) {
-                writer.println(emp.getId() + "," + 
-                              emp.getName() + "," + 
-                              emp.getSalary() + "," + 
+                writer.println(emp.getId() + "," +
+                              emp.getName() + "," +
+                              emp.getSalary() + "," +
                               emp.getEmail());
             }
         } catch (IOException e) {
             throw new FileExportException("Failed to export to CSV: " + filename, e);
         }
     }
-    
+
     public void exportToJson(List<Employee> employees, String filename) throws FileExportException {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filename))) {
             writer.println("[");
-            
+
             for (int i = 0; i < employees.size(); i++) {
                 Employee emp = employees.get(i);
                 writer.println("  {");
@@ -341,19 +340,19 @@ public class EmployeeFileExporter {
                 writer.println("    \"email\": \"" + emp.getEmail() + "\"");
                 writer.println("  }" + (i < employees.size() - 1 ? "," : ""));
             }
-            
+
             writer.println("]");
         } catch (IOException e) {
             throw new FileExportException("Failed to export to JSON: " + filename, e);
         }
     }
-    
+
     public List<Employee> importFromCsv(String filename) throws FileImportException {
         List<Employee> employees = new ArrayList<>();
-        
+
         try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
             String line = reader.readLine(); // Skip header
-            
+
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
                 if (parts.length == 4) {
@@ -369,7 +368,7 @@ public class EmployeeFileExporter {
         } catch (IOException | NumberFormatException e) {
             throw new FileImportException("Failed to import from CSV: " + filename, e);
         }
-        
+
         return employees;
     }
 }
@@ -395,7 +394,5 @@ class FileImportException extends Exception {
     public FileImportException(String message, Throwable cause) { super(message, cause); }
 }
 \end{lstlisting}
-
-
 
 This demonstrates key concepts in object-oriented programming.

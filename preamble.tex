@@ -1,5 +1,4 @@
 % ==================== BASIC PACKAGES ====================
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{geometry}
@@ -41,8 +40,31 @@
 % Use capt-of for \captionof without patching float internals
 \usepackage{capt-of}
 
-% Optimize listings memory
-\lstset{inputencoding=utf8}
+% Optimize listings memory (avoid recursion/memory blowups in listings)
+\lstset{inputencoding=utf8,keepspaces=true}
+
+% Prefer a fast, low-memory verbatim backend for code blocks.
+% You can still use tcolorbox styling without running listings for the content.
+\tcbuselibrary{verbatim}
+
+% Lightweight Java code environment (recommended for very long snippets)
+\newtcblisting{javacodeV}[2][]{
+    verbatim,
+    breakable,
+    enhanced,
+    colback=blue!5!white,
+    colframe=blue!50!black,
+    arc=2pt,
+    outer arc=2pt,
+    leftrule=2pt,
+    rightrule=0.5pt,
+    toprule=0.5pt,
+    bottomrule=0.5pt,
+    title={#2},
+    fonttitle=\bfseries,
+    % keep formatting stable
+    listing options={#1}
+}
 
 % ==================== JAVA CODE STYLE ====================
 \definecolor{JAVAPURPLE}{rgb}{0.5,0,0.35}
@@ -64,20 +86,28 @@
     showstringspaces=false,
     breaklines=true,
     breakatwhitespace=true,
-    postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+    % keep listings simpler to avoid deep boxing work
+    postbreak=\mbox{\space},
     frame=none,
     captionpos=b,
     columns=flexible,
+    % avoid expensive whitespace computations
+    keepspaces=true,
     morekeywords={public, private, protected, static, final, void, class, interface, extends, implements, new, this, super, return, if, else, for, while, do, switch, case, break, default, try, catch, finally, throw, throws, import, package, record, var, sealed, permits, yield}
 }
 
 \lstset{style=JavaStyle}
+% Reduce TeX memory usage for long listings (prevents "TeX capacity exceeded" in some cases)
+\lstset{maxstringspaces=80}
 
 % ==================== DIAGRAM PACKAGES ====================
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds, external}
-\tikzexternalize[prefix=tikz/,optimize=false]
-\tikzset{external/force remake=false}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds}
+% NOTE: TikZ externalization is disabled in Crixet to avoid 
+% TeX capacity exceeded / runaway argument issues.
+% \usetikzlibrary{external}
+% \tikzexternalize[prefix=tikz/,optimize=false]
+% \tikzset{external/force remake=false}
 
 % ==================== UML CLASS DIAGRAM STYLES ====================
 \tikzstyle{class} = [rectangle, draw=black, fill=blue!10, 
@@ -138,38 +168,30 @@
 % ==================== CUSTOM ENVIRONMENTS ====================
 % Environment for notes
 \newenvironment{note}[1][Note]{%
-    \tikzexternaldisable
     \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
-    \tikzexternalenable
 }
 
 % Environment for warnings
 \newenvironment{warning}[1][Warning]{%
-    \tikzexternaldisable
     \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
-    \tikzexternalenable
 }
 
 % Environment for best practices
 \newenvironment{bestpractice}[1][Best Practice]{%
-    \tikzexternaldisable
     \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
-    \tikzexternalenable
 }
 
 % Environment for examples
 \newenvironment{example}[1][Example]{%
-    \tikzexternaldisable
     \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable]
 }{%
     \end{tcolorbox}
-    \tikzexternalenable
 }
 
 % ==================== HYPERREF SETUP ====================
@@ -198,11 +220,12 @@
     listing only,
     breakable,
     enhanced,
-    before=\tikzexternaldisable,
-    after=\tikzexternalenable,
     listing options={
         style=JavaStyle,
         language=Java,
+        % safer defaults to reduce TeX memory usage
+        columns=flexible,
+        keepspaces=true,
         #1
     },
     colback=blue!5!white,
@@ -214,5 +237,7 @@
     toprule=0.5pt,
     bottomrule=0.5pt,
     title={#2},
-    fonttitle=\bfseries
+    fonttitle=\bfseries,
+    % reduce TeX memory usage for long code blocks
+    lowerbox=ignored
 }

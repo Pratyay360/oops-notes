@@ -7,7 +7,7 @@ The \concept{Open/Closed Principle} states that software entities (classes, modu
 
 \subsection{OCP Violation Example}
 
-\begin{lstlisting}[language=Java, caption=OCP Violation - Requires Modification]
+\begin{javacode}{OCP Violation Example (Java)}
 // Bad: Class that needs modification for new shapes
 public class AreaCalculator {
     
@@ -87,11 +87,11 @@ class Triangle {
     public double getSide2() { return side2; }
     public double getSide3() { return side3; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{OCP Compliant Solution}
 
-\begin{lstlisting}[language=Java, caption=OCP Compliant - Open for Extension]
+\begin{javacode}[basicstyle=\ttfamily\scriptsize, frame=single, numbers=none]{OCP Compliant Solution (Java)}
 // Abstract base class for shapes
 public abstract class Shape {
     
@@ -373,7 +373,7 @@ public class ShapeDemo {
         calculator.drawAllShapes(shapes);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

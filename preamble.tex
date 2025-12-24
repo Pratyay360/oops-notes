@@ -217,27 +217,3 @@
 % ==================== CUSTOM CODE LISTING ENVIRONMENTS ====================
 % Primary javacode environment using tcolorbox (breakable)
 \newtcblisting{javacode}[2][]{
-    listing only,
-    breakable,
-    enhanced,
-    listing options={
-        style=JavaStyle,
-        language=Java,
-        % safer defaults to reduce TeX memory usage
-        columns=flexible,
-        keepspaces=true,
-        #1
-    },
-    colback=blue!5!white,
-    colframe=blue!50!black,
-    arc=2pt,
-    outer arc=2pt,
-    leftrule=2pt,
-    rightrule=0.5pt,
-    toprule=0.5pt,
-    bottomrule=0.5pt,
-    title={#2},
-    fonttitle=\bfseries,
-    % reduce TeX memory usage for long code blocks
-    lowerbox=ignored
-}

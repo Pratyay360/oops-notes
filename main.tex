@@ -3,15 +3,19 @@
 
 % Memory optimization
 \maxdeadcycles=200
-\extrafloats{100}
+\extrafloats{200}
+
+% Additional memory optimizations for large documents
+\usepackage{etex}
+\reserveinserts{28}
 
 % Include the preamble with all packages and custom commands
 \input{preamble}
 
 % Document information
 \title{Object-Oriented Programming with Java}
-\author{}
-\date{}
+\author{Author Name}
+\date{\today}
 
 \begin{document}
 
@@ -41,7 +45,10 @@
 % Back matter
 \backmatter
 
-% References
-\printbibliography
+% Bibliography
+\printbibliography[title={References}]
+
+% Index (if used)
+\printindex
 
 \end{document}

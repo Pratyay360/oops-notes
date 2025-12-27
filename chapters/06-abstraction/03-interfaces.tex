@@ -4,7 +4,7 @@ An \concept{interface} is a completely abstract class that defines a contract of
 
 \subsection{Interface Basics}
 
-\begin{lstlisting}[language=Java, caption=Interface Fundamentals]
+\begin{javacode}{Interface Fundamentals}
 // Basic interface definition
 public interface Drawable {
     // Abstract methods (implicitly public and abstract)
@@ -196,11 +196,11 @@ public class GraphicObject implements AdvancedDrawable, Colorable, Movable {
     public double getScale() { return scale; }
     public boolean isTransparent() { return isTransparent; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Advanced Interface Features}
 
-\begin{lstlisting}[language=Java, caption=Advanced Interface Features]
+\begin{javacode}{Advanced Interface Features}
 // Interface with default methods (Java 8+)
 public interface Logger {
     void log(String message);
@@ -382,6 +382,6 @@ class InMemoryRepository<T> implements Repository<T> {
         storage.remove(id);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

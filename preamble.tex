@@ -8,7 +8,10 @@
 % ==================== PAGE LAYOUT ====================
 \geometry{
   a4paper,
-  margin=2.5cm,
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm,
   headheight=15pt
 }
 
@@ -16,8 +19,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE,RO]{\thepage}
-\fancyhead[LO]{\rightmark}
-\fancyhead[RE]{\leftmark}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\fancyhead[RE]{\nouppercase{\leftmark}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 
@@ -25,14 +28,21 @@
 \titleformat{\chapter}[display]
 {\normalfont\huge\bfseries\color{blue!70!black}}
 {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
 
 \titleformat{\section}
 {\normalfont\Large\bfseries\color{blue!60!black}}
 {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
 
 \titleformat{\subsection}
 {\normalfont\large\bfseries\color{blue!50!black}}
 {\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}
+
+\titleformat{\subsubsection}
+{\normalfont\normalsize\bfseries\color{blue!40!black}}
+{\thesubsubsection}{1em}{}
 
 % ==================== CODE LISTING PACKAGES ====================
 \usepackage{listings}
@@ -141,12 +151,17 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 \vfuzz=2pt
 
 % ==================== BIBLIOGRAPHY ====================
-\usepackage[style=numeric, sorting=nyt]{biblatex}
+\usepackage[style=numeric, sorting=nyt, backend=biber]{biblatex}
 \addbibresource{references.bib}
 
 % ==================== INDEX ====================
 \usepackage{imakeidx}
 \makeindex
+
+% ==================== PARAGRAPH AND SPACING FORMATTING ====================
+\usepackage{parskip}
+\setlength{\parskip}{0.5em}  % Space between paragraphs
+\setlength{\parindent}{0pt}  % No paragraph indentation
 
 % ==================== CUSTOM COMMANDS ====================
 % Command for inline Java code
@@ -160,6 +175,9 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 
 % Cross symbol (use amssymb's \checkmark for check marks)
 \newcommand{\xmark}{\ensuremath{\times}}
+
+% Better emphasis commands
+\newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}
 
 % ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
 \usepackage[most]{tcolorbox}
@@ -189,7 +207,7 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 
 % Environment for examples
 \newenvironment{example}[1][Example]{%
-  \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable]
+  \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable, boxrule=1pt]
   }{%
   \end{tcolorbox}
 }
@@ -240,6 +258,35 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
   bottomrule=0.5pt,
   title={#2},
   fonttitle=\bfseries,
+  boxrule=1pt,
   % reduce TeX memory usage for long code blocks
-  lowerbox=ignored
+  lowerbox=ignored,
+  before skip=10pt,
+  after skip=10pt
+}
+
+% Additional Java code environment without title (for inline code blocks)
+\newtcblisting{javacode*}[1][]{
+  listing only,
+  breakable,
+  enhanced,
+  listing options={
+    style=JavaStyle,
+    language=Java,
+    columns=flexible,
+    keepspaces=true,
+    #1
+  },
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  arc=2pt,
+  outer arc=2pt,
+  leftrule=2pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  boxrule=1pt,
+  lowerbox=ignored,
+  before skip=10pt,
+  after skip=10pt
 }

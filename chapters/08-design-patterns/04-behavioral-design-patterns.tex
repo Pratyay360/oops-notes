@@ -7,7 +7,7 @@ Behavioral patterns are concerned with algorithms and the assignment of responsi
 
 The \concept{Observer Pattern} defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
 
-\begin{lstlisting}[language=Java, caption=Observer Pattern Implementation]
+\begin{javacode}{Observer Pattern Implementation}
 import java.util.ArrayList;
 import java.util.List;
 
@@ -378,13 +378,13 @@ public class ObserverDemo {
         googleStock.setPrice(2650.0); // Should trigger sell signal
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Strategy Pattern}
 
 The \concept{Strategy Pattern} defines a family of algorithms, encapsulates each one, and makes them interchangeable.
 
-\begin{lstlisting}[language=Java, caption=Strategy Pattern Implementation]
+\begin{javacode}{Strategy Pattern Implementation}
 // Strategy interface
 public interface PaymentStrategy {
     boolean pay(double amount);
@@ -742,7 +742,7 @@ public class StrategyDemo {
         sortContext.performSort(array.clone());
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

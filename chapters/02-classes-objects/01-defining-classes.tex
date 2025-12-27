@@ -2,7 +2,7 @@
 
 A \concept{class} is a blueprint for creating objects. It defines the properties (fields) and behaviors (methods) that objects of that type will have.
 
-\begin{lstlisting}[language=Java, caption=Basic Class Structure, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Basic Class Structure}
 public class Student {
     // Fields (attributes)
     private String name;
@@ -57,7 +57,7 @@ public class Student {
                ", studentId='" + studentId + "', gpa=" + gpa + "}";
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This structure demonstrates the essential components of a well-designed class.
 
@@ -66,7 +66,7 @@ This structure demonstrates the essential components of a well-designed class.
 \subsubsection{Fields (Attributes)}
 Fields are variables declared within a class that represent the state or properties of objects.
 
-\begin{lstlisting}[language=Java, caption=Field Types and Modifiers, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Field Types and Modifiers}
 public class Car {
     // Instance fields (each object has its own copy)
     private String brand;          // Private instance field
@@ -90,14 +90,14 @@ public class Car {
         return carCount;
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Fields can be instance-specific or shared across all instances using static.
 
 \subsubsection{Methods}
 Methods define the behavior of objects and operate on the object's data.
 
-\begin{lstlisting}[language=Java, caption=Method Types, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Method Types}
 public class Calculator {
     // Instance method (operates on object state)
     public double add(double a, double b) {
@@ -138,7 +138,7 @@ public class Calculator {
         return a + b + c;
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Methods define object behavior and can be overloaded for flexibility.
 
@@ -150,7 +150,7 @@ Java has evolved significantly. Java 14 introduced \javainline{record} (standard
 
 Records provide a compact syntax for declaring classes that are transparent holders for shallowly immutable data. They automatically generate constructors, accessors, \javainline{equals()}, \javainline{hashCode()}, and \javainline{toString()}.
 
-\begin{lstlisting}[language=Java, caption=Student Record (Java 16+)]
+\begin{javacode}{Student Record (Java 16+)}
 // This single line generates a complete immutable data class
 public record StudentRecord(String name, int age, String studentId, double gpa) {
     
@@ -169,13 +169,13 @@ public record StudentRecord(String name, int age, String studentId, double gpa) 
         return gpa >= 3.5;
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Local Variable Type Inference (var)}
 
 The \javainline{var} keyword allows you to omit the explicit type of a local variable when it can be inferred from the initializer. This reduces verbosity without compromising static typing.
 
-\begin{lstlisting}[language=Java, caption=Using var for Cleaner Code]
+\begin{javacode}{Using var for Cleaner Code}
 public class ModernSyntax {
     public void example() {
         // Traditional
@@ -195,6 +195,6 @@ public class ModernSyntax {
         }
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Modern Java features significantly reduce boilerplate code while maintaining type safety.

@@ -2,7 +2,7 @@
 
 \subsection{Database Abstraction}
 
-\begin{lstlisting}[language=Java, caption=Database Abstraction Example]
+\begin{javacode}{Database Abstraction Example}
 // Abstract database connection
 public abstract class DatabaseConnection {
     protected String connectionString;
@@ -171,11 +171,11 @@ class DatabaseException extends Exception {
 class ResultSet {
     // Mock implementation
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Payment System Abstraction}
 
-\begin{lstlisting}[language=Java, caption=Payment System Abstraction]
+\begin{javacode}{Payment System Abstraction}
 // Payment processor interface
 public interface PaymentProcessor {
     boolean processPayment(PaymentDetails details) throws PaymentException;
@@ -433,6 +433,6 @@ class PaymentException extends Exception {
         super(message, cause);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

@@ -14,7 +14,7 @@ Identify which OOP concepts are demonstrated in the following real-world scenari
 
 \subsection{Exercise 1.2: Procedural vs. Object-Oriented}
 Convert the following procedural code to object-oriented design:
-\begin{lstlisting}[language=Java]
+\begin{javacode}{Java Code}
 // Procedural approach
 public class ProceduralBanking {
     public static void main(String[] args) {
@@ -38,7 +38,7 @@ public class ProceduralBanking {
         }
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 2: Classes and Objects}
 
@@ -67,7 +67,7 @@ Create a \texttt{BankAccount} class with:
 
 \subsection{Exercise 3.1: Encapsulation Violations}
 Identify and fix encapsulation violations in the following code:
-\begin{lstlisting}[language=Java]
+\begin{javacode}{Java Code}
 public class BadEncapsulation {
     public List<String> items;
     public double price;
@@ -86,7 +86,7 @@ public class BadEncapsulation {
         return items; // Direct reference exposure
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Exercise 3.2: Immutable Class Design}
 Design an immutable \texttt{Date} class with:
@@ -163,7 +163,7 @@ Design an animal classification system:
 
 \subsection{Exercise 7.1: SOLID Violations and Fixes}
 Identify SOLID principle violations in the following code and fix them:
-\begin{lstlisting}[language=Java]
+\begin{javacode}{Java Code}
 public class BadDesign {
     public void processOrder(String orderType, double amount) {
         if (orderType.equals("online")) {
@@ -184,7 +184,7 @@ public class BadDesign {
         System.out.println("Saving to database");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Exercise 7.2: Refactor to SOLID}
 Refactor a monolithic class to follow SOLID principles:
@@ -281,7 +281,7 @@ Refactor traditional code to use lambda expressions:
 
 \subsection{Exercise 12.1: Code Review}
 Review and improve the following code:
-\begin{lstlisting}[language=Java]
+\begin{javacode}{Java Code}
 public class NeedsImprovement {
     public List<String> process(List<String> data) {
         List<String> result = new ArrayList<>();
@@ -293,7 +293,7 @@ public class NeedsImprovement {
         return result;
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Exercise 12.2: Refactoring}
 Refactor a poorly designed class to follow best practices:

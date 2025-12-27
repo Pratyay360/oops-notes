@@ -5,7 +5,7 @@ Exception handling becomes more powerful when combined with object-oriented prin
 
 \subsection{Exception Handling with Inheritance}
 
-\begin{lstlisting}[language=Java, caption=Exception Handling with Inheritance]
+\begin{javacode}{Exception Handling with Inheritance}
 public class BankAccount {
     protected String accountNumber;
     protected double balance;
@@ -284,11 +284,11 @@ public class LockedAccount extends BankAccount {
     public java.time.LocalDateTime getLockTime() { return lockTime; }
     public java.time.LocalDateTime getUnlockTime() { return unlockTime; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Exception Handling with Polymorphism}
 
-\begin{lstlisting}[language=Java, caption=Polymorphic Exception Handling]
+\begin{javacode}{Polymorphic Exception Handling}
 public abstract class PaymentProcessor {
     protected String processorName;
     protected List<String> transactionLog;
@@ -599,7 +599,7 @@ class PaymentException extends Exception {
     public String getErrorCode() { return errorCode; }
     public boolean isRecoverable() { return isRecoverable; }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

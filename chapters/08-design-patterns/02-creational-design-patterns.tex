@@ -7,7 +7,7 @@ Creational patterns provide various object creation mechanisms, which increase f
 
 The \concept{Singleton Pattern} ensures a class has only one instance and provides a global point of access to it.
 
-\begin{lstlisting}[language=Java, caption=Singleton Pattern Implementation]
+\begin{javacode}{Singleton Pattern Implementation}
 // Basic Singleton implementation
 public class DatabaseConnection {
     private static DatabaseConnection instance;
@@ -193,13 +193,13 @@ public class SingletonDemo {
         config.printConfiguration();
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Factory Pattern}
 
 The \concept{Factory Pattern} defines an interface for creating an object but lets subclasses decide which class to instantiate.
 
-\begin{lstlisting}[language=Java, caption=Factory Pattern Implementation]
+\begin{javacode}{Factory Pattern Implementation}
 // Product interface
 public interface Shape {
     void draw();
@@ -680,13 +680,13 @@ public class FactoryDemo {
         textField.setText("Hello " + osType + "!");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Builder Pattern}
 
 The \concept{Builder Pattern} separates the construction of a complex object from its representation, allowing the same construction process to create different representations.
 
-\begin{lstlisting}[language=Java, caption=Builder Pattern Implementation]
+\begin{javacode}{Builder Pattern Implementation}
 // Product class
 public class Computer {
     private String cpu;
@@ -1021,7 +1021,7 @@ public class BuilderDemo {
         System.out.println(vegetarian);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

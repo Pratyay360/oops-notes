@@ -6,7 +6,7 @@ The \concept{Single Responsibility Principle} states that a class should have on
 
 \subsection{SRP Violation Example}
 
-\begin{lstlisting}[language=Java, caption=SRP Violation - Multiple Responsibilities]
+\begin{javacode}{SRP Violation - Multiple Responsibilities}
 // Bad: Class with multiple responsibilities
 public class EmployeeManager {
     private List<Employee> employees = new ArrayList<>();
@@ -96,11 +96,11 @@ class Employee {
     public double getSalary() { return salary; }
     public String getEmail() { return email; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{SRP Compliant Solution}
 
-\begin{lstlisting}[language=Java, caption=SRP Compliant - Single Responsibility Classes]
+\begin{javacode}{SRP Compliant - Single Responsibility Classes}
 // Responsibility 1: Employee data management
 public class EmployeeRepository {
     private List<Employee> employees = new ArrayList<>();
@@ -393,6 +393,6 @@ class FileImportException extends Exception {
     public FileImportException(String message) { super(message); }
     public FileImportException(String message, Throwable cause) { super(message, cause); }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

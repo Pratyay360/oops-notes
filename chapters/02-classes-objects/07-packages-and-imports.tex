@@ -6,7 +6,7 @@ Packages are used to group related classes and interfaces. They provide a namesp
 
 To create a package, you use the \javainline{package} keyword at the beginning of your Java file. The directory structure should match the package name.
 
-\begin{lstlisting}[language=Java, caption=Creating a Package, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Creating a Package}
 // Save as com/example/utils/StringUtils.java
 package com.example.utils;
 
@@ -15,13 +15,13 @@ public class StringUtils {
         return str == null || str.trim().isEmpty();
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Importing Classes}
 
 To use a class from another package, you need to import it using the \javainline{import} keyword.
 
-\begin{lstlisting}[language=Java, caption=Importing Classes, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Importing Classes}
 // Save as com/example/Main.java
 package com.example;
 
@@ -42,6 +42,6 @@ public class Main {
         list.add("One");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Packages organize code and prevent naming conflicts in large projects.

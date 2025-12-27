@@ -2,7 +2,7 @@
 
 Understanding how constructors work in inheritance hierarchies is crucial.
 
-\begin{lstlisting}[language=Java, caption=Constructor Chaining: Vehicle]
+\begin{javacode}{Constructor Chaining: Vehicle}
 public class Vehicle {
     protected String brand;
     protected int year;
@@ -30,9 +30,9 @@ public class Vehicle {
         System.out.println("Vehicle copy constructor called");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Constructor Chaining: Car extends Vehicle]
+\begin{javacode}{Constructor Chaining: Car extends Vehicle}
 public class Car extends Vehicle {
     private int numberOfDoors;
     private String fuelType;
@@ -114,6 +114,6 @@ public class ConstructorDemo {
         ElectricCar bmw = new ElectricCar("BMW", 120, 500);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

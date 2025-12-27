@@ -6,7 +6,7 @@ Java provides four access modifiers that control the visibility of classes, meth
 
 The \javainline{private} modifier restricts access to within the same class only.
 
-\begin{lstlisting}[language=Java, caption=Private Access Example]
+\begin{javacode}{Private Access Example}
 public class BankAccount {
     private double balance;          // Private field
     private String accountNumber;     // Private field
@@ -65,7 +65,7 @@ public class BankDemo {
         // account.validatePin("7890");     // Error: validatePin is private
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Private access ensures data encapsulation and security.
 
@@ -73,7 +73,7 @@ Private access ensures data encapsulation and security.
 
 When no access modifier is specified, the member is accessible only within the same package.
 
-\begin{lstlisting}[language=Java, caption=Package-Private Access]
+\begin{javacode}{Package-Private Access}
 // File: com/banking/Account.java
 package com.banking;
 
@@ -113,7 +113,7 @@ public class Customer {
         // account.displayInfo();  // Error
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Package-private access is useful for internal implementation classes.
 
@@ -121,7 +121,7 @@ Package-private access is useful for internal implementation classes.
 
 The \javainline{protected} modifier allows access within the same package and to subclasses (even in different packages).
 
-\begin{lstlisting}[language=Java, caption=Protected Access Example]
+\begin{javacode}{Protected Access Example}
 // File: com/vehicle/Vehicle.java
 package com.vehicle;
 
@@ -198,7 +198,7 @@ public class Test {
         // System.out.println(vehicle.brand);  // Error: protected field
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Protected access enables inheritance while maintaining encapsulation.
 
@@ -206,7 +206,7 @@ Protected access enables inheritance while maintaining encapsulation.
 
 The \javainline{public} modifier provides access from anywhere.
 
-\begin{lstlisting}[language=Java, caption=Public Access Example]
+\begin{javacode}{Public Access Example}
 package com.utilities;
 
 public class MathHelper {
@@ -233,6 +233,6 @@ public class AnyClass {
         System.out.println("PI: " + MathHelper.PI);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Public access is used for APIs and utility classes.

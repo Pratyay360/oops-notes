@@ -5,7 +5,7 @@ Modern Java introduces several features that streamline common coding patterns, 
 \subsection{Text Blocks (Java 15+)}
 Text Blocks simplify the declaration of multi-line string literals, eliminating the need for escape sequences (\javainline{\textbackslash{}n}, \javainline{\textbackslash{}t}, etc.) for newlines and indentation. This is particularly useful for embedding snippets of HTML, XML, SQL, or JSON directly into Java code.
 
-\begin{lstlisting}[language=Java, caption=Traditional vs. Text Block String]
+\begin{javacode}{Traditional vs. Text Block String}
 public class TextBlockExample {
     public static void main(String[] args) {
         // Traditional multi-line string (pre-Java 15)
@@ -44,12 +44,12 @@ public class TextBlockExample {
         System.out.println("\n---" + " SQL with Text Block ---" + "\n" + sql);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Switch Expressions (Java 14+)}
 Switch expressions, standard since Java 14, extend the \javainline{switch} statement to be used as an expression, meaning it can return a value. This often leads to more concise and readable code, especially when assigning values based on different cases. They also introduce the \javainline{\textrightarrow{}} (arrow) syntax, which implicitly breaks, and allow for multiple case labels separated by commas.
 
-\begin{lstlisting}[language=Java, caption=Traditional Switch Statement vs. Switch Expression]
+\begin{javacode}{Traditional Switch Statement vs. Switch Expression}
 public class SwitchExpressionExample {
     public static void main(String[] args) {
         String day = "MONDAY";
@@ -97,6 +97,6 @@ public class SwitchExpressionExample {
         System.out.println("Traffic light action: " + action);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

@@ -4,7 +4,7 @@
 
 Java records provide a concise way to create immutable data carriers.
 
-\begin{lstlisting}[language=Java, caption=Using Records for Encapsulation]
+\begin{javacode}{Using Records for Encapsulation}
 // Record automatically provides:
 // - Private final fields
 // - Public getters
@@ -50,13 +50,13 @@ public class RecordDemo {
         Person olderPerson = person.withAge(26);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Sealed Classes (Java 17+)}
 
 Sealed classes provide controlled inheritance, enhancing encapsulation.
 
-\begin{lstlisting}[language=Java, caption=Sealed Classes for Better Encapsulation]
+\begin{javacode}{Sealed Classes for Better Encapsulation}
 // Sealed class controls which classes can extend it
 public sealed class Shape 
     permits Circle, Rectangle, Triangle {
@@ -116,6 +116,6 @@ public final class Rectangle extends Shape {
         return 2 * (width + height);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

@@ -4,7 +4,7 @@
 Code against interfaces rather than concrete classes to maximize flexibility.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Programming to Interfaces]
+\begin{javacode}{Programming to Interfaces}
 // Good: Programming to interface
 public class DataProcessor {
     private List<String> data;  // Interface reference
@@ -41,13 +41,13 @@ class SpecificProcessor implements Processor {
         // Processing logic
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \begin{bestpractice}{Use Polymorphism to Eliminate Conditionals}
 Replace type-checking conditionals with polymorphic method calls.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Replacing Conditionals with Polymorphism]
+\begin{javacode}{Replacing Conditionals with Polymorphism}
 // Bad: Using conditionals
 public class ShapeRendererBad {
     public void render(Object shape) {
@@ -105,6 +105,6 @@ class Triangle extends Shape {
         System.out.println("Rendering triangle");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

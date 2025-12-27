@@ -5,7 +5,7 @@ Use inheritance when there's a clear "is-a" relationship. \\
 Use composition for "has-a" relationships.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Composition vs Inheritance]
+\begin{javacode}{Composition vs Inheritance}
 // Good: Clear "is-a" relationship
 public class Dog extends Animal {
     // Dog IS an Animal
@@ -35,13 +35,13 @@ public class Point extends ArrayList<Integer> {
     // Point is NOT a List - bad design
     // Should use composition instead
 }
-\end{lstlisting}
+\end{javacode}
 
 \begin{bestpractice}{Follow Liskov Substitution Principle}
 Subclasses should be substitutable for their base classes without altering program correctness.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Liskov Substitution Principle]
+\begin{javacode}{Liskov Substitution Principle}
 // Good: Rectangle and Square follow LSP
 public class Rectangle {
     protected double width;
@@ -92,6 +92,6 @@ public class Square implements Shape {
     
     // Implementation...
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

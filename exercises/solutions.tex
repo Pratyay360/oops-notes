@@ -14,7 +14,7 @@
 
 \subsection{Solution 1.2: Procedural to Object-Oriented Conversion}
 
-\begin{lstlisting}[language=Java, caption=Object-Oriented Banking Solution]
+\begin{javacode}{Object-Oriented Banking Solution}
 public class OOPBanking {
     public static void main(String[] args) {
         Bank bank = new Bank();
@@ -94,13 +94,13 @@ class BankAccount {
         return String.format("Account %s (%s): $%.2f", accountNumber, holderName, balance);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 2: Classes and Objects}
 
 \subsection{Solution 2.1: Student Class Implementation}
 
-\begin{lstlisting}[language=Java, caption=Student Class Solution]
+\begin{javacode}{Student Class Solution}
 import java.util.*;
 
 public class Student {
@@ -171,11 +171,11 @@ public class Student {
                            studentId, name, gpa, courses.size());
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Solution 2.2: Bank Account Implementation}
 
-\begin{lstlisting}[language=Java, caption=Bank Account Solution]
+\begin{javacode}{Bank Account Solution}
 import java.util.*;
 
 public class BankAccount {
@@ -260,13 +260,13 @@ public class BankAccount {
                            accountNumber, accountHolder, balance);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 3: Encapsulation}
 
 \subsection{Solution 3.1: Encapsulation Violations Fixed}
 
-\begin{lstlisting}[language=Java, caption=Fixed Encapsulation Solution]
+\begin{javacode}{Fixed Encapsulation Solution}
 import java.util.*;
 
 public class GoodEncapsulation {
@@ -314,11 +314,11 @@ public class GoodEncapsulation {
         }
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Solution 3.2: Immutable Date Class}
 
-\begin{lstlisting}[language=Java, caption=Immutable Date Class Solution]
+\begin{javacode}{Immutable Date Class Solution}
 public final class ImmutableDate {
     private final int day;
     private final int month;
@@ -452,13 +452,13 @@ public final class ImmutableDate {
         return Objects.hash(day, month, year);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 4: Inheritance}
 
 \subsection{Solution 4.1: Vehicle Hierarchy}
 
-\begin{lstlisting}[language=Java, caption=Vehicle Hierarchy Solution]
+\begin{javacode}{Vehicle Hierarchy Solution}
 public abstract class Vehicle {
     protected String make;
     protected String model;
@@ -623,13 +623,13 @@ class Truck extends Vehicle {
         System.out.println("  Capacity: " + cargoCapacity + " tons, Axles: " + numberOfAxles);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 5: Polymorphism}
 
 \subsection{Solution 5.1: Shape Polymorphism}
 
-\begin{lstlisting}[language=Java, caption=Shape Polymorphism Solution]
+\begin{javacode}{Shape Polymorphism Solution}
 public interface Shape {
     double getArea();
     double getPerimeter();
@@ -771,13 +771,13 @@ class ShapeProcessor {
         }
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 6: Abstraction}
 
 \subsection{Solution 6.1: Abstract Class vs Interface}
 
-\begin{lstlisting}[language=Java, caption=DatabaseConnection Solution]
+\begin{javacode}{DatabaseConnection Solution}
 // Interface defining the contract
 public interface DatabaseConnection {
     void connect(String url, String username, String password);
@@ -948,13 +948,13 @@ public class PostgreSQLConnection extends AbstractDatabaseConnection {
         return 0; // Placeholder
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 7: SOLID Principles}
 
 \subsection{Solution 7.1: SOLID Violations Fixed}
 
-\begin{lstlisting}[language=Java, caption=SOLID Principles Solution]
+\begin{javacode}{SOLID Principles Solution}
 // Single Responsibility: Separate concerns into different classes
 
 // 1. Order processing logic
@@ -1109,13 +1109,13 @@ public class GoodOrderSystem {
         orderService.processOrder(inStoreOrder);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 8: Design Patterns}
 
 \subsection{Solution 8.1: Singleton Pattern}
 
-\begin{lstlisting}[language=Java, caption=Thread-Safe Singleton Solution]
+\begin{javacode}{Thread-Safe Singleton Solution}
 // 1. Configuration Manager Singleton
 public class ConfigurationManager {
     private static volatile ConfigurationManager instance;
@@ -1304,13 +1304,13 @@ class DatabaseConnection {
         return connected;
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 9: Exception Handling}
 
 \subsection{Solution 9.1: Custom Exceptions}
 
-\begin{lstlisting}[language=Java, caption=Custom Banking Exceptions Solution]
+\begin{javacode}{Custom Banking Exceptions Solution}
 // Custom exception classes
 public class InsufficientFundsException extends Exception {
     private final double requestedAmount;
@@ -1482,13 +1482,13 @@ class BankAccount {
     public String getHolderName() { return holderName; }
     public double getBalance() { return balance; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 10: Collections Framework}
 
 \subsection{Solution 10.1: Collection Selection}
 
-\begin{lstlisting}[language=Java, caption=Collection Selection Solution]
+\begin{javacode}{Collection Selection Solution}
 import java.util.*;
 
 public class CollectionSelection {
@@ -1579,13 +1579,13 @@ class Employee {
         return String.format("%s (%s)", name, department);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 11: Advanced OOP Concepts}
 
 \subsection{Solution 11.1: Generic Class Design}
 
-\begin{lstlisting}[language=Java, caption=Generic Classes Solution]
+\begin{javacode}{Generic Classes Solution}
 // Generic Pair class
 public class Pair<T, U> {
     private final T first;
@@ -1807,13 +1807,13 @@ public class GenericExamples {
         System.out.println("Double min: " + doubleMath.min(doubles));
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Chapter 12: Best Practices}
 
 \subsection{Solution 12.1: Code Review and Improvement}
 
-\begin{lstlisting}[language=Java, caption=Code Improvement Solution]
+\begin{javacode}{Code Improvement Solution}
 import java.util.*;
 import java.util.stream.*;
 
@@ -1998,13 +1998,13 @@ public class ImprovedProcessorExample {
         System.out.println("Statistics: " + stats);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Comprehensive Project Solutions}
 
 \subsection{Solution 13.1: Library Management System}
 
-\begin{lstlisting}[language=Java, caption=Library Management System Solution]
+\begin{javacode}{Library Management System Solution}
 // Core classes demonstrating all OOP concepts
 
 public class Book {
@@ -2317,7 +2317,7 @@ public class LibraryManagementSystem {
         }
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \section{Summary of Solutions}
 

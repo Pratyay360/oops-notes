@@ -7,7 +7,7 @@ Structural patterns explain how to assemble objects and classes into larger stru
 
 The \concept{Adapter Pattern} allows incompatible interfaces to work together by wrapping an object with an adapter that makes it compatible.
 
-\begin{lstlisting}[language=Java, caption=Adapter Pattern Implementation]
+\begin{javacode}{Adapter Pattern Implementation}
 // Target interface
 public interface MediaPlayer {
     void play(String audioType, String fileName);
@@ -239,13 +239,13 @@ public class AdapterDemo {
         legacyAdapter.processPayment(49.50, "EUR");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Decorator Pattern}
 
 The \concept{Decorator Pattern} allows adding new functionality to an object dynamically without altering its structure.
 
-\begin{lstlisting}[language=Java, caption=Decorator Pattern Implementation]
+\begin{javacode}{Decorator Pattern Implementation}
 // Component interface
 public interface Coffee {
     String getDescription();
@@ -553,7 +553,7 @@ public class DecoratorDemo {
         smsNotification.send("Admin");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

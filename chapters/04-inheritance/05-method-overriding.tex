@@ -3,7 +3,7 @@
 Method overriding allows a subclass to provide a specific implementation of a method that is already defined in its superclass.
 
 % Split large overriding example to reduce TeX memory usage
-\begin{lstlisting}[language=Java, caption=Method Overriding: BankAccount base]
+\begin{javacode}{Method Overriding: BankAccount base}
 public class BankAccount {
     protected double balance;
     protected String accountNumber;
@@ -47,9 +47,9 @@ public class BankAccount {
     public String getAccountNumber() { return accountNumber; }
     public String getAccountHolder() { return accountHolder; }
 }
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Method Overriding: SavingsAccount overrides]
+\begin{javacode}{Method Overriding: SavingsAccount overrides}
 public class SavingsAccount extends BankAccount {
     private double interestRate;
     private double minimumBalance;
@@ -90,9 +90,9 @@ public class SavingsAccount extends BankAccount {
     public double getInterestRate() { return interestRate; }
     public double getMinimumBalance() { return minimumBalance; }
 }
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Method Overriding: CheckingAccount overrides]
+\begin{javacode}{Method Overriding: CheckingAccount overrides}
 public class CheckingAccount extends BankAccount {
     private double overdraftLimit;
     private double transactionFee;
@@ -136,6 +136,6 @@ public class CheckingAccount extends BankAccount {
     public double getOverdraftLimit() { return overdraftLimit; }
     public double getTransactionFee() { return transactionFee; }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

@@ -8,7 +8,7 @@ Always check for null before accessing object methods or fields.
 Be careful with static collections that hold object references indefinitely.
 \end{warning}
 
-\begin{lstlisting}[language=Java, caption=Common Pitfalls and Solutions, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Common Pitfalls and Solutions}
 public class PitfallsAndSolutions {
     
     // Pitfall 1: Not checking for null
@@ -54,6 +54,6 @@ public class PitfallsAndSolutions {
         return Collections.unmodifiableList(items);  // Read-only view
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Avoiding these common mistakes prevents bugs and improves code quality.

@@ -6,7 +6,7 @@ An \concept{object} is an instance of a class. When a class is defined, no memor
 
 Objects are created using the \javainline{new} keyword, which allocates memory and calls a constructor.
 
-\begin{lstlisting}[language=Java, caption=Object Creation, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Object Creation}
 public class ObjectCreationDemo {
     public static void main(String[] args) {
         // Creating objects using different constructors
@@ -31,7 +31,7 @@ public class ObjectCreationDemo {
         System.out.println(student3);  // toString called automatically
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Objects are created in heap memory and accessed through references.
 
@@ -39,7 +39,7 @@ Objects are created in heap memory and accessed through references.
 
 Understanding how objects are stored in memory is crucial for effective OOP programming.
 
-\begin{lstlisting}[language=Java, caption=Object References and Memory, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Object References and Memory}
 public class MemoryDemo {
     public static void main(String[] args) {
         // Creating objects
@@ -69,6 +69,6 @@ public class MemoryDemo {
         System.gc();
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Understanding references prevents common bugs like null pointer exceptions.

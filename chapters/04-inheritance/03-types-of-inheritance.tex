@@ -4,7 +4,7 @@
 
 Java supports single inheritance, where a class can extend only one superclass.
 
-\begin{lstlisting}[language=Java, caption=Single Inheritance]
+\begin{javacode}{Single Inheritance}
 public class Vehicle {
     protected String brand;
     protected int year;
@@ -72,13 +72,13 @@ public class Car extends Vehicle {
     public String getFuelType() { return fuelType; }
     public int getNumberOfPassengers() { return numberOfPassengers; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Multilevel Inheritance}
 
 In multilevel inheritance, a class is derived from another derived class.
 
-\begin{lstlisting}[language=Java, caption=Multilevel Inheritance]
+\begin{javacode}{Multilevel Inheritance}
 // Level 1: Base class
 public class ElectronicDevice {
     protected String brand;
@@ -203,13 +203,13 @@ public class Laptop extends Computer {
     public double getBatteryLevel() { return batteryLevel; }
     public boolean hasTouchscreen() { return hasTouchscreen; }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{Hierarchical Inheritance}
 
 In hierarchical inheritance, multiple classes inherit from the same base class.
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance]
+\begin{javacode}{Hierarchical Inheritance}
 // Base class
 public class Shape {
     protected String name;
@@ -237,9 +237,9 @@ public class Shape {
     public void setColor(String color) { this.color = color; }
 }
 
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Circle]
+\begin{javacode}{Hierarchical Inheritance: Circle}
 // Derived class 1
 public class Circle extends Shape {
     private double radius;
@@ -267,9 +267,9 @@ public class Circle extends Shape {
     public double getRadius() { return radius; }
 }
 
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Rectangle]
+\begin{javacode}{Hierarchical Inheritance: Rectangle}
 // Derived class 2
 public class Rectangle extends Shape {
     protected double width;
@@ -302,9 +302,9 @@ public class Rectangle extends Shape {
     public double getHeight() { return height; }
 }
 
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Triangle]
+\begin{javacode}{Hierarchical Inheritance: Triangle}
 // Derived class 3
 public class Triangle extends Shape {
     private double side1;
@@ -354,9 +354,9 @@ public class Triangle extends Shape {
     public double getSide3() { return side3; }
 }
 
-\end{lstlisting}
+\end{javacode}
 
-\begin{lstlisting}[language=Java, caption=Hierarchical Inheritance: Square]
+\begin{javacode}{Hierarchical Inheritance: Square}
 // Derived class 4
 public class Square extends Rectangle {
     public Square(double side, String color) {
@@ -381,6 +381,6 @@ public class Square extends Rectangle {
         return width;  // width == height for square
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 This demonstrates key concepts in object-oriented programming.

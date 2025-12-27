@@ -7,7 +7,7 @@ The \concept{Interface Segregation Principle} states that no client should be fo
 
 \subsection{ISP Violation Example}
 
-\begin{lstlisting}[language=Java, caption=ISP Violation - Fat Interface]
+\begin{javacode}{ISP Violation - Fat Interface}
 // Bad: Large interface that forces implementation of unused methods
 public interface Worker {
     void work();
@@ -158,11 +158,11 @@ public class HumanWorker implements Worker {
         throw new UnsupportedOperationException("This worker doesn't approve budgets");
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{ISP Compliant Solution}
 
-\begin{lstlisting}[language=Java, caption=ISP Compliant - Segregated Interfaces]
+\begin{javacode}{ISP Compliant - Segregated Interfaces}
 // Good: Small, focused interfaces
 public interface Workable {
     void work();
@@ -529,7 +529,7 @@ public class DocumentProcessor {
         processor.processShareable(advancedDoc);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

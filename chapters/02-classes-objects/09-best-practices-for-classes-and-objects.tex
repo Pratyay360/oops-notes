@@ -12,7 +12,7 @@ Keep fields private and provide public methods to access and modify them. This p
 Consider making objects immutable when possible. This makes them thread-safe and easier to reason about.
 \end{bestpractice}
 
-\begin{lstlisting}[language=Java, caption=Immutable Class Example, breaklines=true, breakatwhitespace=true, columns=fullflexible]
+\begin{javacode}{Immutable Class Example}
 public final class ImmutablePoint {
     private final double x;
     private final double y;
@@ -41,6 +41,6 @@ public final class ImmutablePoint {
         return Objects.hash(x, y);
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 Following these practices leads to more maintainable and robust code.

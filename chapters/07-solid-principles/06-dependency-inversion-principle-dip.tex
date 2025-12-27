@@ -11,7 +11,7 @@ The \concept{Dependency Inversion Principle} states that:
 
 \subsection{DIP Violation Example}
 
-\begin{lstlisting}[language=Java, caption=DIP Violation - High-Level Depends on Low-Level]
+\begin{javacode}{DIP Violation - High-Level Depends on Low-Level}
 // Bad: High-level module depends directly on low-level modules
 public class LightBulb {
     
@@ -146,11 +146,11 @@ public class UserService {
     
     // What if we want to switch to PostgreSQL? Need to modify this class!
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{DIP Compliant Solution}
 
-\begin{lstlisting}[language=Java, caption=DIP Compliant - Depends on Abstractions]
+\begin{javacode}{DIP Compliant - Depends on Abstractions}
 // Good: Define abstractions first
 public interface Switchable {
     void turnOn();
@@ -785,7 +785,7 @@ public class SOLIDDemo {
         System.out.println("All users: " + userRepo.getAllUsers().size());
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

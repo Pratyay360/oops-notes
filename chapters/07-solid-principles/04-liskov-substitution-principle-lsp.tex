@@ -7,7 +7,7 @@ The \concept{Liskov Substitution Principle} states that objects of a superclass 
 
 \subsection{LSP Violation Example}
 
-\begin{lstlisting}[language=Java, caption=LSP Violation - Breaks Substitution]
+\begin{javacode}{LSP Violation - Breaks Substitution}
 // Bad: Rectangle-Square relationship violates LSP
 public class Rectangle {
     protected double width;
@@ -134,11 +134,11 @@ public class BirdTest {
         letBirdFly(penguin);  // Crashes!
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 \subsection{LSP Compliant Solution}
 
-\begin{lstlisting}[language=Java, caption=LSP Compliant - Proper Substitution]
+\begin{javacode}{LSP Compliant - Proper Substitution}
 // Good: Separate interfaces for different behaviors
 public interface Shape {
     double calculateArea();
@@ -470,7 +470,7 @@ public class VehicleTest {
         testVehicle(electricCar);  // Also works fine - LSP satisfied
     }
 }
-\end{lstlisting}
+\end{javacode}
 
 
 

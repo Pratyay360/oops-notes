@@ -50,12 +50,12 @@
 % Use capt-of for \captionof without patching float internals
 \usepackage{capt-of}
 
+% ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings,breakable,skins,verbatim}
+
 % Optimize listings memory (avoid recursion/memory blowups in listings)
 \lstset{inputencoding=utf8,keepspaces=true}
-
-% Prefer a fast, low-memory verbatim backend for code blocks.
-% You can still use tcolorbox styling without running listings for the content.
-\tcbuselibrary{verbatim}
 
 % Lightweight Java code environment (recommended for very long snippets)
 \newtcblisting{javacodeV}[2][]{
@@ -179,11 +179,7 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 % Better emphasis commands
 \newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}
 
-% ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
-\usepackage[most]{tcolorbox}
-\tcbuselibrary{listings,breakable,skins}
-
-% ==================== CUSTOM ENVIRONMENTS ====================
+% ==================== CUSTOM COMMANDS ====================
 % Environment for notes
 \newenvironment{note}[1][Note]{%
   \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1, breakable]

@@ -7,12 +7,12 @@
 
 % ==================== PAGE LAYOUT ====================
 \geometry{
-  a4paper,
-  left=2.5cm,
-  right=2.5cm,
-  top=2.5cm,
-  bottom=2.5cm,
-  headheight=15pt
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm,
+    headheight=15pt
 }
 
 % ==================== HEADER AND FOOTER ====================
@@ -26,113 +26,199 @@
 
 % ==================== CHAPTER AND SECTION FORMATTING ====================
 \titleformat{\chapter}[display]
-{\normalfont\huge\bfseries\color{blue!70!black}}
-{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+    {\normalfont\huge\bfseries\color{blue!70!black}}
+    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
 \titlespacing*{\chapter}{0pt}{0pt}{20pt}
 
 \titleformat{\section}
-{\normalfont\Large\bfseries\color{blue!60!black}}
-{\thesection}{1em}{}
+    {\normalfont\Large\bfseries\color{blue!60!black}}
+    {\thesection}{1em}{}
 \titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
 
 \titleformat{\subsection}
-{\normalfont\large\bfseries\color{blue!50!black}}
-{\thesubsection}{1em}{}
+    {\normalfont\large\bfseries\color{blue!50!black}}
+    {\thesubsection}{1em}{}
 \titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}
 
 \titleformat{\subsubsection}
-{\normalfont\normalsize\bfseries\color{blue!40!black}}
-{\thesubsubsection}{1em}{}
+    {\normalfont\normalsize\bfseries\color{blue!40!black}}
+    {\thesubsubsection}{1em}{}
 
 % ==================== CODE LISTING PACKAGES ====================
 \usepackage{listings}
 \usepackage{xcolor}
-% Use capt-of for \captionof without patching float internals
 \usepackage{capt-of}
 
-% ==================== TIKZ PACKAGE FOR COLORED BOXES ====================
+% ==================== TIKZ AND TCOLORBOX ====================
 \usepackage[most]{tcolorbox}
 \tcbuselibrary{listings,breakable,skins}
 
-% Optimize listings memory (avoid recursion/memory blowups in listings)
-\lstset{inputencoding=utf8,keepspaces=true}
-
-% Lightweight Java code environment (recommended for very long snippets)
-\newtcblisting{javacodeV}[2][]{
-  verbatim,
-  breakable,
-  enhanced,
-  colback=blue!5!white,
-  colframe=blue!50!black,
-  arc=2pt,
-  outer arc=2pt,
-  leftrule=2pt,
-  rightrule=0.5pt,
-  toprule=0.5pt,
-  bottomrule=0.5pt,
-  title={#2},
-  fonttitle=\bfseries,
-  % keep formatting stable
-  listing options={#1}
-}
-
 % ==================== JAVA CODE STYLE ====================
-\definecolor{JAVAPURPLE}{rgb}{0.5,0,0.35}
+\definecolor{javapurple}{rgb}{0.5,0,0.35}
 \definecolor{javagreen}{rgb}{0.25,0.5,0.35}
 \definecolor{javablue}{rgb}{0.25,0.35,0.75}
 \definecolor{javagrey}{rgb}{0.5,0.5,0.5}
 \definecolor{javacomment}{rgb}{0.25,0.35,0.75}
 
 \lstdefinestyle{JavaStyle}{
-  language=Java,
-  basicstyle=\ttfamily\footnotesize,
-  keywordstyle=\color{JAVAPURPLE},
-  stringstyle=\color{javagreen},
-  commentstyle=\itshape\color{javacomment},
-  morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
-  numbers=none,
-  tabsize=4,
-  showspaces=false,
-  showstringspaces=false,
-  literate={\\%}{{\%}}2,
-  breaklines=true,
-  breakatwhitespace=true,
-  % keep listings simpler to avoid deep boxing work
-  postbreak=\mbox{\space},
-  frame=none,
-  captionpos=b,
-  columns=flexible,
-  % avoid expensive whitespace computations
-  keepspaces=true,
-  morekeywords={public, private, protected, static, final, void, class, interface, extends, implements, new, this, super, return, if, else, for, while, do, switch, case, break, default, try, catch, finally, throw, throws, import, package, record, var, sealed, permits, yield}
+    language=Java,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{javapurple}\bfseries,
+    stringstyle=\color{javagreen},
+    commentstyle=\itshape\color{javacomment},
+    morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
+    numbers=left,
+    numberstyle=\tiny\color{javagrey},
+    numbersep=8pt,
+    tabsize=4,
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    postbreak=\mbox{\textcolor{javagrey}{$\hookrightarrow$}\space},
+    frame=single,
+    frameround=tttt,
+    rulecolor=\color{blue!50!black},
+    captionpos=b,
+    columns=flexible,
+    keepspaces=true,
+    morekeywords={var, record, sealed, permits, yield, module, requires, exports, opens, uses, provides, with}
 }
 
 \lstset{style=JavaStyle}
-% Reduce TeX memory usage for long listings (prevents "TeX capacity exceeded" in some cases)
-% Use `showstringspaces` (available in all `listings` versions) to avoid showing spaces inside strings
-\lstset{showstringspaces=false}
+
+% Optimize listings for memory efficiency
+\lstset{
+    inputencoding=utf8,
+    showstringspaces=false
+}
+
+% ==================== JAVA CODE ENVIRONMENTS ====================
+
+% Primary environment: javacode with title (breakable, for most use cases)
+\newtcblisting{javacode}[2][]{
+    listing only,
+    breakable,
+    enhanced,
+    listing options={
+        style=JavaStyle,
+        #1
+    },
+    colback=blue!5!white,
+    colframe=blue!50!black,
+    arc=3pt,
+    leftrule=2pt,
+    rightrule=0.5pt,
+    toprule=0.5pt,
+    bottomrule=0.5pt,
+    title={#2},
+    fonttitle=\bfseries\color{white},
+    coltitle=blue!70!black,
+    colbacktitle=blue!15!white,
+    before skip=12pt,
+    after skip=12pt
+}
+
+% Untitled code environment
+\newtcblisting{javacode*}[1][]{
+    listing only,
+    breakable,
+    enhanced,
+    listing options={
+        style=JavaStyle,
+        #1
+    },
+    colback=blue!5!white,
+    colframe=blue!50!black,
+    arc=3pt,
+    leftrule=2pt,
+    rightrule=0.5pt,
+    toprule=0.5pt,
+    bottomrule=0.5pt,
+    before skip=12pt,
+    after skip=12pt
+}
+
+% Lightweight verbatim environment for extremely long code (10,000+ lines)
+% Uses verbatim instead of listings to avoid memory issues
+\newtcblisting{javaverbatim}[2][]{
+    listing only,
+    listing engine=listings,
+    breakable,
+    enhanced,
+    listing options={
+        language=Java,
+        basicstyle=\ttfamily\footnotesize,
+        #1
+    },
+    colback=blue!3!white,
+    colframe=blue!40!black,
+    arc=2pt,
+    leftrule=1pt,
+    title={#2},
+    fonttitle=\bfseries,
+    before skip=10pt,
+    after skip=10pt
+}
 
 % ==================== DIAGRAM PACKAGES ====================
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds}
-% NOTE: TikZ externalization is disabled in Crixet to avoid
-% TeX capacity exceeded / runaway argument issues.
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+
+% TikZ externalization disabled to prevent memory issues with complex diagrams
+% Enable only if working with static diagrams in a stable document
 % \usetikzlibrary{external}
-% \tikzexternalize[prefix=tikz/,optimize=false]
-% \tikzset{external/force remake=false}
+% \tikzexternalize[prefix=tikz/]
 
-% ==================== UML CLASS DIAGRAM STYLES ====================
-\tikzstyle{class} = [rectangle, draw=black, fill=blue!10,
-text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
-\tikzstyle{abstractclass} = [rectangle, draw=black, fill=green!10,
-text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
-\tikzstyle{interface} = [rectangle, draw=black, fill=yellow!10,
-text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
-\tikzstyle{arrow} = [thick,->,>=stealth]
-\tikzstyle{inheritance} = [arrow, dashed]
-\tikzstyle{composition} = [arrow, diamond]
+% ==================== UML DIAGRAM STYLES ====================
+\tikzset{
+    class/.style={
+        rectangle,
+        draw=black,
+        fill=blue!10,
+        text width=5cm,
+        align=center,
+        minimum height=1.5cm,
+        line width=1pt
+    },
+    abstractclass/.style={
+        rectangle,
+        draw=black,
+        fill=green!10,
+        text width=5cm,
+        align=center,
+        minimum height=1.5cm,
+        line width=1pt,
+        font=\itshape
+    },
+    interface/.style={
+        rectangle,
+        draw=black,
+        fill=yellow!10,
+        text width=5cm,
+        align=center,
+        minimum height=1.5cm,
+        line width=1pt
+    },
+    arrow/.style={
+        thick,
+        ->,
+        >=Stealth
+    },
+    inheritance/.style={
+        thick,
+        ->,
+        >=Stealth,
+        dashed
+    },
+    composition/.style={
+        thick,
+        ->,
+        >=diamond
+    }
+}
 
-% ==================== MATH AND SYMBOL PACKAGES ====================
+% ==================== MATH PACKAGES ====================
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{mathtools}
@@ -142,147 +228,132 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 \usepackage{array}
 \usepackage{multirow}
 \usepackage{longtable}
+\setlength{\LTchunksize}{20}
 
-% Optimize table memory
-\setlength{\LTchunksize}{20pt}
-
-% Fix overfull/underfull boxes
-\tolerance=1000
-\emergencystretch=3em
+% ==================== DOCUMENT OPTIMIZATION ====================
+% Reduce overfull/underfull box warnings
+\tolerance=2000
+\emergencystretch=10pt
 \hfuzz=2pt
 \vfuzz=2pt
 
+% Better hyphenation
+\hyphenpenalty=1000
+\exhyphenpenalty=1000
+
+% ==================== PARAGRAPH FORMATTING ====================
+\usepackage{parskip}
+\setlength{\parskip}{0.6em plus 0.2em minus 0.1em}
+\setlength{\parindent}{0pt}
+
+% ==================== CUSTOM COMMANDS ====================
+
+% Inline Java code
+\newcommand{\java}[1]{\texttt{\color{javapurple}#1}}
+
+% Conceptual emphasis
+\newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
+
+% Key terminology
+\newcommand{\term}[1]{\textbf{\color{red!70!black}#1}}
+
+% Highlighting
+\newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}
+
+% Symbols
+\newcommand{\xmark}{\ensuremath{\times}}
+\newcommand{\cmark}{\ensuremath{\checkmark}}
+
+% ==================== CUSTOM ENVIRONMENTS ====================
+
+% Note boxes
+\newtcolorbox{note}[1][Note]{
+    colback=blue!5!white,
+    colframe=blue!75!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    enhanced,
+    sharp corners=downhill,
+    arc=3pt,
+    before skip=12pt,
+    after skip=12pt
+}
+
+% Warning boxes
+\newtcolorbox{warning}[1][Warning]{
+    colback=red!5!white,
+    colframe=red!75!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    enhanced,
+    sharp corners=downhill,
+    arc=3pt,
+    before skip=12pt,
+    after skip=12pt
+}
+
+% Best practice boxes
+\newtcolorbox{bestpractice}[1][Best Practice]{
+    colback=green!5!white,
+    colframe=green!75!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    enhanced,
+    sharp corners=downhill,
+    arc=3pt,
+    before skip=12pt,
+    after skip=12pt
+}
+
+% Example boxes
+\newtcolorbox{example}[1][Example]{
+    colback=gray!5!white,
+    colframe=gray!50!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    enhanced,
+    boxrule=1pt,
+    arc=3pt,
+    before skip=12pt,
+    after skip=12pt
+}
+
 % ==================== BIBLIOGRAPHY ====================
-\usepackage[style=numeric, sorting=nyt, backend=biber]{biblatex}
+\usepackage[
+    style=numeric,
+    sorting=nyt,
+    backend=biber,
+    maxbibnames=99
+]{biblatex}
 \addbibresource{references.bib}
 
 % ==================== INDEX ====================
 \usepackage{imakeidx}
-\makeindex
+\makeindex[columns=2, title=Index, intoc]
 
-% ==================== PARAGRAPH AND SPACING FORMATTING ====================
-\usepackage{parskip}
-\setlength{\parskip}{0.5em}  % Space between paragraphs
-\setlength{\parindent}{0pt}  % No paragraph indentation
-
-% ==================== CUSTOM COMMANDS ====================
-% Command for inline Java code
-\newcommand{\javainline}[1]{\texttt{\color{JAVAPURPLE}#1}}
-
-% Command for important concepts
-\newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
-
-% Command for key terms
-\newcommand{\keyterm}[1]{\textbf{\color{red!70!black}#1}}
-
-% Cross symbol (use amssymb's \checkmark for check marks)
-\newcommand{\xmark}{\ensuremath{\times}}
-
-% Better emphasis commands
-\newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}
-
-% ==================== CUSTOM COMMANDS ====================
-% Environment for notes
-\newenvironment{note}[1][Note]{%
-  \begin{tcolorbox}[colback=blue!5!white, colframe=blue!75!black, title=#1, breakable]
-  }{%
-  \end{tcolorbox}
-}
-
-% Environment for warnings
-\newenvironment{warning}[1][Warning]{%
-  \begin{tcolorbox}[colback=red!5!white, colframe=red!75!black, title=#1, breakable]
-  }{%
-  \end{tcolorbox}
-}
-
-% Environment for best practices
-\newenvironment{bestpractice}[1][Best Practice]{%
-  \begin{tcolorbox}[colback=green!5!white, colframe=green!75!black, title=#1, breakable]
-  }{%
-  \end{tcolorbox}
-}
-
-% Environment for examples
-\newenvironment{example}[1][Example]{%
-  \begin{tcolorbox}[colback=gray!5!white, colframe=gray!50!black, title=#1, breakable, boxrule=1pt]
-  }{%
-  \end{tcolorbox}
-}
-
-% ==================== HYPERREF SETUP ====================
+% ==================== HYPERREF (LOAD LAST) ====================
 \usepackage{hyperref}
 \hypersetup{
-  colorlinks=true,
-  linkcolor=blue!50!black,
-  citecolor=green!50!black,
-  urlcolor=red!50!black,
-  bookmarksopen=true,
-  bookmarksnumbered=true,
-  pdfstartview=FitH
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!60!black,
+    urlcolor=red!60!black,
+    bookmarksopen=true,
+    bookmarksnumbered=true,
+    pdfstartview=FitH,
+    pdftitle={Java Programming Guide},
+    pdfauthor={Your Name},
+    pdfsubject={Java Programming},
+    pdfkeywords={Java, Programming, OOP}
 }
 
 % ==================== COUNTERS ====================
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
 
-% Define a generic 'listing' counter so \captionof{listing}{...} works with non-floating code blocks
-\newcounter{listing}
-\newcommand{\listingname}{Listing}
-
-% ==================== CUSTOM CODE LISTING ENVIRONMENTS ====================
-% Primary javacode environment using tcolorbox (breakable)
-\newtcblisting{javacode}[2][]{
-  verbatim,
-  breakable,
-  enhanced,
-  listing options={
-    style=JavaStyle,
-    language=Java,
-    % safer defaults to reduce TeX memory usage
-    columns=flexible,
-    keepspaces=true,
-    #1
-  },
-  colback=blue!5!white,
-  colframe=blue!50!black,
-  arc=2pt,
-  outer arc=2pt,
-  leftrule=2pt,
-  rightrule=0.5pt,
-  toprule=0.5pt,
-  bottomrule=0.5pt,
-  title={#2},
-  fonttitle=\bfseries,
-  boxrule=1pt,
-  % reduce TeX memory usage for long code blocks
-  lowerbox=ignored,
-  before skip=10pt,
-  after skip=10pt
-}
-
-% Additional Java code environment without title (for inline code blocks)
-\newtcblisting{javacode*}[1][]{
-  verbatim,
-  breakable,
-  enhanced,
-  listing options={
-    style=JavaStyle,
-    language=Java,
-    columns=flexible,
-    keepspaces=true,
-    #1
-  },
-  colback=blue!5!white,
-  colframe=blue!50!black,
-  arc=2pt,
-  outer arc=2pt,
-  leftrule=2pt,
-  rightrule=0.5pt,
-  toprule=0.5pt,
-  bottomrule=0.5pt,
-  boxrule=1pt,
-  lowerbox=ignored,
-  before skip=10pt,
-  after skip=10pt
-}
+% Define listing counter for code captions
+\DeclareCaptionType{listing}[Listing][List of Listings]

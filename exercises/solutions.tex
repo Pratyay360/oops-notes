@@ -954,7 +954,7 @@ public class PostgreSQLConnection extends AbstractDatabaseConnection {
 
 \subsection{Solution 7.1: SOLID Violations Fixed}
 
-\begin{javacode}{SOLID Principles Solution}
+\begin{javacode}{SOLID Principles: Order Processing}
 // Single Responsibility: Separate concerns into different classes
 
 // 1. Order processing logic
@@ -985,7 +985,9 @@ public class InStoreOrderProcessor implements OrderProcessor {
         // In-store-specific processing logic
     }
 }
+\end{javacode}
 
+\begin{javacode}{SOLID Principles: Services}
 // 2. Notification service
 public interface NotificationService {
     void sendNotification(String message);
@@ -1025,7 +1027,9 @@ public class OrderDatabaseService implements DatabaseService {
         return null;
     }
 }
+\end{javacode}
 
+\begin{javacode}{SOLID Principles: Order Management}
 // 4. Order class
 public class Order {
     private String id;
@@ -1076,7 +1080,9 @@ public class OrderService {
         databaseService.save(order);
     }
 }
+\end{javacode}
 
+\begin{javacode}{SOLID Principles: Factory and Usage}
 // 6. Factory for creating processors (Open/Closed Principle)
 public class OrderProcessorFactory {
     public static Map<String, OrderProcessor> createProcessors() {
@@ -2004,9 +2010,7 @@ public class ImprovedProcessorExample {
 
 \subsection{Solution 13.1: Library Management System}
 
-\begin{javacode}{Library Management System Solution}
-// Core classes demonstrating all OOP concepts
-
+\begin{javacode}{Library Management System: Book Class}
 public class Book {
     private final String isbn;
     private final String title;
@@ -2039,7 +2043,9 @@ public class Book {
                            isbn, title, author, genre, available);
     }
 }
+\end{javacode}
 
+\begin{javacode}{Library Management System: Member Class}
 public class Member {
     private final String memberId;
     private final String name;
@@ -2077,7 +2083,9 @@ public class Member {
                            memberId, name, email, getActiveLoansCount());
     }
 }
+\end{javacode}
 
+\begin{javacode}{Library Management System: Loan Class}
 public class Loan {
     private final String loanId;
     private final Book book;
@@ -2126,7 +2134,9 @@ public class Loan {
                            loanId, book.getTitle(), member.getName(), dueDate, active);
     }
 }
+\end{javacode}
 
+\begin{javacode}{Library Management System: Library Class}
 public class Library {
     private final Map<String, Book> books;
     private final Map<String, Member> members;
@@ -2269,7 +2279,9 @@ public class Library {
         System.out.println("=====================");
     }
 }
+\end{javacode}
 
+\begin{javacode}{Library Management System: Usage and Exception}
 // Custom exception
 public class LibraryException extends Exception {
     public LibraryException(String message) {

@@ -78,7 +78,7 @@ public class Car extends Vehicle {
 
 In multilevel inheritance, a class is derived from another derived class.
 
-\begin{javacode}{Multilevel Inheritance}
+\begin{javacode}{Multilevel Inheritance: Level 1}
 // Level 1: Base class
 public class ElectronicDevice {
     protected String brand;
@@ -112,7 +112,9 @@ public class ElectronicDevice {
     public String getBrand() { return brand; }
     public boolean isOn() { return isOn; }
 }
+\end{javacode}
 
+\begin{javacode}{Multilevel Inheritance: Level 2}
 // Level 2: Derived from ElectronicDevice
 public class Computer extends ElectronicDevice {
     protected String processor;
@@ -149,7 +151,9 @@ public class Computer extends ElectronicDevice {
     public int getRam() { return ram; }
     public int getStorage() { return storage; }
 }
+\end{javacode}
 
+\begin{javacode}{Multilevel Inheritance: Level 3}
 // Level 3: Derived from Computer
 public class Laptop extends Computer {
     private double screenSize;

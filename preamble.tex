@@ -251,12 +251,14 @@
 
 % Inline Java code
 \newcommand{\java}[1]{\texttt{\color{javapurple}#1}}
+\newcommand{\javainline}[1]{\java{#1}}
 
 % Conceptual emphasis
 \newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
 
 % Key terminology
 \newcommand{\term}[1]{\textbf{\color{red!70!black}#1}}
+\newcommand{\keyterm}[1]{\term{#1}}
 
 % Highlighting
 \newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}
@@ -264,11 +266,12 @@
 % Symbols
 \newcommand{\xmark}{\ensuremath{\times}}
 \newcommand{\cmark}{\ensuremath{\checkmark}}
+\providecommand{\textrightarrow}{\ensuremath{\rightarrow}}
 
 % ==================== CUSTOM ENVIRONMENTS ====================
 
 % Note boxes
-\newtcolorbox{note}[1][Note]{
+\newtcolorbox{notebox}[1][Note]{
     colback=blue!5!white,
     colframe=blue!75!black,
     fonttitle=\bfseries,
@@ -279,6 +282,9 @@
     before skip=12pt,
     after skip=12pt
 }
+
+% Convenience macro for inline use
+\newcommand{\note}[1]{\begin{notebox}#1\end{notebox}}
 
 % Warning boxes
 \newtcolorbox{warning}[1][Warning]{

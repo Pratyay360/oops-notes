@@ -5,7 +5,7 @@ The Map interface represents a collection of key-value pairs.
 
 \subsection{HashMap Implementation}
 
-\begin{javacode}{HashMap with OOP Concepts}
+\begin{lstlisting}[language=Java,caption={HashMap with OOP Concepts},basicstyle=\ttfamily\footnotesize,breaklines=true,keepspaces=true]
 import java.util.*;
 
 public class HashMapExample {
@@ -35,7 +35,7 @@ public class HashMapExample {
 
         @Override
         public String toString() {
-            return String.format("Book{isbn='%s', title='%s', author='%s', price=$%.2f, genre='%s'}",
+            return String.format("Book{isbn='%s', title='%s', author='%s', price=$\%.2f, genre='%s'}",
                               isbn, title, author, price, genre);
         }
 
@@ -206,7 +206,7 @@ public class HashMapExample {
         System.out.println("\nExpensive books (>$50):");
         List<Book> expensiveBooks = library.getExpensiveBooks(50.0);
         expensiveBooks.forEach(book -> System.out.println("  " + book.getTitle() +
-                                              " ($" + String.format("%.2f", book.getPrice()) + ")"));
+                                              " ($" + String.format("\%.2f", book.getPrice()) + ")"));
 
         // Statistics
         library.displayLibraryStatistics();

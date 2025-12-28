@@ -17,8 +17,8 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Install libfuse2
-      #   run: sudo apt-get install -y libfuse2
+      - name: Install libfuse2
+        run: sudo apt-get install -y libfuse2
 
       - name: Compile LaTeX
         run: tectonic --keep-logs main.tex

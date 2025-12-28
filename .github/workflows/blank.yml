@@ -1,4 +1,4 @@
-name: Build LaTeX
+iname: Build LaTeX
 
 on:
   push:
@@ -14,15 +14,15 @@ jobs:
 
       - name: Install Tectonic
         run: |
-          curl -fsSL https://github.com/tectonic-typesetting/tectonic/releases/latest/download/tectonic-x86_64-unknown-linux-gnu.tar.gz \
-            | tar xz
-          sudo mv tectonic /usr/local/bin/
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net |sh
 
-      - name: Compile LaTeX document
+      - name: Compile LaTeX
         run: |
           tectonic --keep-logs main.tex
-      - name: Upload PDF
+
+      - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: main-pdf
+          name: book-pdf
           path: main.pdf
+

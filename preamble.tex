@@ -108,7 +108,8 @@
 
 \lstset{style=JavaStyle}
 % Reduce TeX memory usage for long listings (prevents "TeX capacity exceeded" in some cases)
-\lstset{maxstringspaces=80}
+% Use `showstringspaces` (available in all `listings` versions) to avoid showing spaces inside strings
+\lstset{showstringspaces=false}
 
 % ==================== DIAGRAM PACKAGES ====================
 \usepackage{tikz}
@@ -231,7 +232,7 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 % ==================== CUSTOM CODE LISTING ENVIRONMENTS ====================
 % Primary javacode environment using tcolorbox (breakable)
 \newtcblisting{javacode}[2][]{
-  listing only,
+  verbatim,
   breakable,
   enhanced,
   listing options={
@@ -261,7 +262,7 @@ text width=5cm, text centered, minimum height=1.5cm, line width=1pt]
 
 % Additional Java code environment without title (for inline code blocks)
 \newtcblisting{javacode*}[1][]{
-  listing only,
+  verbatim,
   breakable,
   enhanced,
   listing options={

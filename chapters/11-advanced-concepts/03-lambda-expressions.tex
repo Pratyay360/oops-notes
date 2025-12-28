@@ -5,43 +5,43 @@
 
 \subsection{Lambda Expression Basics}
 
-\begin{javacode}{Lambda Expression Basics}
+\begin{lstlisting}[language=Java,caption={Lambda Expression Basics}]
 import java.util.*;
 import java.util.function.*;
 
 public class LambdaBasicsExample {
-    
+
     // Functional interfaces for demonstration
     @FunctionalInterface
     interface MathOperation {
         double operate(double a, double b);
     }
-    
+
     @FunctionalInterface
     interface StringOperation {
         String operate(String str);
     }
-    
+
     @FunctionalInterface
     interface Predicate<T> {
         boolean test(T t);
     }
-    
+
     @FunctionalInterface
     interface Consumer<T> {
         void accept(T t);
     }
-    
+
     @FunctionalInterface
     interface Function<T, R> {
         R apply(T t);
     }
-    
+
     @FunctionalInterface
     interface Supplier<T> {
         T get();
     }
-    
+
     public static void demonstrateLambdaBasics() {
         // Traditional anonymous class
         MathOperation addition = new MathOperation() {
@@ -50,13 +50,13 @@ public class LambdaBasicsExample {
                 return a + b;
             }
         };
-        
+
         // Lambda expression equivalent
         MathOperation additionLambda = (a, b) -> a + b;
-        
+
         System.out.println("Traditional anonymous class: 5 + 3 = " + addition.operate(5, 3));
         System.out.println("Lambda expression: 5 + 3 = " + additionLambda.operate(5, 3));
-        
+
         // Different lambda syntax examples
         MathOperation subtraction = (a, b) -> a - b;
         MathOperation multiplication = (double a, double b) -> a * b;
@@ -66,21 +66,21 @@ public class LambdaBasicsExample {
             }
             return a / b;
         };
-        
+
         System.out.println("Subtraction: 10 - 4 = " + subtraction.operate(10, 4));
         System.out.println("Multiplication: 6 * 7 = " + multiplication.operate(6, 7));
         System.out.println("Division: 15 / 3 = " + division.operate(15, 3));
-        
+
         // Lambda with single parameter (parentheses optional)
         StringOperation toUpperCase = str -> str.toUpperCase();
         StringOperation addPrefix = (String str) -> "Prefix: " + str;
         StringOperation getLength = str -> "Length: " + str.length();
-        
+
         System.out.println("\nString operations:");
         System.out.println("To uppercase: " + toUpperCase.operate("hello world"));
         System.out.println("Add prefix: " + addPrefix.operate("test"));
         System.out.println("Get length: " + getLength.operate("lambda"));
-        
+
         // Lambda with no parameters
         Supplier<String> stringSupplier = () -> "Hello from lambda!";
         Supplier<Double> randomSupplier = () -> Math.random();
@@ -91,63 +91,63 @@ public class LambdaBasicsExample {
             }
             return count;
         };
-        
+
         System.out.println("\nSupplier examples:");
         System.out.println("String supplier: " + stringSupplier.get());
         System.out.println("Random supplier: " + randomSupplier.get());
         System.out.println("Counter supplier: " + counterSupplier.get());
-        
+
         // Lambda with method references
         Function<String, Integer> stringToLength = String::length;
         Function<String, String> toUpper = String::toUpperCase;
         Consumer<String> printer = System.out::println;
-        
+
         System.out.println("\nMethod reference examples:");
         System.out.println("String length: " + stringToLength.apply("method reference"));
         System.out.println("To upper: " + toUpper.apply("method reference"));
         System.out.print("Print with consumer: ");
         printer.accept("Hello from method reference!");
     }
-    
+
     public static void demonstrateLambdasWithCollections() {
         List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "Diana", "Eve", "Frank");
-        
+
         System.out.println("Original list: " + names);
-        
+
         // Using lambda with forEach
         System.out.println("\nPrinting with lambda:");
         names.forEach(name -> System.out.println("Hello, " + name + "!"));
-        
+
         // Using lambda with filter
         List<String> longNames = names.stream()
                                     .filter(name -> name.length() > 4)
                                     .collect(Collectors.toList());
         System.out.println("\nNames longer than 4 characters: " + longNames);
-        
+
         // Using lambda with map
         List<Integer> nameLengths = names.stream()
                                        .map(name -> name.length())
                                        .collect(Collectors.toList());
         System.out.println("Name lengths: " + nameLengths);
-        
+
         // Using lambda with sorted
         List<String> sortedNames = names.stream()
                                       .sorted((a, b) -> b.compareTo(a))
                                       .collect(Collectors.toList());
         System.out.println("Names in reverse order: " + sortedNames);
-        
+
         // Using lambda with reduce
         Optional<String> concatenated = names.stream()
                                            .reduce((a, b) -> a + ", " + b);
         concatenated.ifPresent(result -> System.out.println("Concatenated: " + result));
-        
+
         // Using lambda with custom predicate
         Predicate<String> startsWithA = name -> name.startsWith("A");
         List<String> namesStartingWithA = names.stream()
                                              .filter(startsWithA)
                                              .collect(Collectors.toList());
         System.out.println("Names starting with 'A': " + namesStartingWithA);
-        
+
         // Using lambda with custom consumer
         Consumer<String> customPrinter = name -> {
             System.out.println("Name: " + name);
@@ -155,46 +155,46 @@ public class LambdaBasicsExample {
             System.out.println("First character: " + name.charAt(0));
             System.out.println("---");
         };
-        
+
         System.out.println("\nCustom printer for names starting with 'C':");
         names.stream()
              .filter(name -> name.startsWith("C"))
              .forEach(customPrinter);
     }
-    
+
     public static void main(String[] args) {
         demonstrateLambdaBasics();
         demonstrateLambdasWithCollections();
     }
 }
-\end{javacode}
+\end{lstlisting}
 
 \subsection{Functional Interfaces}
 
-\begin{javacode}{Functional Interfaces Example}
+\begin{lstlisting}[language=Java,caption={Functional Interfaces Example}]
 import java.util.*;
 import java.util.function.*;
 
 public class FunctionalInterfacesExample {
-    
+
     // Custom functional interfaces
     @FunctionalInterface
     interface TriFunction<T, U, V, R> {
         R apply(T t, U u, V v);
     }
-    
+
     @FunctionalInterface
     interface Validator<T> {
         boolean validate(T t);
         default Validator<T> and(Validator<T> other) {
             return t -> this.validate(t) && other.validate(t);
         }
-        
+
         default Validator<T> or(Validator<T> other) {
             return t -> this.validate(t) || other.validate(t);
         }
     }
-    
+
     @FunctionalInterface
     interface Transformer<T, R> {
         R transform(T t);
@@ -202,56 +202,56 @@ public class FunctionalInterfacesExample {
             return t -> after.transform(this.transform(t));
         }
     }
-    
+
     // Example classes for demonstration
     static class Person {
         private String name;
         private int age;
         private String email;
-        
+
         public Person(String name, int age, String email) {
             this.name = name;
             this.age = age;
             this.email = email;
         }
-        
+
         // Getters
         public String getName() { return name; }
         public int getAge() { return age; }
         public String getEmail() { return email; }
-        
+
         @Override
         public String toString() {
             return String.format("Person{name='%s', age=%d, email='%s'}", name, age, email);
         }
     }
-    
+
     static class Product {
         private String name;
         private double price;
         private String category;
         private int stock;
-        
+
         public Product(String name, double price, String category, int stock) {
             this.name = name;
             this.price = price;
             this.category = category;
             this.stock = stock;
         }
-        
+
         // Getters
         public String getName() { return name; }
         public double getPrice() { return price; }
         public String getCategory() { return category; }
         public int getStock() { return stock; }
-        
+
         @Override
         public String toString() {
-            return String.format("Product{name='%s', price=$%.2f, category='%s', stock=%d}", 
+            return String.format("Product{name='%s', price=$%.2f, category='%s', stock=%d}",
                                name, price, category, stock);
         }
     }
-    
+
     public static void demonstratePredicate() {
         List<Person> people = Arrays.asList(
             new Person("Alice", 25, "alice@example.com"),
@@ -260,83 +260,83 @@ public class FunctionalInterfacesExample {
             new Person("Diana", 22, "diana@example.com"),
             new Person("Eve", 16, "eve@example.com")
         );
-        
+
         // Using Predicate
         Predicate<Person> isAdult = person -> person.getAge() >= 18;
         Predicate<Person> nameStartsWithA = person -> person.getName().startsWith("A");
         Predicate<Person> emailContainsExample = person -> person.getEmail().contains("example");
-        
+
         System.out.println("All people:");
         people.forEach(System.out::println);
-        
+
         System.out.println("\nAdults:");
         people.stream()
               .filter(isAdult)
               .forEach(System.out::println);
-        
+
         System.out.println("\nNames starting with 'A':");
         people.stream()
               .filter(nameStartsWithA)
               .forEach(System.out::println);
-        
+
         System.out.println("\nAdults with names starting with 'A':");
         people.stream()
               .filter(isAdult.and(nameStartsWithA))
               .forEach(System.out::println);
-        
+
         System.out.println("\nAdults or names starting with 'A':");
         people.stream()
               .filter(isAdult.or(nameStartsWithA))
               .forEach(System.out::println);
-        
+
         // Using custom Validator
         Validator<Person> ageValidator = person -> person.getAge() >= 18;
         Validator<Person> emailValidator = person -> person.getEmail().contains("@");
         Validator<Person> nameValidator = person -> person.getName().length() >= 3;
-        
+
         Validator<Person> completeValidator = ageValidator.and(emailValidator).and(nameValidator);
-        
+
         System.out.println("\nCompletely validated people:");
         people.stream()
               .filter(completeValidator)
               .forEach(System.out::println);
     }
-    
+
     public static void demonstrateFunction() {
         List<String> words = Arrays.asList("java", "lambda", "functional", "programming", "interface");
-        
+
         // Using Function
         Function<String, Integer> stringToLength = String::length;
         Function<String, String> toUpperCase = String::toUpperCase;
         Function<String, String> addPrefix = str -> "Prefix: " + str;
         Function<Integer, String> intToString = Object::toString;
-        
+
         System.out.println("Original words: " + words);
-        
+
         System.out.println("\nWord lengths:");
         words.stream()
              .map(stringToLength)
              .forEach(System.out::println);
-        
+
         System.out.println("\nUpper case words:");
         words.stream()
              .map(toUpperCase)
              .forEach(System.out::println);
-        
+
         System.out.println("\nWords with prefix:");
         words.stream()
              .map(addPrefix)
              .forEach(System.out::println);
-        
+
         // Function composition
         Function<String, String> lengthToStars = str -> "*".repeat(str.length());
         Function<String, String> toUpperCaseAndStars = toUpperCase.andThen(lengthToStars);
-        
+
         System.out.println("\nUpper case words as stars:");
         words.stream()
              .map(toUpperCaseAndStars)
              .forEach(System.out::println);
-        
+
         // Using custom Transformer
         Transformer<String, Integer> wordLengthTransformer = String::length;
         Transformer<Integer, String> lengthToWordTransformer = length -> {
@@ -351,16 +351,16 @@ public class FunctionalInterfacesExample {
                 default: return "other";
             }
         };
-        
-        Transformer<String, String> wordToLengthWord = 
+
+        Transformer<String, String> wordToLengthWord =
             wordLengthTransformer.andThen(lengthToWordTransformer);
-        
+
         System.out.println("\nWords to length words:");
         words.stream()
              .map(wordToLengthWord)
              .forEach(System.out::println);
     }
-    
+
     public static void demonstrateConsumer() {
         List<Product> products = Arrays.asList(
             new Product("Laptop", 999.99, "Electronics", 10),
@@ -369,25 +369,25 @@ public class FunctionalInterfacesExample {
             new Product("Monitor", 299.99, "Electronics", 15),
             new Product("Desk Chair", 199.99, "Furniture", 8)
         );
-        
+
         // Using Consumer
         Consumer<Product> printProduct = System.out::println;
         Consumer<Product> printName = product -> System.out.println("Product: " + product.getName());
         Consumer<Product> printPrice = product -> System.out.println("Price: $" + product.getPrice());
         Consumer<Product> printCategory = product -> System.out.println("Category: " + product.getCategory());
-        
+
         System.out.println("All products:");
         products.forEach(printProduct);
-        
+
         System.out.println("\nProduct names:");
         products.forEach(printName);
-        
+
         // Consumer composition
         Consumer<Product> printNameAndPrice = printName.andThen(printPrice);
-        
+
         System.out.println("\nProduct names and prices:");
         products.forEach(printNameAndPrice);
-        
+
         // Custom consumer
         Consumer<Product> detailedPrinter = product -> {
             System.out.println("=== Product Details ===");
@@ -395,22 +395,22 @@ public class FunctionalInterfacesExample {
             System.out.println("Price: $" + String.format("%.2f", product.getPrice()));
             System.out.println("Category: " + product.getCategory());
             System.out.println("Stock: " + product.getStock());
-            
+
             if (product.getStock() < 20) {
                 System.out.println("WARNING: Low stock!");
             }
-            
+
             if (product.getPrice() > 100) {
                 System.out.println("NOTE: Expensive item");
             }
-            
+
             System.out.println("========================");
         };
-        
+
         System.out.println("\nDetailed product information:");
         products.forEach(detailedPrinter);
     }
-    
+
     public static void demonstrateSupplier() {
         // Using Supplier
         Supplier<String> stringSupplier = () -> "Hello from supplier!";
@@ -418,53 +418,53 @@ public class FunctionalInterfacesExample {
         Supplier<Integer> diceRoll = () -> (int)(Math.random() * 6) + 1;
         Supplier<List<String>> listSupplier = ArrayList::new;
         Supplier<Person> personSupplier = () -> new Person("John Doe", 30, "john@example.com");
-        
+
         System.out.println("String supplier: " + stringSupplier.get());
         System.out.println("Random supplier: " + randomSupplier.get());
         System.out.println("Dice roll: " + diceRoll.get());
         System.out.println("List supplier: " + listSupplier.get());
         System.out.println("Person supplier: " + personSupplier.get());
-        
+
         // Generate multiple random values
         System.out.println("\nFive random numbers:");
         for (int i = 0; i < 5; i++) {
             System.out.println(randomSupplier.get());
         }
-        
+
         // Generate multiple dice rolls
         System.out.println("\nTen dice rolls:");
         for (int i = 0; i < 10; i++) {
             System.out.print(diceRoll.get() + " ");
         }
         System.out.println();
-        
+
         // Using custom TriFunction
-        TriFunction<String, Integer, String, Person> personCreator = 
+        TriFunction<String, Integer, String, Person> personCreator =
             (name, age, email) -> new Person(name, age, email);
-        
+
         Person person1 = personCreator.apply("Alice", 25, "alice@example.com");
         Person person2 = personCreator.apply("Bob", 30, "bob@example.com");
-        
+
         System.out.println("\nCreated people:");
         System.out.println(person1);
         System.out.println(person2);
     }
-    
+
     public static void main(String[] args) {
         System.out.println("=== Predicate Examples ===");
         demonstratePredicate();
-        
+
         System.out.println("\n=== Function Examples ===");
         demonstrateFunction();
-        
+
         System.out.println("\n=== Consumer Examples ===");
         demonstrateConsumer();
-        
+
         System.out.println("\n=== Supplier Examples ===");
         demonstrateSupplier();
     }
 }
-\end{javacode}
+\end{lstlisting}
 
 
 

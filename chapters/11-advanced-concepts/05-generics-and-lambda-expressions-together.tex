@@ -1,262 +1,262 @@
 \section{Generics and Lambda Expressions Together}
 
 
-\begin{javacode}{Generics and Lambda Expressions Combined}
+\begin{lstlisting}[language=Java,caption={Generics and Lambda Expressions Combined},basicstyle=\ttfamily\footnotesize,breaklines=true,keepspaces=true]
 import java.util.*;
 import java.util.function.*;
 
 public class GenericsAndLambdaExample {
-    
+
     // Generic class that uses lambda expressions
     static class GenericProcessor<T> {
         private List<T> items;
-        
+
         public GenericProcessor() {
             this.items = new ArrayList<>();
         }
-        
+
         public void addItem(T item) {
             items.add(item);
         }
-        
+
         public List<T> filter(Predicate<T> predicate) {
             return items.stream()
                        .filter(predicate)
                        .collect(Collectors.toList());
         }
-        
+
         public <R> List<R> map(Function<T, R> mapper) {
             return items.stream()
                        .map(mapper)
                        .collect(Collectors.toList());
         }
-        
+
         public void forEach(Consumer<T> consumer) {
             items.forEach(consumer);
         }
-        
+
         public Optional<T> findFirst(Predicate<T> predicate) {
             return items.stream()
                        .filter(predicate)
                        .findFirst();
         }
-        
+
         public boolean allMatch(Predicate<T> predicate) {
             return items.stream()
                        .allMatch(predicate);
         }
-        
+
         public boolean anyMatch(Predicate<T> predicate) {
             return items.stream()
                        .anyMatch(predicate);
         }
-        
+
         public Optional<T> max(Comparator<T> comparator) {
             return items.stream()
                        .max(comparator);
         }
-        
+
         public Optional<T> min(Comparator<T> comparator) {
             return items.stream()
                        .min(comparator);
         }
-        
+
         public List<T> sorted(Comparator<T> comparator) {
             return items.stream()
                        .sorted(comparator)
                        .collect(Collectors.toList());
         }
-        
+
         public T reduce(T identity, BinaryOperator<T> accumulator) {
             return items.stream()
                        .reduce(identity, accumulator);
         }
-        
+
         public Map<K, List<T>> groupBy(Function<T, K> classifier) {
             return items.stream()
                        .collect(Collectors.groupingBy(classifier));
         }
-        
+
         public <U> Map<U, Long> countBy(Function<T, U> classifier) {
             return items.stream()
                        .collect(Collectors.groupingBy(classifier, Collectors.counting()));
         }
     }
-    
+
     // Generic utility class with lambda operations
     static class CollectionUtils {
-        
+
         public static <T> List<T> filter(List<T> list, Predicate<T> predicate) {
             return list.stream()
                       .filter(predicate)
                       .collect(Collectors.toList());
         }
-        
+
         public static <T, R> List<R> map(List<T> list, Function<T, R> mapper) {
             return list.stream()
                       .map(mapper)
                       .collect(Collectors.toList());
         }
-        
+
         public static <T> Optional<T> findFirst(List<T> list, Predicate<T> predicate) {
             return list.stream()
                       .filter(predicate)
                       .findFirst();
         }
-        
+
         public static <T> List<T> sortBy(List<T> list, Comparator<T> comparator) {
             return list.stream()
                       .sorted(comparator)
                       .collect(Collectors.toList());
         }
-        
+
         public static <T> T maxBy(List<T> list, Comparator<T> comparator) {
             return list.stream()
                       .max(comparator)
                       .orElse(null);
         }
-        
+
         public static <T> T minBy(List<T> list, Comparator<T> comparator) {
             return list.stream()
                       .min(comparator)
                       .orElse(null);
         }
-        
+
         public static <T> Map<Boolean, List<T>> partitionBy(List<T> list, Predicate<T> predicate) {
             return list.stream()
                       .collect(Collectors.partitioningBy(predicate));
         }
-        
+
         public static <T, K> Map<K, List<T>> groupBy(List<T> list, Function<T, K> classifier) {
             return list.stream()
                       .collect(Collectors.groupingBy(classifier));
         }
-        
+
         public static <T> String joinToString(List<T> list, Function<T, String> mapper, String delimiter) {
             return list.stream()
                       .map(mapper)
                       .collect(Collectors.joining(delimiter));
         }
     }
-    
+
     // Example classes
     static class Employee {
         private String name;
         private String department;
         private double salary;
         private int yearsOfService;
-        
+
         public Employee(String name, String department, double salary, int yearsOfService) {
             this.name = name;
             this.department = department;
             this.salary = salary;
             this.yearsOfService = yearsOfService;
         }
-        
+
         // Getters
         public String getName() { return name; }
         public String getDepartment() { return department; }
         public double getSalary() { return salary; }
         public int getYearsOfService() { return yearsOfService; }
-        
+
         @Override
         public String toString() {
-            return String.format("Employee{name='%s', dept='%s', salary=$%.2f, years=%d}", 
+            return String.format("Employee{name='%s', dept='%s', salary=$%.2f, years=%d}",
                                name, department, salary, yearsOfService);
         }
     }
-    
+
     static class Product {
         private String name;
         private String category;
         private double price;
         private int rating;
-        
+
         public Product(String name, String category, double price, int rating) {
             this.name = name;
             this.category = category;
             this.price = price;
             this.rating = rating;
         }
-        
+
         // Getters
         public String getName() { return name; }
         public String getCategory() { return category; }
         public double getPrice() { return price; }
         public int getRating() { return rating; }
-        
+
         @Override
         public String toString() {
-            return String.format("Product{name='%s', category='%s', price=$%.2f, rating=%d}", 
+            return String.format("Product{name='%s', category='%s', price=$%.2f, rating=%d}",
                                name, category, price, rating);
         }
     }
-    
+
     public static void demonstrateGenericProcessor() {
         // Working with Employees
         GenericProcessor<Employee> employeeProcessor = new GenericProcessor<>();
-        
+
         employeeProcessor.addItem(new Employee("Alice", "Engineering", 85000.0, 3));
         employeeProcessor.addItem(new Employee("Bob", "Marketing", 65000.0, 5));
         employeeProcessor.addItem(new Employee("Charlie", "Engineering", 92000.0, 2));
         employeeProcessor.addItem(new Employee("Diana", "HR", 55000.0, 7));
         employeeProcessor.addItem(new Employee("Eve", "Engineering", 78000.0, 4));
-        
+
         System.out.println("All employees:");
         employeeProcessor.forEach(System.out::println);
-        
+
         // Filter employees
         List<Employee> engineers = employeeProcessor.filter(emp -> emp.getDepartment().equals("Engineering"));
         System.out.println("\nEngineers:");
         engineers.forEach(System.out::println);
-        
+
         List<Employee> highEarners = employeeProcessor.filter(emp -> emp.getSalary() > 80000);
         System.out.println("\nHigh earners:");
         highEarners.forEach(System.out::println);
-        
+
         // Map to different types
         List<String> employeeNames = employeeProcessor.map(Employee::getName);
         System.out.println("\nEmployee names: " + employeeNames);
-        
+
         List<Double> salaries = employeeProcessor.map(Employee::getSalary);
         System.out.println("Salaries: " + salaries);
-        
+
         // Find operations
         Optional<Employee> firstEngineer = employeeProcessor.findFirst(emp -> emp.getDepartment().equals("Engineering"));
         firstEngineer.ifPresent(emp -> System.out.println("\nFirst engineer: " + emp.getName()));
-        
+
         // Sorting
         List<Employee> sortedBySalary = employeeProcessor.sorted(Comparator.comparingDouble(Employee::getSalary).reversed());
         System.out.println("\nEmployees sorted by salary (descending):");
         sortedBySalary.forEach(System.out::println);
-        
+
         // Grouping
         Map<String, List<Employee>> employeesByDept = employeeProcessor.groupBy(Employee::getDepartment);
         System.out.println("\nEmployees by department:");
         employeesByDept.forEach((dept, empList) -> {
             System.out.println(dept + ": " + empList.size() + " employees");
         });
-        
+
         // Working with Products
         GenericProcessor<Product> productProcessor = new GenericProcessor<>();
-        
+
         productProcessor.addItem(new Product("Laptop", "Electronics", 999.99, 5));
         productProcessor.addItem(new Product("Mouse", "Electronics", 29.99, 4));
         productProcessor.addItem(new Product("Desk Chair", "Furniture", 199.99, 3));
         productProcessor.addItem(new Product("Monitor", "Electronics", 299.99, 4));
         productProcessor.addItem(new Product("Desk", "Furniture", 499.99, 5));
-        
+
         System.out.println("\n\nAll products:");
         productProcessor.forEach(System.out::println);
-        
+
         // Filter and map products
         List<Product> electronics = productProcessor.filter(prod -> prod.getCategory().equals("Electronics"));
         System.out.println("\nElectronics:");
         electronics.forEach(System.out::println);
-        
+
         List<String> productNames = productProcessor.map(Product::getName);
         System.out.println("\nProduct names: " + productNames);
-        
+
         // Complex operations
         List<Product> highlyRatedElectronics = productProcessor.filter(
             prod -> prod.getCategory().equals("Electronics") && prod.getRating() >= 4
@@ -264,7 +264,7 @@ public class GenericsAndLambdaExample {
         System.out.println("\nHighly rated electronics:");
         highlyRatedElectronics.forEach(System.out::println);
     }
-    
+
     public static void demonstrateCollectionUtils() {
         List<Employee> employees = Arrays.asList(
             new Employee("Alice", "Engineering", 85000.0, 3),
@@ -273,48 +273,48 @@ public class GenericsAndLambdaExample {
             new Employee("Diana", "HR", 55000.0, 7),
             new Employee("Eve", "Engineering", 78000.0, 4)
         );
-        
+
         // Using CollectionUtils
         List<Employee> engineers = CollectionUtils.filter(employees, emp -> emp.getDepartment().equals("Engineering"));
         System.out.println("Engineers using CollectionUtils:");
         engineers.forEach(System.out::println);
-        
+
         List<String> names = CollectionUtils.map(employees, Employee::getName);
         System.out.println("\nEmployee names using CollectionUtils: " + names);
-        
+
         Optional<Employee> firstHR = CollectionUtils.findFirst(employees, emp -> emp.getDepartment().equals("HR"));
         firstHR.ifPresent(emp -> System.out.println("\nFirst HR employee: " + emp.getName()));
-        
-        List<Employee> sortedByExperience = CollectionUtils.sortBy(employees, 
+
+        List<Employee> sortedByExperience = CollectionUtils.sortBy(employees,
             Comparator.comparingInt(Employee::getYearsOfService).reversed());
         System.out.println("\nEmployees sorted by experience:");
         sortedByExperience.forEach(emp -> System.out.println(emp.getName() + " (" + emp.getYearsOfService() + " years)"));
-        
+
         Employee highestPaid = CollectionUtils.maxBy(employees, Comparator.comparingDouble(Employee::getSalary));
         System.out.println("\nHighest paid employee: " + highestPaid.getName() + " ($" + highestPaid.getSalary() + ")");
-        
+
         Map<Boolean, List<Employee>> partitioned = CollectionUtils.partitionBy(employees, emp -> emp.getSalary() > 70000);
         System.out.println("\nEmployees partitioned by salary > $70,000:");
         System.out.println("High earners: " + partitioned.get(true).size());
         System.out.println("Others: " + partitioned.get(false).size());
-        
+
         Map<String, List<Employee>> grouped = CollectionUtils.groupBy(employees, Employee::getDepartment);
         System.out.println("\nEmployees grouped by department:");
         grouped.forEach((dept, empList) -> System.out.println(dept + ": " + empList.size()));
-        
+
         String employeeList = CollectionUtils.joinToString(employees, Employee::getName, ", ");
         System.out.println("\nEmployee list: " + employeeList);
     }
-    
+
     public static void main(String[] args) {
         System.out.println("=== GenericProcessor Examples ===");
         demonstrateGenericProcessor();
-        
+
         System.out.println("\n=== CollectionUtils Examples ===");
         demonstrateCollectionUtils();
     }
 }
-\end{javacode}
+\end{lstlisting}
 
 
 

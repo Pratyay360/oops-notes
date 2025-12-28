@@ -5,7 +5,7 @@ The List interface represents an ordered collection that allows duplicate elemen
 
 \subsection{ArrayList Implementation}
 
-\begin{javaverbatim}{ArrayList with OOP Concepts}
+\begin{javacode}[title={ArrayList with OOP Concepts}]
 import java.util.*;
 
 public class ArrayListExample {
@@ -105,14 +105,17 @@ public class ArrayListExample {
     }
 
     public static void main(String[] args) {
-        demonstrateArrayList();
+        List<String> students = new ArrayList<>();
+        students.add("Alice");
+        students.add("Bob");
+        System.out.println(students);
     }
 }
-\end{javaverbatim}
+\end{javacode*}
 
 \subsection{LinkedList Implementation}
 
-\begin{javaverbatim}{LinkedList with OOP Concepts}
+\begin{javacode*}[title={LinkedList with OOP Concepts}]
 public class LinkedListExample {
 
     // Task class for demonstration
@@ -245,8 +248,4 @@ public class LinkedListExample {
         demonstrateLinkedList();
     }
 }
-\end{javaverbatim}
-
-
-
-This demonstrates key concepts in object-oriented programming.
+\end{javacode*}

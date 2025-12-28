@@ -96,14 +96,15 @@
 % ==================== JAVA CODE ENVIRONMENTS ====================
 
 % Primary environment: javacode with title (breakable, for most use cases)
-% Uses verbatim engine to avoid interpretation of TeX special characters inside code blocks
+% Robustified: disable TeX-style comments within listings to prevent '%' from starting LaTeX comments.
 \newtcblisting{javacode}[2][]{
-    listing engine=verbatim,
     listing only,
+    listing engine=listings,
     breakable,
     enhanced,
-    verbatim options={
-        fontsize=\footnotesize,
+    listing options={
+        style=JavaStyle,
+        texcl=false,
         #1
     },
     colback=blue!5!white,
@@ -123,12 +124,13 @@
 
 % Untitled code environment
 \newtcblisting{javacode*}[1][]{
-    listing engine=verbatim,
     listing only,
+    listing engine=listings,
     breakable,
     enhanced,
-    verbatim options={
-        fontsize=\footnotesize,
+    listing options={
+        style=JavaStyle,
+        texcl=false,
         #1
     },
     colback=blue!5!white,
@@ -245,6 +247,9 @@
 \hyphenpenalty=1000
 \exhyphenpenalty=1000
 
+% Prevent blank pages in two-sided documents
+\let\cleardoublepage\clearpage
+
 % ==================== PARAGRAPH FORMATTING ====================
 \usepackage{parskip}
 \setlength{\parskip}{0.6em plus 0.2em minus 0.1em}
@@ -254,14 +259,12 @@
 
 % Inline Java code
 \newcommand{\java}[1]{\texttt{\color{javapurple}#1}}
-\newcommand{\javainline}[1]{\java{#1}}
 
 % Conceptual emphasis
 \newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
 
 % Key terminology
 \newcommand{\term}[1]{\textbf{\color{red!70!black}#1}}
-\newcommand{\keyterm}[1]{\term{#1}}
 
 % Highlighting
 \newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}

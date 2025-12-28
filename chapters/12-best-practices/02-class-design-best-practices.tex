@@ -3,44 +3,44 @@
 
 \subsection{Single Responsibility Principle}
 
-\begin{javacode}{Good vs. Bad Class Design}
+\begin{javaverbatim}{Good vs. Bad Class Design}
 public class ClassDesignExample {
-    
+
     // BAD: Class with multiple responsibilities
     static class BadEmployeeManager {
         private List<Employee> employees;
-        
+
         public BadEmployeeManager() {
             this.employees = new ArrayList<>();
         }
-        
+
         // Employee management
         public void addEmployee(Employee employee) {
             employees.add(employee);
         }
-        
+
         public void removeEmployee(String id) {
             employees.removeIf(emp -> emp.getId().equals(id));
         }
-        
+
         public Employee findEmployee(String id) {
             return employees.stream()
                          .filter(emp -> emp.getId().equals(id))
                          .findFirst()
                          .orElse(null);
         }
-        
+
         // Database operations (different responsibility!)
         public void saveToDatabase() {
             // Database connection and save logic
             System.out.println("Saving to database...");
         }
-        
+
         public void loadFromDatabase() {
             // Database connection and load logic
             System.out.println("Loading from database...");
         }
-        
+
         // Report generation (another different responsibility!)
         public void generateReport() {
             System.out.println("Generating employee report...");
@@ -48,49 +48,49 @@ public class ClassDesignExample {
                 System.out.println(emp.getName() + " - " + emp.getDepartment());
             }
         }
-        
+
         // Email notifications (yet another responsibility!)
         public void sendEmailNotification(String message) {
             System.out.println("Sending email: " + message);
         }
     }
-    
+
     // GOOD: Classes with single responsibilities
-    
+
     // Employee management only
     static class EmployeeManager {
         private List<Employee> employees;
-        
+
         public EmployeeManager() {
             this.employees = new ArrayList<>();
         }
-        
+
         public void addEmployee(Employee employee) {
             validateEmployee(employee);
             employees.add(employee);
         }
-        
+
         public void removeEmployee(String id) {
             employees.removeIf(emp -> emp.getId().equals(id));
         }
-        
+
         public Employee findEmployee(String id) {
             return employees.stream()
                          .filter(emp -> emp.getId().equals(id))
                          .findFirst()
                          .orElse(null);
         }
-        
+
         public List<Employee> getAllEmployees() {
             return new ArrayList<>(employees); // Return copy
         }
-        
+
         public List<Employee> findByDepartment(String department) {
             return employees.stream()
                          .filter(emp -> emp.getDepartment().equals(department))
                          .collect(Collectors.toList());
         }
-        
+
         private void validateEmployee(Employee employee) {
             if (employee == null) {
                 throw new IllegalArgumentException("Employee cannot be null");
@@ -103,93 +103,93 @@ public class ClassDesignExample {
             }
         }
     }
-    
+
     // Database operations only
     static class EmployeeRepository {
         public void save(Employee employee) {
             // Database save logic
             System.out.println("Saving employee to database: " + employee.getName());
         }
-        
+
         public void saveAll(List<Employee> employees) {
             System.out.println("Saving " + employees.size() + " employees to database");
             for (Employee emp : employees) {
                 save(emp);
             }
         }
-        
+
         public Employee findById(String id) {
             // Database find logic
             System.out.println("Finding employee by ID: " + id);
             return null; // Placeholder
         }
-        
+
         public List<Employee> findAll() {
             // Database find all logic
             System.out.println("Finding all employees");
             return new ArrayList<>(); // Placeholder
         }
-        
+
         public void delete(String id) {
             // Database delete logic
             System.out.println("Deleting employee: " + id);
         }
     }
-    
+
     // Report generation only
     static class EmployeeReportGenerator {
         public void generateEmployeeList(List<Employee> employees) {
             System.out.println("=== Employee List ===");
-            employees.forEach(emp -> 
-                System.out.println(emp.getId() + ": " + emp.getName() + 
+            employees.forEach(emp ->
+                System.out.println(emp.getId() + ": " + emp.getName() +
                                   " (" + emp.getDepartment() + ")"));
             System.out.println("=====================");
         }
-        
+
         public void generateDepartmentReport(List<Employee> employees) {
             Map<String, List<Employee>> byDept = employees.stream()
                 .collect(Collectors.groupingBy(Employee::getDepartment));
-            
+
             System.out.println("=== Department Report ===");
             byDept.forEach((dept, empList) -> {
                 System.out.println(dept + ": " + empList.size() + " employees");
-                empList.forEach(emp -> 
+                empList.forEach(emp ->
                     System.out.println("  - " + emp.getName()));
             });
             System.out.println("==========================");
         }
-        
+
         public void generateSalaryReport(List<Employee> employees) {
             System.out.println("=== Salary Report ===");
             employees.stream()
                    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
-                   .forEach(emp -> 
-                       System.out.println(emp.getName() + ": $" + 
+                   .forEach(emp ->
+                       System.out.println(emp.getName() + ": $" +
                                          String.format("%.2f", emp.getSalary())));
             System.out.println("=====================");
         }
     }
-    
+
     // Email notifications only
     static class EmailNotificationService {
         public void sendEmployeeWelcome(Employee employee) {
-            String message = String.format("Welcome %s to the company! Your department is %s.", 
+            String message = String.format("Welcome %s to the company! Your department is %s.",
                                           employee.getName(), employee.getDepartment());
             sendEmail(employee.getEmail(), "Welcome!", message);
         }
-        
+
         public void sendBirthdayWishes(Employee employee) {
-            String message = String.format("Happy Birthday %s! We wish you a wonderful day.", 
+            String message = String.format("Happy Birthday %s! We wish you a wonderful day.",
                                           employee.getName());
             sendEmail(employee.getEmail(), "Happy Birthday!", message);
         }
-        
+
         public void sendDepartmentUpdate(List<Employee> employees, String update) {
             for (Employee emp : employees) {
                 sendEmail(emp.getEmail(), "Department Update", update);
             }
         }
-        
+
         private void sendEmail(String to, String subject, String message) {
             System.out.println("Email sent to: " + to);
             System.out.println("Subject: " + subject);
@@ -197,7 +197,7 @@ public class ClassDesignExample {
             System.out.println("---");
         }
     }
-    
+
     // Employee class
     static class Employee {
         private String id;
@@ -205,7 +205,7 @@ public class ClassDesignExample {
         private String department;
         private double salary;
         private String email;
-        
+
         public Employee(String id, String name, String department, double salary, String email) {
             this.id = id;
             this.name = name;
@@ -213,14 +213,14 @@ public class ClassDesignExample {
             this.salary = salary;
             this.email = email;
         }
-        
+
         // Getters
         public String getId() { return id; }
         public String getName() { return name; }
         public String getDepartment() { return department; }
         public double getSalary() { return salary; }
         public String getEmail() { return email; }
-        
+
         // Setters with validation
         public void setDepartment(String department) {
             if (department == null || department.trim().isEmpty()) {
@@ -228,7 +228,7 @@ public class ClassDesignExample {
             }
             this.department = department;
         }
-        
+
         public void setSalary(double salary) {
             if (salary < 0) {
                 throw new IllegalArgumentException("Salary cannot be negative");
@@ -236,148 +236,148 @@ public class ClassDesignExample {
             this.salary = salary;
         }
     }
-    
+
     public static void demonstrateClassDesign() {
         System.out.println("=== BAD Design Example ===");
         BadEmployeeManager badManager = new BadEmployeeManager();
         badManager.addEmployee(new Employee("1", "Alice", "Engineering", 75000, "alice@company.com"));
         badManager.addEmployee(new Employee("2", "Bob", "Marketing", 65000, "bob@company.com"));
-        
+
         badManager.generateReport();
         badManager.sendEmailNotification("Welcome to the company!");
         badManager.saveToDatabase();
-        
+
         System.out.println("\n=== GOOD Design Example ===");
         EmployeeManager goodManager = new EmployeeManager();
         EmployeeRepository repository = new EmployeeRepository();
         EmployeeReportGenerator reportGenerator = new EmployeeReportGenerator();
         EmailNotificationService emailService = new EmailNotificationService();
-        
+
         Employee alice = new Employee("1", "Alice", "Engineering", 75000, "alice@company.com");
         Employee bob = new Employee("2", "Bob", "Marketing", 65000, "bob@company.com");
-        
+
         goodManager.addEmployee(alice);
         goodManager.addEmployee(bob);
-        
+
         // Each class does its job
         repository.saveAll(goodManager.getAllEmployees());
         reportGenerator.generateEmployeeList(goodManager.getAllEmployees());
         emailService.sendEmployeeWelcome(alice);
     }
-    
+
     public static void main(String[] args) {
         demonstrateClassDesign();
     }
 }
-\end{javacode}
+\end{javaverbatim}
 
 \subsection{Encapsulation Best Practices}
 
-\begin{javacode}{Encapsulation Best Practices}
+\begin{javaverbatim}{Encapsulation Best Practices}
 import java.util.*;
 
 public class EncapsulationBestPractices {
-    
+
     // BAD: Exposing internal state
     static class BadBankAccount {
         public double balance; // Public field - no control
         public String accountNumber; // Public field - no validation
         public List<String> transactions; // Public mutable list
-        
+
         public BadBankAccount(String accountNumber, double initialBalance) {
             this.accountNumber = accountNumber;
             this.balance = initialBalance;
             this.transactions = new ArrayList<>();
         }
-        
+
         // No validation in methods
         public void deposit(double amount) {
             balance += amount;
             transactions.add("Deposit: " + amount);
         }
-        
+
         public void withdraw(double amount) {
             balance -= amount; // Can go negative!
             transactions.add("Withdraw: " + amount);
         }
     }
-    
+
     // GOOD: Proper encapsulation
     static class GoodBankAccount {
         private final String accountNumber; // Immutable
         private double balance;
         private final List<String> transactions;
-        
+
         public GoodBankAccount(String accountNumber, double initialBalance) {
             validateAccountNumber(accountNumber);
             validateInitialBalance(initialBalance);
-            
+
             this.accountNumber = accountNumber;
             this.balance = initialBalance;
             this.transactions = new ArrayList<>();
-            
+
             if (initialBalance > 0) {
                 transactions.add("Initial deposit: " + initialBalance);
             }
         }
-        
+
         // Controlled access to balance
         public double getBalance() {
             return balance; // Return primitive - safe
         }
-        
+
         // Controlled access to account number
         public String getAccountNumber() {
             return accountNumber; // Return immutable - safe
         }
-        
+
         // Return copy of transactions to prevent external modification
         public List<String> getTransactions() {
             return new ArrayList<>(transactions);
         }
-        
+
         // Get recent transactions (limited exposure)
         public List<String> getRecentTransactions(int count) {
             int size = transactions.size();
             int fromIndex = Math.max(0, size - count);
             return new ArrayList<>(transactions.subList(fromIndex, size));
         }
-        
+
         // Proper validation in deposit
         public void deposit(double amount) {
             validateDepositAmount(amount);
             balance += amount;
             transactions.add("Deposit: " + amount);
         }
-        
+
         // Proper validation in withdrawal
         public boolean withdraw(double amount) {
             validateWithdrawalAmount(amount);
-            
+
             if (amount > balance) {
                 return false; // Insufficient funds
             }
-            
+
             balance -= amount;
             transactions.add("Withdraw: " + amount);
             return true;
         }
-        
+
         // Transfer with proper validation
         public boolean transfer(GoodBankAccount targetAccount, double amount) {
             if (targetAccount == null) {
                 throw new IllegalArgumentException("Target account cannot be null");
             }
-            
+
             if (this.withdraw(amount)) {
                 targetAccount.deposit(amount);
                 transactions.add("Transfer to " + targetAccount.accountNumber + ": " + amount);
                 return true;
             }
-            
+
             return false;
         }
-        
+
         // Private validation methods
         private void validateAccountNumber(String accountNumber) {
             if (accountNumber == null || accountNumber.trim().isEmpty()) {
@@ -387,168 +387,168 @@ public class EncapsulationBestPractices {
                 throw new IllegalArgumentException("Account number must be at least 8 characters");
             }
         }
-        
+
         private void validateInitialBalance(double initialBalance) {
             if (initialBalance < 0) {
                 throw new IllegalArgumentException("Initial balance cannot be negative");
             }
         }
-        
+
         private void validateDepositAmount(double amount) {
             if (amount <= 0) {
                 throw new IllegalArgumentException("Deposit amount must be positive");
             }
         }
-        
+
         private void validateWithdrawalAmount(double amount) {
             if (amount <= 0) {
                 throw new IllegalArgumentException("Withdrawal amount must be positive");
             }
         }
-        
+
         @Override
         public String toString() {
-            return String.format("BankAccount{accountNumber='%s', balance=$%.2f}", 
+            return String.format("BankAccount{accountNumber='%s', balance=$%.2f}",
                                accountNumber, balance);
         }
     }
-    
+
     // BAD: Exposing internal collection
     static class BadStudentRegistry {
         public Map<String, List<Integer>> studentGrades; // Public mutable map
-        
+
         public BadStudentRegistry() {
             this.studentGrades = new HashMap<>();
         }
-        
+
         public void addStudent(String studentId) {
             studentGrades.put(studentId, new ArrayList<>());
         }
-        
+
         public void addGrade(String studentId, int grade) {
             if (studentGrades.containsKey(studentId)) {
                 studentGrades.get(studentId).add(grade);
             }
         }
     }
-    
+
     // GOOD: Protecting internal collections
     static class GoodStudentRegistry {
         private final Map<String, List<Integer>> studentGrades;
-        
+
         public GoodStudentRegistry() {
             this.studentGrades = new HashMap<>();
         }
-        
+
         public void addStudent(String studentId) {
             validateStudentId(studentId);
             studentGrades.put(studentId, new ArrayList<>());
         }
-        
+
         public void addGrade(String studentId, int grade) {
             validateStudentId(studentId);
             validateGrade(grade);
-            
+
             if (!studentGrades.containsKey(studentId)) {
                 addStudent(studentId);
             }
-            
+
             studentGrades.get(studentId).add(grade);
         }
-        
+
         // Return copy of grades
         public List<Integer> getStudentGrades(String studentId) {
             List<Integer> grades = studentGrades.get(studentId);
             return grades != null ? new ArrayList<>(grades) : new ArrayList<>();
         }
-        
+
         // Return copy of all grades
         public Map<String, List<Integer>> getAllGrades() {
             Map<String, List<Integer>> copy = new HashMap<>();
             studentGrades.forEach((id, grades) -> copy.put(id, new ArrayList<>(grades)));
             return copy;
         }
-        
+
         // Provide safe operations instead of exposing internal state
         public double getStudentAverage(String studentId) {
             List<Integer> grades = studentGrades.get(studentId);
             if (grades == null || grades.isEmpty()) {
                 return 0.0;
             }
-            
+
             return grades.stream()
                        .mapToInt(Integer::intValue)
                        .average()
                        .orElse(0.0);
         }
-        
+
         public List<String> getTopStudents(int count) {
             return studentGrades.entrySet().stream()
                              .sorted((e1, e2) -> Double.compare(
-                                 getStudentAverage(e2.getKey()), 
+                                 getStudentAverage(e2.getKey()),
                                  getStudentAverage(e1.getKey())))
                              .limit(count)
                              .map(Map.Entry::getKey)
                              .collect(Collectors.toList());
         }
-        
+
         private void validateStudentId(String studentId) {
             if (studentId == null || studentId.trim().isEmpty()) {
                 throw new IllegalArgumentException("Student ID cannot be null or empty");
             }
         }
-        
+
         private void validateGrade(int grade) {
             if (grade < 0 || grade > 100) {
                 throw new IllegalArgumentException("Grade must be between 0 and 100");
             }
         }
     }
-    
+
     public static void demonstrateEncapsulation() {
         System.out.println("=== BAD Encapsulation Example ===");
         BadBankAccount badAccount = new BadBankAccount("12345678", 1000.0);
-        
+
         // Direct access to internal state - dangerous!
         badAccount.balance = -5000.0; // Negative balance!
         badAccount.accountNumber = ""; // Invalid account number!
         badAccount.transactions.clear(); // Remove all transaction history!
-        
+
         System.out.println("Bad account balance: " + badAccount.balance);
         System.out.println("Bad account number: '" + badAccount.accountNumber + "'");
-        
+
         BadStudentRegistry badRegistry = new BadStudentRegistry();
         badRegistry.addStudent("S001");
         badRegistry.addGrade("S001", 85);
         badRegistry.addGrade("S001", 92);
-        
+
         // Direct access to internal collection - dangerous!
         badRegistry.studentGrades.get("S001").add(150); // Invalid grade!
         badRegistry.studentGrades.clear(); // Remove all students!
-        
+
         System.out.println("Bad registry size: " + badRegistry.studentGrades.size());
-        
+
         System.out.println("\n=== GOOD Encapsulation Example ===");
         GoodBankAccount goodAccount = new GoodBankAccount("12345678", 1000.0);
-        
+
         // Proper encapsulation - safe operations
         goodAccount.deposit(500.0);
         boolean withdrawn = goodAccount.withdraw(200.0);
         System.out.println("Withdrawal successful: " + withdrawn);
-        
+
         // Try invalid operations
         try {
             goodAccount.deposit(-100.0); // Will throw exception
         } catch (IllegalArgumentException e) {
             System.out.println("Caught expected exception: " + e.getMessage());
         }
-        
+
         boolean invalidWithdrawal = goodAccount.withdraw(2000.0); // Insufficient funds
         System.out.println("Invalid withdrawal successful: " + invalidWithdrawal);
-        
+
         System.out.println("Good account: " + goodAccount);
         System.out.println("Recent transactions: " + goodAccount.getRecentTransactions(3));
-        
+
         GoodStudentRegistry goodRegistry = new GoodStudentRegistry();
         goodRegistry.addStudent("S001");
         goodRegistry.addGrade("S001", 85);
@@ -557,14 +557,14 @@ public class EncapsulationBestPractices {
         goodRegistry.addGrade("S002", 78);
         goodRegistry.addGrade("S002", 88);
         goodRegistry.addGrade("S002", 95);
-        
+
         // Safe operations
         System.out.println("S001 average: " + String.format("%.2f", goodRegistry.getStudentAverage("S001")));
         System.out.println("S002 average: " + String.format("%.2f", goodRegistry.getStudentAverage("S002")));
-        
+
         List<String> topStudents = goodRegistry.getTopStudents(2);
         System.out.println("Top students: " + topStudents);
-        
+
         // Try invalid operations
         try {
             goodRegistry.addGrade("S001", 150); // Will throw exception
@@ -572,12 +572,12 @@ public class EncapsulationBestPractices {
             System.out.println("Caught expected exception: " + e.getMessage());
         }
     }
-    
+
     public static void main(String[] args) {
         demonstrateEncapsulation();
     }
 }
-\end{javacode}
+\end{javaverbatim}
 
 
 

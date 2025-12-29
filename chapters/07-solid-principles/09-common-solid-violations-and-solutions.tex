@@ -3,7 +3,7 @@
 
 \begin{javacode}{Common SOLID Violations and Fixes}
 public class SOLIDViolationsAndFixes {
-    
+
     // Violation 1: SRP - Class doing too much
     public class BadUserService {
         public void saveUser(User user) {
@@ -11,7 +11,7 @@ public class SOLIDViolationsAndFixes {
             if (user.getName() == null || user.getEmail() == null) {
                 throw new IllegalArgumentException("Invalid user data");
             }
-            
+
             // Database save
             try {
                 Connection conn = DriverManager.getConnection("jdbc:mysql://localhost/db", "user", "pass");
@@ -23,12 +23,12 @@ public class SOLIDViolationsAndFixes {
             } catch (SQLException e) {
                 e.printStackTrace();
             }
-            
+
             // Email notification
             System.out.println("Sending welcome email to " + user.getEmail());
         }
     }
-    
+
     // Fix 1: SRP - Separate responsibilities
     public class UserValidator {
         public void validate(User user) {
@@ -37,37 +37,37 @@ public class SOLIDViolationsAndFixes {
             }
         }
     }
-    
+
     public class UserRepository {
         public void save(User user) {
             // Database logic only
         }
     }
-    
+
     public class EmailService {
         public void sendWelcomeEmail(User user) {
             // Email logic only
         }
     }
-    
+
     public class GoodUserService {
         private UserValidator validator;
         private UserRepository repository;
         private EmailService emailService;
-        
+
         public GoodUserService(UserValidator validator, UserRepository repository, EmailService emailService) {
             this.validator = validator;
             this.repository = repository;
             this.emailService = emailService;
         }
-        
+
         public void saveUser(User user) {
             validator.validate(user);
             repository.save(user);
             emailService.sendWelcomeEmail(user);
         }
     }
-    
+
     // Violation 2: OCP - Need to modify for new types
     public class BadShapeCalculator {
         public double calculateArea(Object shape) {
@@ -82,177 +82,177 @@ public class SOLIDViolationsAndFixes {
             return 0;
         }
     }
-    
+
     // Fix 2: OCP - Open for extension
     public abstract class Shape {
         public abstract double calculateArea();
     }
-    
+
     public class Circle extends Shape {
         private double radius;
-        
+
         @Override
         public double calculateArea() {
             return Math.PI * radius * radius;
         }
     }
-    
+
     public class Rectangle extends Shape {
         private double width, height;
-        
+
         @Override
         public double calculateArea() {
             return width * height;
         }
     }
-    
+
     public class GoodShapeCalculator {
         public double calculateArea(Shape shape) {
             return shape.calculateArea(); // Works for any shape
         }
     }
-    
+
     // Violation 3: LSP - Subclass breaks parent contract
     public class Bird {
         public void fly() {
             System.out.println("Bird flying");
         }
     }
-    
+
     public class Penguin extends Bird {
         @Override
         public void fly() {
             throw new UnsupportedOperationException("Penguins can't fly");
         }
     }
-    
+
     // Fix 3: LSP - Proper inheritance
     public interface FlyingBird {
         void fly();
     }
-    
+
     public interface Bird {
         void makeSound();
     }
-    
+
     public class Sparrow implements Bird, FlyingBird {
         @Override
         public void fly() {
             System.out.println("Sparrow flying");
         }
-        
+
         @Override
         public void makeSound() {
             System.out.println("Sparrow chirping");
         }
     }
-    
+
     public class Penguin implements Bird {
         @Override
         public void makeSound() {
             System.out.println("Penguin squawking");
         }
     }
-    
+
     // Violation 4: ISP - Fat interface
     public interface BadWorker {
         void work();
         void eat();
         void sleep();
     }
-    
+
     public class Robot implements BadWorker {
         @Override
         public void work() {
             System.out.println("Robot working");
         }
-        
+
         @Override
         public void eat() {
             throw new UnsupportedOperationException("Robots don't eat");
         }
-        
+
         @Override
         public void sleep() {
             throw new UnsupportedOperationException("Robots don't sleep");
         }
     }
-    
+
     // Fix 4: ISP - Segregated interfaces
     public interface Workable {
         void work();
     }
-    
+
     public interface Eatable {
         void eat();
     }
-    
+
     public interface Sleepable {
         void sleep();
     }
-    
+
     public class Robot implements Workable {
         @Override
         public void work() {
             System.out.println("Robot working");
         }
     }
-    
+
     public class Human implements Workable, Eatable, Sleepable {
         @Override
         public void work() {
             System.out.println("Human working");
         }
-        
+
         @Override
         public void eat() {
             System.out.println("Human eating");
         }
-        
+
         @Override
         public void sleep() {
             System.out.println("Human sleeping");
         }
     }
-    
+
     // Violation 5: DIP - Depends on concretions
     public class BadLightSwitch {
         private LightBulb bulb;
-        
+
         public BadLightSwitch() {
             this.bulb = new LightBulb(); // Direct dependency
         }
-        
+
         public void turnOn() {
             bulb.turnOn();
         }
     }
-    
+
     // Fix 5: DIP - Depends on abstraction
     public interface Switchable {
         void turnOn();
         void turnOff();
     }
-    
+
     public class LightBulb implements Switchable {
         @Override
         public void turnOn() {
             System.out.println("Light bulb on");
         }
-        
+
         @Override
         public void turnOff() {
             System.out.println("Light bulb off");
         }
     }
-    
+
     public class GoodLightSwitch {
         private Switchable device;
-        
+
         public GoodLightSwitch(Switchable device) {
             this.device = device; // Dependency injection
         }
-        
+
         public void turnOn() {
             device.turnOn();
         }
@@ -262,12 +262,12 @@ public class SOLIDViolationsAndFixes {
 class User {
     private String name;
     private String email;
-    
+
     public User(String name, String email) {
         this.name = name;
         this.email = email;
     }
-    
+
     public String getName() { return name; }
     public String getEmail() { return email; }
 }

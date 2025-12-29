@@ -11,107 +11,107 @@ Applying patterns where simple solutions would suffice.
 
 \begin{javacode}{Common Pattern Pitfalls}
 public class PatternPitfalls {
-    
+
     // Pitfall 1: Singleton overuse
     public class EverythingSingleton {
         private static EverythingSingleton instance;
-        
+
         // Not everything needs to be a singleton!
         private EverythingSingleton() {}
-        
+
         public static EverythingSingleton getInstance() {
             if (instance == null) {
                 instance = new EverythingSingleton();
             }
             return instance;
         }
-        
+
         public void logMessage(String message) {
             // This should be a separate Logger singleton
         }
-        
+
         public void connectToDatabase() {
             // This should be a separate Database singleton
         }
-        
+
         public void loadConfiguration() {
             // This should be a separate Config singleton
         }
     }
-    
+
     // Pitfall 2: Factory for simple objects
     public class User {
         private String name;
         private String email;
-        
+
         public User(String name, String email) {
             this.name = name;
             this.email = email;
         }
-        
+
         // Getters...
     }
-    
+
     public class UnnecessaryUserFactory {
         public static User createUser(String name, String email) {
             return new User(name, email); // No benefit over direct instantiation
         }
     }
-    
+
     // Pitfall 3: Observer for simple notifications
     public class SimpleNotification {
         private String message;
-        
+
         public SimpleNotification(String message) {
             this.message = message;
         }
-        
+
         public void send() {
             System.out.println(message); // Simple enough without observer pattern
         }
     }
-    
+
     // Over-engineered observer for simple case
     public interface NotificationObserver {
         void update(String message);
     }
-    
+
     public interface NotificationSubject {
         void registerObserver(NotificationObserver observer);
         void removeObserver(NotificationObserver observer);
         void notifyObservers();
     }
-    
+
     public class ComplexNotification implements NotificationSubject {
         private List<NotificationObserver> observers = new ArrayList<>();
         private String message;
-        
+
         public ComplexNotification(String message) {
             this.message = message;
         }
-        
+
         @Override
         public void registerObserver(NotificationObserver observer) {
             observers.add(observer);
         }
-        
+
         @Override
         public void removeObserver(NotificationObserver observer) {
             observers.remove(observer);
         }
-        
+
         @Override
         public void notifyObservers() {
             for (NotificationObserver observer : observers) {
                 observer.update(message);
             }
         }
-        
+
         public void send() {
             notifyObservers();
         }
     }
-    
+
     // Pitfall 4: Strategy for simple conditional logic
     public class SimpleCalculator {
         public int calculate(int a, int b, String operation) {
@@ -125,33 +125,33 @@ public class PatternPitfalls {
             }
         }
     }
-    
+
     // Over-engineered strategy for simple case
     public interface CalculationStrategy {
         int calculate(int a, int b);
     }
-    
+
     public class AddStrategy implements CalculationStrategy {
         @Override
         public int calculate(int a, int b) {
             return a + b;
         }
     }
-    
+
     public class SubtractStrategy implements CalculationStrategy {
         @Override
         public int calculate(int a, int b) {
             return a - b;
         }
     }
-    
+
     public class OverEngineeredCalculator {
         private CalculationStrategy strategy;
-        
+
         public void setStrategy(CalculationStrategy strategy) {
             this.strategy = strategy;
         }
-        
+
         public int calculate(int a, int b) {
             if (strategy == null) {
                 throw new IllegalStateException("Strategy not set");

@@ -6,7 +6,7 @@ Don't create abstractions that are too general or complex.
 
 \begin{javacode}{Common Abstraction Pitfalls}
 public class AbstractionPitfalls {
-    
+
     // Pitfall 1: Over-abstraction
     // Bad: Too generic, doesn't provide meaningful abstraction
     public interface Thing {
@@ -14,7 +14,7 @@ public class AbstractionPitfalls {
         Object getSomething();
         void setSomething(Object something);
     }
-    
+
     // Good: Specific and meaningful abstraction
     public interface UserRepository {
         User findById(Long id);
@@ -22,34 +22,34 @@ public class AbstractionPitfalls {
         List<User> findAll();
         void delete(Long id);
     }
-    
+
     // Pitfall 2: Abstract class with no abstract methods
     // Bad: Should be a concrete class if no abstract methods
     public abstract class UtilityClass {
         public void utilityMethod1() {
             // Implementation
         }
-        
+
         public void utilityMethod2() {
             // Implementation
         }
     }
-    
+
     // Good: Concrete class for utility methods
     public final class UtilityClass {
         private UtilityClass() {
             // Private constructor to prevent instantiation
         }
-        
+
         public static void utilityMethod1() {
             // Implementation
         }
-        
+
         public static void utilityMethod2() {
             // Implementation
         }
     }
-    
+
     // Pitfall 3: Interface bloat
     // Bad: Too many methods in single interface
     public interface GodObject {
@@ -65,34 +65,34 @@ public class AbstractionPitfalls {
         void manageResources();
         // ... 50 more methods
     }
-    
+
     // Good: Focused interfaces (Interface Segregation Principle)
     public interface PaymentProcessor {
         void processPayment();
     }
-    
+
     public interface EmailService {
         void sendEmail();
     }
-    
+
     public interface ReportGenerator {
         void generateReport();
     }
-    
+
     // Pitfall 4: Breaking abstraction with implementation details
     // Bad: Exposing implementation details in interface
     public interface DatabaseConnection {
         Connection getJdbcConnection();  // Exposes JDBC-specific detail
         Statement createStatement();     // Exposes implementation detail
     }
-    
+
     // Good: Abstract implementation details
     public interface DatabaseConnection {
         ResultSet executeQuery(String sql);
         int executeUpdate(String sql);
         void close();
     }
-    
+
     // Pitfall 5: Abstract class that forces unnecessary implementation
     // Bad: Abstract class with methods not needed by all subclasses
     public abstract class Animal {
@@ -100,25 +100,25 @@ public class AbstractionPitfalls {
         public abstract void swim();    // Not all animals swim
         public abstract void burrow();   // Not all animals burrow
     }
-    
+
     // Good: Use interfaces for optional capabilities
     public abstract class Animal {
         public abstract void makeSound();
         public abstract void move();
     }
-    
+
     public interface Flyable {
         void fly();
     }
-    
+
     public interface Swimmable {
         void swim();
     }
-    
+
     public interface Burrowable {
         void burrow();
     }
-    
+
     // Pitfall 6: Abstract class with constructor that does too much
     // Bad: Complex constructor in abstract class
     public abstract class BadAbstractClass {
@@ -131,15 +131,15 @@ public class AbstractionPitfalls {
             validateEnvironment();
         }
     }
-    
+
     // Good: Simple constructor or factory methods
     public abstract class GoodAbstractClass {
         protected String name;
-        
+
         public GoodAbstractClass(String name) {
             this.name = name;
         }
-        
+
         // Or use factory methods
         public static GoodAbstractClass create(String type, String name) {
             // Factory logic here

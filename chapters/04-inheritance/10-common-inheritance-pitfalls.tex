@@ -6,22 +6,22 @@ Be careful when modifying base classes as it can break subclasses.
 
 \begin{javacode}{Common Inheritance Pitfalls}
 public class InheritancePitfalls {
-    
+
     // Pitfall 1: Breaking encapsulation
     public class Parent {
         protected List<String> items = new ArrayList<>();
-        
+
         public void addItem(String item) {
             items.add(item);
         }
-        
+
         public void processItems() {
             for (String item : items) {
                 System.out.println("Processing: " + item);
             }
         }
     }
-    
+
     public class Child extends Parent {
         public void addItem(String item) {
             super.addItem(item);
@@ -29,14 +29,14 @@ public class InheritancePitfalls {
             items.add(item + " (modified)");  // Breaks parent's logic
         }
     }
-    
+
     // Pitfall 2: Inappropriate inheritance
     public class Stack extends ArrayList {
         // Stack IS NOT an ArrayList - should use composition
         public void push(Object item) {
             add(item);
         }
-        
+
         public Object pop() {
             if (isEmpty()) {
                 throw new EmptyStackException();
@@ -44,15 +44,15 @@ public class InheritancePitfalls {
             return remove(size() - 1);
         }
     }
-    
+
     // Better approach
     public class BetterStack {
         private List<Object> items = new ArrayList<>();
-        
+
         public void push(Object item) {
             items.add(item);
         }
-        
+
         public Object pop() {
             if (items.isEmpty()) {
                 throw new EmptyStackException();
@@ -60,7 +60,7 @@ public class InheritancePitfalls {
             return items.remove(items.size() - 1);
         }
     }
-    
+
     // Pitfall 3: Deep inheritance hierarchies
     public class A { /* ... */ }
     public class B extends A { /* ... */ }
@@ -69,7 +69,7 @@ public class InheritancePitfalls {
     public class E extends D { /* ... */ }
     public class F extends E { /* ... */ }
     // Too deep - hard to understand and maintain
-    
+
     // Pitfall 4: Ignoring superclass contracts
     public class CollectionParent {
         public void addAll(Collection<?> items) {
@@ -77,12 +77,12 @@ public class InheritancePitfalls {
                 add(item);
             }
         }
-        
+
         public void add(Object item) {
             // Implementation
         }
     }
-    
+
     public class CollectionChild extends CollectionParent {
         @Override
         public void add(Object item) {

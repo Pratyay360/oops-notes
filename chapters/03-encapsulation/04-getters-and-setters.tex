@@ -9,24 +9,24 @@ public class Student {
     private String name;
     private int age;
     private double gpa;
-    
+
     // Getter for name
     public String getName() {
         return name;
     }
-    
+
     // Setter for name
     public void setName(String name) {
         if (name != null && !name.trim().isEmpty()) {
             this.name = name.trim();
         }
     }
-    
+
     // Getter for age
     public int getAge() {
         return age;
     }
-    
+
     // Setter for age with validation
     public void setAge(int age) {
         if (age >= 0 && age <= 120) {
@@ -35,12 +35,12 @@ public class Student {
             throw new IllegalArgumentException("Invalid age: " + age);
         }
     }
-    
+
     // Getter for GPA
     public double getGpa() {
         return gpa;
     }
-    
+
     // Setter for GPA with validation
     public void setGpa(double gpa) {
         if (gpa >= 0.0 && gpa <= 4.0) {
@@ -49,12 +49,12 @@ public class Student {
             throw new IllegalArgumentException("GPA must be between 0.0 and 4.0");
         }
     }
-    
+
     // Read-only property (only getter)
     public String getStudentId() {
         return "STU" + System.currentTimeMillis();
     }
-    
+
     // Write-only property (only setter)
     public void setPassword(String password) {
         // Hash and store password (no getter for security)
@@ -73,42 +73,42 @@ public class Product {
     private double price;
     private int quantity;
     private List<String> tags;
-    
+
     // Defensive copying in getter
     public List<String> getTags() {
         return new ArrayList<>(tags);  // Return copy, not reference
     }
-    
+
     // Defensive copying in setter
     public void setTags(List<String> tags) {
         this.tags = new ArrayList<>(tags);  // Store copy, not reference
     }
-    
+
     // Computed property (getter without corresponding field)
     public double getTotalValue() {
         return price * quantity;
     }
-    
+
     // Fluent setters for method chaining
     public Product setName(String name) {
         this.name = name;
         return this;
     }
-    
+
     public Product setPrice(double price) {
         if (price > 0) {
             this.price = price;
         }
         return this;
     }
-    
+
     public Product setQuantity(int quantity) {
         if (quantity >= 0) {
             this.quantity = quantity;
         }
         return this;
     }
-    
+
     // Usage example
     public static void demonstrateFluentSetters() {
         Product product = new Product()
@@ -116,15 +116,15 @@ public class Product {
             .setPrice(999.99)
             .setQuantity(10);
     }
-    
+
     // Conditional getter
     public String getDisplayName() {
         return name != null && !name.isEmpty() ? name : "Unnamed Product";
     }
-    
+
     // Lazy initialization in getter
     private List<Review> reviews;
-    
+
     public List<Review> getReviews() {
         if (reviews == null) {
             reviews = new ArrayList<>();

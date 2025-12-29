@@ -18,16 +18,16 @@
 public class OOPBanking {
     public static void main(String[] args) {
         Bank bank = new Bank();
-        
+
         // Create accounts
         bank.createAccount("123", "Alice", 1000.0);
         bank.createAccount("456", "Bob", 2500.0);
         bank.createAccount("789", "Charlie", 500.0);
-        
+
         // Perform operations
         bank.deposit("123", 100.0);
         bank.withdraw("456", 50.0);
-        
+
         // Display all accounts
         bank.displayAllAccounts();
     }
@@ -35,30 +35,30 @@ public class OOPBanking {
 
 class Bank {
     private Map<String, BankAccount> accounts;
-    
+
     public Bank() {
         this.accounts = new HashMap<>();
     }
-    
+
     public void createAccount(String accountNumber, String holderName, double initialBalance) {
         BankAccount account = new BankAccount(accountNumber, holderName, initialBalance);
         accounts.put(accountNumber, account);
     }
-    
+
     public void deposit(String accountNumber, double amount) {
         BankAccount account = accounts.get(accountNumber);
         if (account != null) {
             account.deposit(amount);
         }
     }
-    
+
     public void withdraw(String accountNumber, double amount) {
         BankAccount account = accounts.get(accountNumber);
         if (account != null) {
             account.withdraw(amount);
         }
     }
-    
+
     public void displayAllAccounts() {
         for (BankAccount account : accounts.values()) {
             System.out.println(account);
@@ -70,25 +70,25 @@ class BankAccount {
     private String accountNumber;
     private String holderName;
     private double balance;
-    
+
     public BankAccount(String accountNumber, String holderName, double initialBalance) {
         this.accountNumber = accountNumber;
         this.holderName = holderName;
         this.balance = initialBalance;
     }
-    
+
     public void deposit(double amount) {
         if (amount > 0) {
             balance += amount;
         }
     }
-    
+
     public void withdraw(double amount) {
         if (amount > 0 && amount <= balance) {
             balance -= amount;
         }
     }
-    
+
     @Override
     public String toString() {
         return String.format("Account %s (%s): $%.2f", accountNumber, holderName, balance);
@@ -108,44 +108,44 @@ public class Student {
     private String name;
     private double gpa;
     private List<String> courses;
-    
+
     public Student(String studentId, String name, double gpa) {
         this.studentId = studentId;
         this.name = name;
         this.gpa = gpa;
         this.courses = new ArrayList<>();
     }
-    
+
     // Getters
     public String getStudentId() { return studentId; }
     public String getName() { return name; }
     public double getGpa() { return gpa; }
     public List<String> getCourses() { return new ArrayList<>(courses); }
-    
+
     // Setters with validation
     public void setName(String name) {
         if (name != null && !name.trim().isEmpty()) {
             this.name = name;
         }
     }
-    
+
     public void setGpa(double gpa) {
         if (gpa >= 0.0 && gpa <= 4.0) {
             this.gpa = gpa;
         }
     }
-    
+
     // Course management
     public void addCourse(String course) {
         if (course != null && !course.trim().isEmpty() && !courses.contains(course)) {
             courses.add(course);
         }
     }
-    
+
     public void removeCourse(String course) {
         courses.remove(course);
     }
-    
+
     // GPA calculation
     public void calculateGpa(List<Double> grades) {
         if (grades != null && !grades.isEmpty()) {
@@ -156,7 +156,7 @@ public class Student {
             this.gpa = sum / grades.size();
         }
     }
-    
+
     // Display information
     public void displayInfo() {
         System.out.println("Student ID: " + studentId);
@@ -164,10 +164,10 @@ public class Student {
         System.out.println("GPA: " + String.format("%.2f", gpa));
         System.out.println("Courses: " + courses);
     }
-    
+
     @Override
     public String toString() {
-        return String.format("Student{ID='%s', Name='%s', GPA=%.2f, Courses=%d}", 
+        return String.format("Student{ID='%s', Name='%s', GPA=%.2f, Courses=%d}",
                            studentId, name, gpa, courses.size());
     }
 }
@@ -183,62 +183,62 @@ public class BankAccount {
     private String accountHolder;
     private double balance;
     private List<String> transactionHistory;
-    
+
     public BankAccount(String accountNumber, String accountHolder, double initialBalance) {
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
         this.balance = initialBalance;
         this.transactionHistory = new ArrayList<>();
-        
+
         if (initialBalance > 0) {
             transactionHistory.add(String.format("Initial deposit: $%.2f", initialBalance));
         }
     }
-    
+
     // Getters
     public String getAccountNumber() { return accountNumber; }
     public String getAccountHolder() { return accountHolder; }
     public double getBalance() { return balance; }
     public List<String> getTransactionHistory() { return new ArrayList<>(transactionHistory); }
-    
+
     // Deposit method
     public boolean deposit(double amount) {
         if (amount <= 0) {
             return false;
         }
-        
+
         balance += amount;
         transactionHistory.add(String.format("Deposit: $%.2f", amount));
         return true;
     }
-    
+
     // Withdrawal method
     public boolean withdraw(double amount) {
         if (amount <= 0 || amount > balance) {
             return false;
         }
-        
+
         balance -= amount;
         transactionHistory.add(String.format("Withdrawal: $%.2f", amount));
         return true;
     }
-    
+
     // Transfer method
     public boolean transfer(BankAccount targetAccount, double amount) {
         if (targetAccount == null || amount <= 0 || amount > balance) {
             return false;
         }
-        
+
         if (this.withdraw(amount)) {
             targetAccount.deposit(amount);
-            transactionHistory.add(String.format("Transfer to %s: $%.2f", 
+            transactionHistory.add(String.format("Transfer to %s: $%.2f",
                                               targetAccount.accountNumber, amount));
             return true;
         }
-        
+
         return false;
     }
-    
+
     // Account statement
     public void displayAccountStatement() {
         System.out.println("=== Account Statement ===");
@@ -246,17 +246,17 @@ public class BankAccount {
         System.out.println("Account Holder: " + accountHolder);
         System.out.println("Current Balance: $" + String.format("%.2f", balance));
         System.out.println("\nTransaction History:");
-        
+
         for (String transaction : transactionHistory) {
             System.out.println("  " + transaction);
         }
-        
+
         System.out.println("=========================");
     }
-    
+
     @Override
     public String toString() {
-        return String.format("BankAccount{Number='%s', Holder='%s', Balance=$%.2f}", 
+        return String.format("BankAccount{Number='%s', Holder='%s', Balance=$%.2f}",
                            accountNumber, accountHolder, balance);
     }
 }
@@ -272,40 +272,40 @@ import java.util.*;
 public class GoodEncapsulation {
     private final List<String> items;
     private double price;
-    
+
     public GoodEncapsulation() {
         this.items = new ArrayList<>();
         this.price = 0.0;
     }
-    
+
     public void addItem(String item) {
         if (item != null && !item.trim().isEmpty()) {
             items.add(item);
             price += 10.0;
         }
     }
-    
+
     public void removeItem(String item) {
         if (items.remove(item)) {
             price = Math.max(0, price - 10.0);
         }
     }
-    
+
     // Return copy to prevent external modification
     public List<String> getItems() {
         return new ArrayList<>(items);
     }
-    
+
     // Provide read-only access to price
     public double getPrice() {
         return price;
     }
-    
+
     // Provide item count instead of exposing list size
     public int getItemCount() {
         return items.size();
     }
-    
+
     // Provide safe iteration
     public void displayItems() {
         System.out.println("Items:");
@@ -323,122 +323,122 @@ public final class ImmutableDate {
     private final int day;
     private final int month;
     private final int year;
-    
+
     // Constants for validation
     private static final int[] DAYS_IN_MONTH = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    
+
     public ImmutableDate(int day, int month, int year) {
         validateDate(day, month, year);
         this.day = day;
         this.month = month;
         this.year = year;
     }
-    
+
     private void validateDate(int day, int month, int year) {
         if (year < 1) {
             throw new IllegalArgumentException("Year must be positive");
         }
-        
+
         if (month < 1 || month > 12) {
             throw new IllegalArgumentException("Month must be between 1 and 12");
         }
-        
+
         int maxDays = getMaxDaysInMonth(month, year);
         if (day < 1 || day > maxDays) {
             throw new IllegalArgumentException("Day must be between 1 and " + maxDays);
         }
     }
-    
+
     private int getMaxDaysInMonth(int month, int year) {
         if (month == 2 && isLeapYear(year)) {
             return 29;
         }
         return DAYS_IN_MONTH[month - 1];
     }
-    
+
     private boolean isLeapYear(int year) {
         return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
     }
-    
+
     // Getters (no setters for immutability)
     public int getDay() { return day; }
     public int getMonth() { return month; }
     public int getYear() { return year; }
-    
+
     // Date arithmetic methods return new instances
     public ImmutableDate addDays(int days) {
         int newDay = day + days;
         int newMonth = month;
         int newYear = year;
-        
+
         while (newDay > getMaxDaysInMonth(newMonth, newYear)) {
             newDay -= getMaxDaysInMonth(newMonth, newYear);
             newMonth++;
-            
+
             if (newMonth > 12) {
                 newMonth = 1;
                 newYear++;
             }
         }
-        
+
         while (newDay < 1) {
             newMonth--;
-            
+
             if (newMonth < 1) {
                 newMonth = 12;
                 newYear--;
             }
-            
+
             newDay += getMaxDaysInMonth(newMonth, newYear);
         }
-        
+
         return new ImmutableDate(newDay, newMonth, newYear);
     }
-    
+
     public ImmutableDate addMonths(int months) {
         int newMonth = month + months;
         int newYear = year + (newMonth - 1) / 12;
         newMonth = ((newMonth - 1) % 12) + 1;
-        
+
         // Adjust day if it exceeds the new month's max days
         int maxDays = getMaxDaysInMonth(newMonth, newYear);
         int newDay = Math.min(day, maxDays);
-        
+
         return new ImmutableDate(newDay, newMonth, newYear);
     }
-    
+
     public ImmutableDate addYears(int years) {
         int newYear = year + years;
         int newDay = day;
-        
+
         // Handle February 29 on non-leap years
         if (month == 2 && day == 29 && !isLeapYear(newYear)) {
             newDay = 28;
         }
-        
+
         return new ImmutableDate(newDay, month, newYear);
     }
-    
+
     // Comparison methods
     public boolean isBefore(ImmutableDate other) {
         if (year != other.year) return year < other.year;
         if (month != other.month) return month < other.month;
         return day < other.day;
     }
-    
+
     public boolean isAfter(ImmutableDate other) {
         return other.isBefore(this);
     }
-    
+
     public boolean isEqual(ImmutableDate other) {
         return day == other.day && month == other.month && year == other.year;
     }
-    
+
     @Override
     public String toString() {
         return String.format("%04d-%02d-%02d", year, month, day);
     }
-    
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -446,7 +446,7 @@ public final class ImmutableDate {
         ImmutableDate other = (ImmutableDate) obj;
         return day == other.day && month == other.month && year == other.year;
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hash(day, month, year);
@@ -464,34 +464,34 @@ public abstract class Vehicle {
     protected String model;
     protected int year;
     protected double speed;
-    
+
     public Vehicle(String make, String model, int year) {
         this.make = make;
         this.model = model;
         this.year = year;
         this.speed = 0.0;
     }
-    
+
     // Abstract methods
     public abstract void accelerate(double amount);
     public abstract void brake(double amount);
     public abstract String getVehicleType();
-    
+
     // Concrete methods
     public void start() {
         System.out.println(getVehicleType() + " starting...");
     }
-    
+
     public void stop() {
         speed = 0.0;
         System.out.println(getVehicleType() + " stopped.");
     }
-    
+
     public void displayInfo() {
-        System.out.println(String.format("%s %s %d (Speed: %.1f km/h)", 
+        System.out.println(String.format("%s %s %d (Speed: %.1f km/h)",
                                       make, model, year, speed));
     }
-    
+
     // Getters
     public String getMake() { return make; }
     public String getModel() { return model; }
@@ -502,35 +502,35 @@ public abstract class Vehicle {
 class Car extends Vehicle {
     private int numberOfDoors;
     private String fuelType;
-    
+
     public Car(String make, String model, int year, int numberOfDoors, String fuelType) {
         super(make, model, year);
         this.numberOfDoors = numberOfDoors;
         this.fuelType = fuelType;
     }
-    
+
     @Override
     public void accelerate(double amount) {
         speed += amount;
         if (speed > 200) speed = 200; // Speed limit
         System.out.println("Car accelerating to " + speed + " km/h");
     }
-    
+
     @Override
     public void brake(double amount) {
         speed = Math.max(0, speed - amount);
         System.out.println("Car braking to " + speed + " km/h");
     }
-    
+
     @Override
     public String getVehicleType() {
         return "Car";
     }
-    
+
     public void openTrunk() {
         System.out.println("Car trunk opened");
     }
-    
+
     @Override
     public void displayInfo() {
         super.displayInfo();
@@ -541,31 +541,31 @@ class Car extends Vehicle {
 class Motorcycle extends Vehicle {
     private boolean hasSidecar;
     private String engineType;
-    
+
     public Motorcycle(String make, String model, int year, boolean hasSidecar, String engineType) {
         super(make, model, year);
         this.hasSidecar = hasSidecar;
         this.engineType = engineType;
     }
-    
+
     @Override
     public void accelerate(double amount) {
         speed += amount * 1.2; // Motorcycles accelerate faster
         if (speed > 250) speed = 250;
         System.out.println("Motorcycle accelerating to " + speed + " km/h");
     }
-    
+
     @Override
     public void brake(double amount) {
         speed = Math.max(0, speed - amount * 1.1); // Better braking
         System.out.println("Motorcycle braking to " + speed + " km/h");
     }
-    
+
     @Override
     public String getVehicleType() {
         return "Motorcycle";
     }
-    
+
     public void doWheelie() {
         if (speed > 20 && speed < 100) {
             System.out.println("Motorcycle doing a wheelie!");
@@ -573,7 +573,7 @@ class Motorcycle extends Vehicle {
             System.out.println("Cannot do wheelie at current speed");
         }
     }
-    
+
     @Override
     public void displayInfo() {
         super.displayInfo();
@@ -584,31 +584,31 @@ class Motorcycle extends Vehicle {
 class Truck extends Vehicle {
     private double cargoCapacity;
     private int numberOfAxles;
-    
+
     public Truck(String make, String model, int year, double cargoCapacity, int numberOfAxles) {
         super(make, model, year);
         this.cargoCapacity = cargoCapacity;
         this.numberOfAxles = numberOfAxles;
     }
-    
+
     @Override
     public void accelerate(double amount) {
         speed += amount * 0.8; // Trucks accelerate slower
         if (speed > 120) speed = 120;
         System.out.println("Truck accelerating to " + speed + " km/h");
     }
-    
+
     @Override
     public void brake(double amount) {
         speed = Math.max(0, speed - amount * 0.9); // Slower braking
         System.out.println("Truck braking to " + speed + " km/h");
     }
-    
+
     @Override
     public String getVehicleType() {
         return "Truck";
     }
-    
+
     public void loadCargo(double weight) {
         if (weight <= cargoCapacity) {
             System.out.println("Loading " + weight + " tons of cargo");
@@ -616,7 +616,7 @@ class Truck extends Vehicle {
             System.out.println("Cannot load " + weight + " tons. Capacity is " + cargoCapacity + " tons");
         }
     }
-    
+
     @Override
     public void displayInfo() {
         super.displayInfo();
@@ -638,26 +638,26 @@ public interface Shape {
 
 class Circle implements Shape {
     private double radius;
-    
+
     public Circle(double radius) {
         this.radius = radius;
     }
-    
+
     @Override
     public double getArea() {
         return Math.PI * radius * radius;
     }
-    
+
     @Override
     public double getPerimeter() {
         return 2 * Math.PI * radius;
     }
-    
+
     @Override
     public String getName() {
         return "Circle";
     }
-    
+
     public double getRadius() {
         return radius;
     }
@@ -666,51 +666,51 @@ class Circle implements Shape {
 class Rectangle implements Shape {
     private double width;
     private double height;
-    
+
     public Rectangle(double width, double height) {
         this.width = width;
         this.height = height;
     }
-    
+
     @Override
     public double getArea() {
         return width * height;
     }
-    
+
     @Override
     public double getPerimeter() {
         return 2 * (width + height);
     }
-    
+
     @Override
     public String getName() {
         return "Rectangle";
     }
-    
+
     public double getWidth() { return width; }
     public double getHeight() { return height; }
 }
 
 class Triangle implements Shape {
     private double side1, side2, side3;
-    
+
     public Triangle(double side1, double side2, double side3) {
         this.side1 = side1;
         this.side2 = side2;
         this.side3 = side3;
     }
-    
+
     @Override
     public double getArea() {
         double s = (side1 + side2 + side3) / 2;
         return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
     }
-    
+
     @Override
     public double getPerimeter() {
         return side1 + side2 + side3;
     }
-    
+
     @Override
     public String getName() {
         return "Triangle";
@@ -726,7 +726,7 @@ class ShapeProcessor {
         }
         return total;
     }
-    
+
     public static double calculateTotalPerimeter(List<Shape> shapes) {
         double total = 0.0;
         for (Shape shape : shapes) {
@@ -734,10 +734,10 @@ class ShapeProcessor {
         }
         return total;
     }
-    
+
     public static Shape findLargestShapeByArea(List<Shape> shapes) {
         if (shapes.isEmpty()) return null;
-        
+
         Shape largest = shapes.get(0);
         for (int i = 1; i < shapes.size(); i++) {
             if (shapes.get(i).getArea() > largest.getArea()) {
@@ -746,21 +746,21 @@ class ShapeProcessor {
         }
         return largest;
     }
-    
+
     public static void displayAllShapes(List<Shape> shapes) {
         System.out.println("Shape Information:");
         for (Shape shape : shapes) {
-            System.out.println(String.format("%s: Area=%.2f, Perimeter=%.2f", 
+            System.out.println(String.format("%s: Area=%.2f, Perimeter=%.2f",
                                           shape.getName(), shape.getArea(), shape.getPerimeter()));
         }
     }
-    
+
     // Demonstrate runtime polymorphism
     public static void processShape(Shape shape) {
         System.out.println("Processing " + shape.getName());
         System.out.println("  Area: " + String.format("%.2f", shape.getArea()));
         System.out.println("  Perimeter: " + String.format("%.2f", shape.getPerimeter()));
-        
+
         // Type-specific processing
         if (shape instanceof Circle) {
             Circle circle = (Circle) shape;
@@ -794,13 +794,13 @@ public abstract class AbstractDatabaseConnection implements DatabaseConnection {
     protected String username;
     protected boolean connected;
     protected long connectionTime;
-    
+
     @Override
     public void connect(String url, String username, String password) {
         this.url = url;
         this.username = username;
         this.connectionTime = System.currentTimeMillis();
-        
+
         // Common connection logic
         try {
             performConnection(url, username, password);
@@ -811,7 +811,7 @@ public abstract class AbstractDatabaseConnection implements DatabaseConnection {
             System.err.println("Connection failed: " + e.getMessage());
         }
     }
-    
+
     @Override
     public void disconnect() {
         if (connected) {
@@ -824,23 +824,23 @@ public abstract class AbstractDatabaseConnection implements DatabaseConnection {
             }
         }
     }
-    
+
     @Override
     public boolean isConnected() {
         return connected;
     }
-    
+
     @Override
     public String getDatabaseInfo() {
-        return String.format("URL: %s, User: %s, Connected: %s, Duration: %d ms", 
-                           url, username, connected, 
+        return String.format("URL: %s, User: %s, Connected: %s, Duration: %d ms",
+                           url, username, connected,
                            System.currentTimeMillis() - connectionTime);
     }
-    
+
     // Abstract methods to be implemented by concrete classes
     protected abstract void performConnection(String url, String username, String password);
     protected abstract void performDisconnection();
-    
+
     // Common validation
     protected void validateConnectionParameters(String url, String username, String password) {
         if (url == null || url.trim().isEmpty()) {
@@ -858,44 +858,44 @@ public abstract class AbstractDatabaseConnection implements DatabaseConnection {
 // Concrete implementation for MySQL
 public class MySQLConnection extends AbstractDatabaseConnection {
     private String databaseName;
-    
+
     public MySQLConnection(String databaseName) {
         this.databaseName = databaseName;
     }
-    
+
     @Override
     protected void performConnection(String url, String username, String password) {
         validateConnectionParameters(url, username, password);
-        
+
         // MySQL-specific connection logic
         System.out.println("Establishing MySQL connection to " + databaseName);
         // Actual JDBC connection code would go here
     }
-    
+
     @Override
     protected void performDisconnection() {
         // MySQL-specific disconnection logic
         System.out.println("Closing MySQL connection");
         // Actual JDBC disconnection code would go here
     }
-    
+
     @Override
     public ResultSet executeQuery(String sql) {
         if (!connected) {
             throw new IllegalStateException("Not connected to database");
         }
-        
+
         System.out.println("Executing MySQL query: " + sql);
         // Actual query execution would go here
         return null; // Placeholder
     }
-    
+
     @Override
     public int executeUpdate(String sql) {
         if (!connected) {
             throw new IllegalStateException("Not connected to database");
         }
-        
+
         System.out.println("Executing MySQL update: " + sql);
         // Actual update execution would go here
         return 0; // Placeholder
@@ -905,44 +905,44 @@ public class MySQLConnection extends AbstractDatabaseConnection {
 // Concrete implementation for PostgreSQL
 public class PostgreSQLConnection extends AbstractDatabaseConnection {
     private int port;
-    
+
     public PostgreSQLConnection(int port) {
         this.port = port;
     }
-    
+
     @Override
     protected void performConnection(String url, String username, String password) {
         validateConnectionParameters(url, username, password);
-        
+
         // PostgreSQL-specific connection logic
         System.out.println("Establishing PostgreSQL connection on port " + port);
         // Actual JDBC connection code would go here
     }
-    
+
     @Override
     protected void performDisconnection() {
         // PostgreSQL-specific disconnection logic
         System.out.println("Closing PostgreSQL connection");
         // Actual JDBC disconnection code would go here
     }
-    
+
     @Override
     public ResultSet executeQuery(String sql) {
         if (!connected) {
             throw new IllegalStateException("Not connected to database");
         }
-        
+
         System.out.println("Executing PostgreSQL query: " + sql);
         // Actual query execution would go here
         return null; // Placeholder
     }
-    
+
     @Override
     public int executeUpdate(String sql) {
         if (!connected) {
             throw new IllegalStateException("Not connected to database");
         }
-        
+
         System.out.println("Executing PostgreSQL update: " + sql);
         // Actual update execution would go here
         return 0; // Placeholder
@@ -1019,7 +1019,7 @@ public class OrderDatabaseService implements DatabaseService {
         System.out.println("Saving order to database: " + order.getId());
         // Actual database save logic
     }
-    
+
     @Override
     public Order findById(String orderId) {
         System.out.println("Finding order by ID: " + orderId);
@@ -1035,13 +1035,13 @@ public class Order {
     private String id;
     private String type;
     private double amount;
-    
+
     public Order(String id, String type, double amount) {
         this.id = id;
         this.type = type;
         this.amount = amount;
     }
-    
+
     // Getters
     public String getId() { return id; }
     public String getType() { return type; }
@@ -1053,7 +1053,7 @@ public class OrderService {
     private final Map<String, OrderProcessor> processors;
     private final NotificationService notificationService;
     private final DatabaseService databaseService;
-    
+
     // Dependency injection via constructor
     public OrderService(Map<String, OrderProcessor> processors,
                       NotificationService notificationService,
@@ -1062,20 +1062,20 @@ public class OrderService {
         this.notificationService = notificationService;
         this.databaseService = databaseService;
     }
-    
+
     public void processOrder(Order order) {
         // Open/Closed: Easy to extend with new order types
         OrderProcessor processor = processors.get(order.getType());
         if (processor == null) {
             throw new IllegalArgumentException("Unknown order type: " + order.getType());
         }
-        
+
         // Process the order
         processor.process(order);
-        
+
         // Send notification
         notificationService.sendNotification("Order " + order.getId() + " processed");
-        
+
         // Save to database
         databaseService.save(order);
     }
@@ -1101,15 +1101,15 @@ public class GoodOrderSystem {
         Map<String, OrderProcessor> processors = OrderProcessorFactory.createProcessors();
         NotificationService notificationService = new EmailNotificationService();
         DatabaseService databaseService = new OrderDatabaseService();
-        
+
         // Create service with dependencies
         OrderService orderService = new OrderService(processors, notificationService, databaseService);
-        
+
         // Process orders
         Order onlineOrder = new Order("ORD001", "online", 100.0);
         Order phoneOrder = new Order("ORD002", "phone", 50.0);
         Order inStoreOrder = new Order("ORD003", "instore", 75.0);
-        
+
         orderService.processOrder(onlineOrder);
         orderService.processOrder(phoneOrder);
         orderService.processOrder(inStoreOrder);
@@ -1126,13 +1126,13 @@ public class GoodOrderSystem {
 public class ConfigurationManager {
     private static volatile ConfigurationManager instance;
     private final Map<String, String> properties;
-    
+
     // Private constructor to prevent instantiation
     private ConfigurationManager() {
         properties = new HashMap<>();
         loadDefaultProperties();
     }
-    
+
     // Double-checked locking for thread safety
     public static ConfigurationManager getInstance() {
         if (instance == null) {
@@ -1144,22 +1144,22 @@ public class ConfigurationManager {
         }
         return instance;
     }
-    
+
     private void loadDefaultProperties() {
         properties.put("app.name", "MyApplication");
         properties.put("app.version", "1.0.0");
         properties.put("database.url", "jdbc:mysql://localhost:3306/mydb");
         properties.put("cache.size", "100");
     }
-    
+
     public String getProperty(String key) {
         return properties.get(key);
     }
-    
+
     public void setProperty(String key, String value) {
         properties.put(key, value);
     }
-    
+
     public Map<String, String> getAllProperties() {
         return new HashMap<>(properties);
     }
@@ -1170,12 +1170,12 @@ public class Logger {
     private static volatile Logger instance;
     private final List<String> logMessages;
     private final int maxMessages;
-    
+
     private Logger() {
         this.logMessages = new ArrayList<>();
         this.maxMessages = 1000; // Limit memory usage
     }
-    
+
     public static Logger getInstance() {
         if (instance == null) {
             synchronized (Logger.class) {
@@ -1186,33 +1186,33 @@ public class Logger {
         }
         return instance;
     }
-    
+
     public void log(String level, String message) {
         String timestamp = java.time.LocalDateTime.now().toString();
         String logEntry = String.format("[%s] %s: %s", timestamp, level, message);
-        
+
         synchronized (logMessages) {
             if (logMessages.size() >= maxMessages) {
                 logMessages.remove(0); // Remove oldest message
             }
             logMessages.add(logEntry);
         }
-        
+
         System.out.println(logEntry);
     }
-    
+
     public void info(String message) {
         log("INFO", message);
     }
-    
+
     public void warn(String message) {
         log("WARN", message);
     }
-    
+
     public void error(String message) {
         log("ERROR", message);
     }
-    
+
     public List<String> getRecentMessages(int count) {
         synchronized (logMessages) {
             int size = logMessages.size();
@@ -1229,7 +1229,7 @@ public class ConnectionPoolManager {
     private final Set<DatabaseConnection> usedConnections;
     private final int maxPoolSize;
     private final String databaseUrl;
-    
+
     private ConnectionPoolManager() {
         this.maxPoolSize = 10;
         this.databaseUrl = "jdbc:mysql://localhost:3306/mydb";
@@ -1237,7 +1237,7 @@ public class ConnectionPoolManager {
         this.usedConnections = new HashSet<>();
         initializePool();
     }
-    
+
     public static ConnectionPoolManager getInstance() {
         if (instance == null) {
             synchronized (ConnectionPoolManager.class) {
@@ -1248,18 +1248,18 @@ public class ConnectionPoolManager {
         }
         return instance;
     }
-    
+
     private void initializePool() {
         for (int i = 0; i < maxPoolSize / 2; i++) {
             availableConnections.offer(createNewConnection());
         }
     }
-    
+
     private DatabaseConnection createNewConnection() {
         // Create actual database connection
         return new DatabaseConnection(databaseUrl);
     }
-    
+
     public synchronized DatabaseConnection getConnection() throws InterruptedException {
         if (availableConnections.isEmpty()) {
             if (usedConnections.size() < maxPoolSize) {
@@ -1269,12 +1269,12 @@ public class ConnectionPoolManager {
                 wait(); // Wait for a connection to be released
             }
         }
-        
+
         DatabaseConnection connection = availableConnections.poll();
         usedConnections.add(connection);
         return connection;
     }
-    
+
     public synchronized void releaseConnection(DatabaseConnection connection) {
         if (connection != null && usedConnections.contains(connection)) {
             usedConnections.remove(connection);
@@ -1282,11 +1282,11 @@ public class ConnectionPoolManager {
             notify(); // Notify waiting threads
         }
     }
-    
+
     public synchronized int getAvailableConnectionsCount() {
         return availableConnections.size();
     }
-    
+
     public synchronized int getUsedConnectionsCount() {
         return usedConnections.size();
     }
@@ -1296,16 +1296,16 @@ public class ConnectionPoolManager {
 class DatabaseConnection {
     private String url;
     private boolean connected;
-    
+
     public DatabaseConnection(String url) {
         this.url = url;
         this.connected = true;
     }
-    
+
     public void close() {
         this.connected = false;
     }
-    
+
     public boolean isConnected() {
         return connected;
     }
@@ -1321,39 +1321,39 @@ class DatabaseConnection {
 public class InsufficientFundsException extends Exception {
     private final double requestedAmount;
     private final double availableBalance;
-    
+
     public InsufficientFundsException(double requestedAmount, double availableBalance) {
-        super(String.format("Insufficient funds: requested $%.2f, available $%.2f", 
+        super(String.format("Insufficient funds: requested $%.2f, available $%.2f",
                           requestedAmount, availableBalance));
         this.requestedAmount = requestedAmount;
         this.availableBalance = availableBalance;
     }
-    
+
     public double getRequestedAmount() { return requestedAmount; }
     public double getAvailableBalance() { return availableBalance; }
 }
 
 public class AccountNotFoundException extends Exception {
     private final String accountNumber;
-    
+
     public AccountNotFoundException(String accountNumber) {
         super("Account not found: " + accountNumber);
         this.accountNumber = accountNumber;
     }
-    
+
     public String getAccountNumber() { return accountNumber; }
 }
 
 public class InvalidTransactionException extends Exception {
     private final String transactionType;
     private final String reason;
-    
+
     public InvalidTransactionException(String transactionType, String reason) {
         super(String.format("Invalid %s transaction: %s", transactionType, reason));
         this.transactionType = transactionType;
         this.reason = reason;
     }
-    
+
     public String getTransactionType() { return transactionType; }
     public String getReason() { return reason; }
 }
@@ -1362,75 +1362,75 @@ public class InvalidTransactionException extends Exception {
 public class RobustBank {
     private final Map<String, BankAccount> accounts;
     private final Logger logger;
-    
+
     public RobustBank() {
         this.accounts = new HashMap<>();
         this.logger = Logger.getInstance();
     }
-    
-    public void createAccount(String accountNumber, String holderName, double initialBalance) 
+
+    public void createAccount(String accountNumber, String holderName, double initialBalance)
             throws InvalidTransactionException {
-        
+
         validateAccountNumber(accountNumber);
         validateHolderName(holderName);
         validateInitialBalance(initialBalance);
-        
+
         if (accounts.containsKey(accountNumber)) {
             throw new InvalidTransactionException("CREATE", "Account already exists");
         }
-        
+
         BankAccount account = new BankAccount(accountNumber, holderName, initialBalance);
         accounts.put(accountNumber, account);
-        
+
         logger.info("Created account " + accountNumber + " for " + holderName);
     }
-    
-    public void deposit(String accountNumber, double amount) 
+
+    public void deposit(String accountNumber, double amount)
             throws AccountNotFoundException, InvalidTransactionException {
-        
+
         validateAmount(amount);
-        
+
         BankAccount account = findAccount(accountNumber);
         account.deposit(amount);
-        
+
         logger.info(String.format("Deposited $%.2f to account %s", amount, accountNumber));
     }
-    
-    public void withdraw(String accountNumber, double amount) 
+
+    public void withdraw(String accountNumber, double amount)
             throws AccountNotFoundException, InsufficientFundsException, InvalidTransactionException {
-        
+
         validateAmount(amount);
-        
+
         BankAccount account = findAccount(accountNumber);
-        
+
         if (amount > account.getBalance()) {
             throw new InsufficientFundsException(amount, account.getBalance());
         }
-        
+
         account.withdraw(amount);
-        
+
         logger.info
         logger.info(String.format("Withdrew $%.2f from account %s", amount, accountNumber));
     }
-    
-    public void transfer(String fromAccount, String toAccount, double amount) 
+
+    public void transfer(String fromAccount, String toAccount, double amount)
             throws AccountNotFoundException, InsufficientFundsException, InvalidTransactionException {
-        
+
         validateAmount(amount);
-        
+
         BankAccount source = findAccount(fromAccount);
         BankAccount target = findAccount(toAccount);
-        
+
         if (amount > source.getBalance()) {
             throw new InsufficientFundsException(amount, source.getBalance());
         }
-        
+
         source.withdraw(amount);
         target.deposit(amount);
-        
+
         logger.info(String.format("Transferred $%.2f from %s to %s", amount, fromAccount, toAccount));
     }
-    
+
     private BankAccount findAccount(String accountNumber) throws AccountNotFoundException {
         BankAccount account = accounts.get(accountNumber);
         if (account == null) {
@@ -1438,25 +1438,25 @@ public class RobustBank {
         }
         return account;
     }
-    
+
     private void validateAccountNumber(String accountNumber) throws InvalidTransactionException {
         if (accountNumber == null || accountNumber.trim().isEmpty()) {
             throw new InvalidTransactionException("CREATE", "Account number cannot be null or empty");
         }
     }
-    
+
     private void validateHolderName(String holderName) throws InvalidTransactionException {
         if (holderName == null || holderName.trim().isEmpty()) {
             throw new InvalidTransactionException("CREATE", "Holder name cannot be null or empty");
         }
     }
-    
+
     private void validateInitialBalance(double initialBalance) throws InvalidTransactionException {
         if (initialBalance < 0) {
             throw new InvalidTransactionException("CREATE", "Initial balance cannot be negative");
         }
     }
-    
+
     private void validateAmount(double amount) throws InvalidTransactionException {
         if (amount <= 0) {
             throw new InvalidTransactionException("TRANSACTION", "Amount must be positive");
@@ -1469,21 +1469,21 @@ class BankAccount {
     private String accountNumber;
     private String holderName;
     private double balance;
-    
+
     public BankAccount(String accountNumber, String holderName, double initialBalance) {
         this.accountNumber = accountNumber;
         this.holderName = holderName;
         this.balance = initialBalance;
     }
-    
+
     public void deposit(double amount) {
         balance += amount;
     }
-    
+
     public void withdraw(double amount) {
         balance -= amount;
     }
-    
+
     public String getAccountNumber() { return accountNumber; }
     public String getHolderName() { return holderName; }
     public double getBalance() { return balance; }
@@ -1498,61 +1498,61 @@ class BankAccount {
 import java.util.*;
 
 public class CollectionSelection {
-    
+
     // 1. Store unique student IDs with fast lookup
     // Solution: HashSet - provides O(1) lookup and ensures uniqueness
     public Set<String> createStudentIdSet() {
         return new HashSet<>();
     }
-    
+
     // 2. Maintain insertion order of tasks with duplicates allowed
     // Solution: ArrayList - maintains insertion order, allows duplicates
     public List<String> createTaskList() {
         return new ArrayList<>();
     }
-    
+
     // 3. Store key-value pairs of employee information
     // Solution: HashMap - efficient key-value storage
     public Map<String, Employee> createEmployeeMap() {
         return new HashMap<>();
     }
-    
+
     // 4. Implement a stack for undo operations
     // Solution: ArrayDeque - efficient stack operations
     public Deque<String> createUndoStack() {
         return new ArrayDeque<>();
     }
-    
+
     // 5. Store sorted list of scores with fast insertion
     // Solution: TreeSet - maintains sorted order with O(log n) insertion
     public SortedSet<Integer> createScoreSet() {
         return new TreeSet<>();
     }
-    
+
     // Demonstration of usage
     public static void demonstrateCollectionUsage() {
         CollectionSelection demo = new CollectionSelection();
-        
+
         // Student IDs
         Set<String> studentIds = demo.createStudentIdSet();
         studentIds.add("S001");
         studentIds.add("S002");
         studentIds.add("S001"); // Duplicate - ignored
         System.out.println("Student IDs: " + studentIds);
-        
+
         // Tasks
         List<String> tasks = demo.createTaskList();
         tasks.add("Task 1");
         tasks.add("Task 2");
         tasks.add("Task 1"); // Duplicate - allowed
         System.out.println("Tasks: " + tasks);
-        
+
         // Employees
         Map<String, Employee> employees = demo.createEmployeeMap();
         employees.put("E001", new Employee("Alice", "Engineering"));
         employees.put("E002", new Employee("Bob", "Marketing"));
         System.out.println("Employees: " + employees);
-        
+
         // Undo stack
         Deque<String> undoStack = demo.createUndoStack();
         undoStack.push("Action 1");
@@ -1560,7 +1560,7 @@ public class CollectionSelection {
         undoStack.push("Action 3");
         System.out.println("Undo stack: " + undoStack);
         System.out.println("Undo: " + undoStack.pop());
-        
+
         // Scores
         SortedSet<Integer> scores = demo.createScoreSet();
         scores.add(85);
@@ -1574,12 +1574,12 @@ public class CollectionSelection {
 class Employee {
     private String name;
     private String department;
-    
+
     public Employee(String name, String department) {
         this.name = name;
         this.department = department;
     }
-    
+
     @Override
     public String toString() {
         return String.format("%s (%s)", name, department);
@@ -1596,20 +1596,20 @@ class Employee {
 public class Pair<T, U> {
     private final T first;
     private final U second;
-    
+
     public Pair(T first, U second) {
         this.first = first;
         this.second = second;
     }
-    
+
     public T getFirst() { return first; }
     public U getSecond() { return second; }
-    
+
     @Override
     public String toString() {
         return String.format("Pair{first=%s, second=%s}", first, second);
     }
-    
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -1617,7 +1617,7 @@ public class Pair<T, U> {
         Pair<?, ?> other = (Pair<?, ?>) obj;
         return Objects.equals(first, other.first) && Objects.equals(second, other.second);
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hash(first, second);
@@ -1628,58 +1628,58 @@ public class Pair<T, U> {
 public class Container<T> {
     private final List<T> items;
     private final Class<T> type;
-    
+
     public Container(Class<T> type) {
         this.type = type;
         this.items = new ArrayList<>();
     }
-    
+
     public void add(T item) {
         if (item != null) {
             items.add(item);
         }
     }
-    
+
     public void addAll(Collection<? extends T> collection) {
         if (collection != null) {
             items.addAll(collection);
         }
     }
-    
+
     public T get(int index) {
         if (index >= 0 && index < items.size()) {
             return items.get(index);
         }
         throw new IndexOutOfBoundsException("Index: " + index);
     }
-    
+
     public T remove(int index) {
         if (index >= 0 && index < items.size()) {
             return items.remove(index);
         }
         throw new IndexOutOfBoundsException("Index: " + index);
     }
-    
+
     public boolean remove(T item) {
         return items.remove(item);
     }
-    
+
     public int size() {
         return items.size();
     }
-    
+
     public boolean isEmpty() {
         return items.isEmpty();
     }
-    
+
     public void clear() {
         items.clear();
     }
-    
+
     public List<T> getAll() {
         return new ArrayList<>(items);
     }
-    
+
     // Type-safe operations
     public T findFirst(Predicate<T> predicate) {
         for (T item : items) {
@@ -1689,7 +1689,7 @@ public class Container<T> {
         }
         return null;
     }
-    
+
     public List<T> filter(Predicate<T> predicate) {
         List<T> result = new ArrayList<>();
         for (T item : items) {
@@ -1699,7 +1699,7 @@ public class Container<T> {
         }
         return result;
     }
-    
+
     public <R> List<R> map(Function<T, R> mapper) {
         List<R> result = new ArrayList<>();
         for (T item : items) {
@@ -1707,7 +1707,7 @@ public class Container<T> {
         }
         return result;
     }
-    
+
     @Override
     public String toString() {
         return String.format("Container{size=%d, type=%s}", items.size(), type.getSimpleName());
@@ -1716,20 +1716,20 @@ public class Container<T> {
 
 // Generic utility class with bounded type parameters
 public class MathUtils<T extends Number & Comparable<T>> {
-    
+
     public T max(T a, T b) {
         return a.compareTo(b) > 0 ? a : b;
     }
-    
+
     public T min(T a, T b) {
         return a.compareTo(b) < 0 ? a : b;
     }
-    
+
     public T max(List<T> numbers) {
         if (numbers == null || numbers.isEmpty()) {
             throw new IllegalArgumentException("List cannot be null or empty");
         }
-        
+
         T max = numbers.get(0);
         for (int i = 1; i < numbers.size(); i++) {
             if (numbers.get(i).compareTo(max) > 0) {
@@ -1738,12 +1738,12 @@ public class MathUtils<T extends Number & Comparable<T>> {
         }
         return max;
     }
-    
+
     public T min(List<T> numbers) {
         if (numbers == null || numbers.isEmpty()) {
             throw new IllegalArgumentException("List cannot be null or empty");
         }
-        
+
         T min = numbers.get(0);
         for (int i = 1; i < numbers.size(); i++) {
             if (numbers.get(i).compareTo(min) < 0) {
@@ -1752,19 +1752,19 @@ public class MathUtils<T extends Number & Comparable<T>> {
         }
         return min;
     }
-    
+
     public double average(List<T> numbers) {
         if (numbers == null || numbers.isEmpty()) {
             throw new IllegalArgumentException("List cannot be null or empty");
         }
-        
+
         double sum = 0.0;
         for (T number : numbers) {
             sum += number.doubleValue();
         }
         return sum / numbers.size();
     }
-    
+
     public List<T> sort(List<T> numbers) {
         List<T> sorted = new ArrayList<>(numbers);
         Collections.sort(sorted);
@@ -1778,37 +1778,37 @@ public class GenericExamples {
         // Pair examples
         Pair<String, Integer> studentScore = new Pair<>("Alice", 95);
         Pair<Double, String> priceCurrency = new Pair<>(19.99, "USD");
-        
+
         System.out.println("Student score: " + studentScore);
         System.out.println("Price: " + priceCurrency);
-        
+
         // Container examples
         Container<String> stringContainer = new Container<>(String.class);
         stringContainer.add("Hello");
         stringContainer.add("World");
         stringContainer.add("Java");
-        
+
         System.out.println("String container: " + stringContainer);
         System.out.println("All items: " + stringContainer.getAll());
-        
+
         List<String> longWords = stringContainer.filter(word -> word.length() > 4);
         System.out.println("Long words: " + longWords);
-        
+
         List<Integer> wordLengths = stringContainer.map(String::length);
         System.out.println("Word lengths: " + wordLengths);
-        
+
         // MathUtils examples
         MathUtils<Integer> intMath = new MathUtils<>();
         List<Integer> numbers = Arrays.asList(5, 2, 8, 1, 9, 3);
-        
+
         System.out.println("Max: " + intMath.max(numbers));
         System.out.println("Min: " + intMath.min(numbers));
         System.out.println("Average: " + intMath.average(numbers));
         System.out.println("Sorted: " + intMath.sort(numbers));
-        
+
         MathUtils<Double> doubleMath = new MathUtils<>();
         List<Double> doubles = Arrays.asList(3.14, 2.71, 1.41, 1.73);
-        
+
         System.out.println("Double max: " + doubleMath.max(doubles));
         System.out.println("Double min: " + doubleMath.min(doubles));
     }
@@ -1838,46 +1838,46 @@ import java.util.stream.*;
 
 // Improved version following best practices
 public class ImprovedProcessor {
-    
+
     /**
      * Filters strings longer than 5 characters and converts them to uppercase.
-     * 
+     *
      * @param data List of strings to process
      * @return List of processed strings
      * @throws IllegalArgumentException if data is null
      */
     public List<String> processStrings(List<String> data) {
         validateInput(data);
-        
+
         return data.stream()
                   .filter(this::isValidString)
                   .map(String::toUpperCase)
                   .collect(Collectors.toList());
     }
-    
+
     /**
      * Processes strings with custom filter and transformer.
-     * 
+     *
      * @param data List of strings to process
      * @param filter Predicate to filter strings
      * @param transformer Function to transform strings
      * @return List of processed strings
      */
-    public List<String> processStrings(List<String> data, 
-                                   Predicate<String> filter, 
+    public List<String> processStrings(List<String> data,
+                                   Predicate<String> filter,
                                    Function<String, String> transformer) {
         validateInput(data);
         validateParameters(filter, transformer);
-        
+
         return data.stream()
                   .filter(filter)
                   .map(transformer)
                   .collect(Collectors.toList());
     }
-    
+
     /**
      * Processes strings with minimum length requirement.
-     * 
+     *
      * @param data List of strings to process
      * @param minLength Minimum length for strings to be included
      * @return List of processed strings
@@ -1885,24 +1885,24 @@ public class ImprovedProcessor {
     public List<String> processStringsWithMinLength(List<String> data, int minLength) {
         validateInput(data);
         validateMinLength(minLength);
-        
+
         return data.stream()
                   .filter(str -> str.length() > minLength)
                   .map(String::toUpperCase)
                   .collect(Collectors.toList());
     }
-    
+
     /**
      * Processes strings and returns statistics.
-     * 
+     *
      * @param data List of strings to process
      * @return ProcessingStatistics object with results
      */
     public ProcessingStatistics processWithStatistics(List<String> data) {
         validateInput(data);
-        
+
         List<String> processed = processStrings(data);
-        
+
         return new ProcessingStatistics(
             data.size(),
             processed.size(),
@@ -1910,14 +1910,14 @@ public class ImprovedProcessor {
             calculateAverageLength(processed)
         );
     }
-    
+
     // Private validation methods
     private void validateInput(List<String> data) {
         if (data == null) {
             throw new IllegalArgumentException("Input list cannot be null");
         }
     }
-    
+
     private void validateParameters(Predicate<String> filter, Function<String, String> transformer) {
         if (filter == null) {
             throw new IllegalArgumentException("Filter cannot be null");
@@ -1926,51 +1926,51 @@ public class ImprovedProcessor {
             throw new IllegalArgumentException("Transformer cannot be null");
         }
     }
-    
+
     private void validateMinLength(int minLength) {
         if (minLength < 0) {
             throw new IllegalArgumentException("Minimum length cannot be negative");
         }
     }
-    
+
     // Private utility methods
     private boolean isValidString(String str) {
         return str != null && str.length() > 5;
     }
-    
+
     private double calculateAverageLength(List<String> strings) {
         return strings.stream()
                    .mapToInt(String::length)
                    .average()
                    .orElse(0.0);
     }
-    
+
     // Inner class for statistics
     public static class ProcessingStatistics {
         private final int originalCount;
         private final int processedCount;
         private final double originalAverageLength;
         private final double processedAverageLength;
-        
-        public ProcessingStatistics(int originalCount, int processedCount, 
+
+        public ProcessingStatistics(int originalCount, int processedCount,
                                double originalAverageLength, double processedAverageLength) {
             this.originalCount = originalCount;
             this.processedCount = processedCount;
             this.originalAverageLength = originalAverageLength;
             this.processedAverageLength = processedAverageLength;
         }
-        
+
         // Getters
         public int getOriginalCount() { return originalCount; }
         public int getProcessedCount() { return processedCount; }
         public double getOriginalAverageLength() { return originalAverageLength; }
         public double getProcessedAverageLength() { return processedAverageLength; }
-        
+
         @Override
         public String toString() {
             return String.format("ProcessingStatistics{original=%d, processed=%d, " +
-                              "originalAvg=%.2f, processedAvg=%.2f}", 
-                              originalCount, processedCount, 
+                              "originalAvg=%.2f, processedAvg=%.2f}",
+                              originalCount, processedCount,
                               originalAverageLength, processedAverageLength);
         }
     }
@@ -1980,13 +1980,13 @@ public class ImprovedProcessor {
 public class ImprovedProcessorExample {
     public static void main(String[] args) {
         ImprovedProcessor processor = new ImprovedProcessor();
-        
+
         List<String> testData = Arrays.asList("hello", "world", "java", "programming", "code", "quality");
-        
+
         // Basic processing
         List<String> result1 = processor.processStrings(testData);
         System.out.println("Basic result: " + result1);
-        
+
         // Custom processing
         List<String> result2 = processor.processStrings(
             testData,
@@ -1994,11 +1994,11 @@ public class ImprovedProcessorExample {
             String::toUpperCase
         );
         System.out.println("Custom result: " + result2);
-        
+
         // Minimum length processing
         List<String> result3 = processor.processStringsWithMinLength(testData, 4);
         System.out.println("Min length result: " + result3);
-        
+
         // Statistics
         ProcessingStatistics stats = processor.processWithStatistics(testData);
         System.out.println("Statistics: " + stats);
@@ -2017,7 +2017,7 @@ public class Book {
     private final String author;
     private final String genre;
     private boolean available;
-    
+
     public Book(String isbn, String title, String author, String genre) {
         this.isbn = isbn;
         this.title = title;
@@ -2025,21 +2025,21 @@ public class Book {
         this.genre = genre;
         this.available = true;
     }
-    
+
     // Getters
     public String getIsbn() { return isbn; }
     public String getTitle() { return title; }
     public String getAuthor() { return author; }
     public String getGenre() { return genre; }
     public boolean isAvailable() { return available; }
-    
+
     public void setAvailable(boolean available) {
         this.available = available;
     }
-    
+
     @Override
     public String toString() {
-        return String.format("Book{ISBN='%s', Title='%s', Author='%s', Genre='%s', Available=%s}", 
+        return String.format("Book{ISBN='%s', Title='%s', Author='%s', Genre='%s', Available=%s}",
                            isbn, title, author, genre, available);
     }
 }
@@ -2051,35 +2051,35 @@ public class Member {
     private final String name;
     private final String email;
     private final List<Loan> loans;
-    
+
     public Member(String memberId, String name, String email) {
         this.memberId = memberId;
         this.name = name;
         this.email = email;
         this.loans = new ArrayList<>();
     }
-    
+
     // Getters
     public String getMemberId() { return memberId; }
     public String getName() { return name; }
     public String getEmail() { return email; }
     public List<Loan> getLoans() { return new ArrayList<>(loans); }
-    
+
     public void addLoan(Loan loan) {
         loans.add(loan);
     }
-    
+
     public void removeLoan(Loan loan) {
         loans.remove(loan);
     }
-    
+
     public int getActiveLoansCount() {
         return (int) loans.stream().filter(Loan::isActive).count();
     }
-    
+
     @Override
     public String toString() {
-        return String.format("Member{ID='%s', Name='%s', Email='%s', ActiveLoans=%d}", 
+        return String.format("Member{ID='%s', Name='%s', Email='%s', ActiveLoans=%d}",
                            memberId, name, email, getActiveLoansCount());
     }
 }
@@ -2094,7 +2094,7 @@ public class Loan {
     private LocalDate dueDate;
     private LocalDate returnDate;
     private boolean active;
-    
+
     public Loan(String loanId, Book book, Member member, int loanPeriodDays) {
         this.loanId = loanId;
         this.book = book;
@@ -2103,7 +2103,7 @@ public class Loan {
         this.dueDate = loanDate.plusDays(loanPeriodDays);
         this.active = true;
     }
-    
+
     // Getters
     public String getLoanId() { return loanId; }
     public Book getBook() { return book; }
@@ -2112,25 +2112,25 @@ public class Loan {
     public LocalDate getDueDate() { return dueDate; }
     public LocalDate getReturnDate() { return returnDate; }
     public boolean isActive() { return active; }
-    
+
     public void returnBook() {
         this.returnDate = LocalDate.now();
         this.active = false;
         book.setAvailable(true);
     }
-    
+
     public boolean isOverdue() {
         return active && LocalDate.now().isAfter(dueDate);
     }
-    
+
     public int getDaysOverdue() {
         if (!isOverdue()) return 0;
         return (int) ChronoUnit.DAYS.between(dueDate, LocalDate.now());
     }
-    
+
     @Override
     public String toString() {
-        return String.format("Loan{ID='%s', Book='%s', Member='%s', Due=%s, Active=%s}", 
+        return String.format("Loan{ID='%s', Book='%s', Member='%s', Due=%s, Active=%s}",
                            loanId, book.getTitle(), member.getName(), dueDate, active);
     }
 }
@@ -2142,140 +2142,140 @@ public class Library {
     private final Map<String, Member> members;
     private final Map<String, Loan> loans;
     private final int loanPeriodDays;
-    
+
     public Library(int loanPeriodDays) {
         this.books = new HashMap<>();
         this.members = new HashMap<>();
         this.loans = new HashMap<>();
         this.loanPeriodDays = loanPeriodDays;
     }
-    
+
     // Book management
     public void addBook(Book book) {
         books.put(book.getIsbn(), book);
     }
-    
+
     public void removeBook(String isbn) {
         books.remove(isbn);
     }
-    
+
     public Book findBook(String isbn) {
         return books.get(isbn);
     }
-    
+
     public List<Book> findBooksByAuthor(String author) {
         return books.values().stream()
                    .filter(book -> book.getAuthor().equalsIgnoreCase(author))
                    .collect(Collectors.toList());
     }
-    
+
     public List<Book> findBooksByGenre(String genre) {
         return books.values().stream()
                    .filter(book -> book.getGenre().equalsIgnoreCase(genre))
                    .collect(Collectors.toList());
     }
-    
+
     public List<Book> getAvailableBooks() {
         return books.values().stream()
                    .filter(Book::isAvailable)
                    .collect(Collectors.toList());
     }
-    
+
     // Member management
     public void addMember(Member member) {
         members.put(member.getMemberId(), member);
     }
-    
+
     public void removeMember(String memberId) {
         members.remove(memberId);
     }
-    
+
     public Member findMember(String memberId) {
         return members.get(memberId);
     }
-    
+
     // Loan management
     public Loan borrowBook(String isbn, String memberId) throws LibraryException {
         Book book = findBook(isbn);
         Member member = findMember(memberId);
-        
+
         if (book == null) {
             throw new LibraryException("Book not found: " + isbn);
         }
-        
+
         if (member == null) {
             throw new LibraryException("Member not found: " + memberId);
         }
-        
+
         if (!book.isAvailable()) {
             throw new LibraryException("Book is not available: " + book.getTitle());
         }
-        
+
         if (member.getActiveLoansCount() >= 5) {
             throw new LibraryException("Member has reached maximum loan limit: " + member.getName());
         }
-        
+
         String loanId = generateLoanId();
         Loan loan = new Loan(loanId, book, member, loanPeriodDays);
-        
+
         book.setAvailable(false);
         member.addLoan(loan);
         loans.put(loanId, loan);
-        
+
         return loan;
     }
-    
+
     public void returnBook(String loanId) throws LibraryException {
         Loan loan = loans.get(loanId);
-        
+
         if (loan == null) {
             throw new LibraryException("Loan not found: " + loanId);
         }
-        
+
         if (!loan.isActive()) {
             throw new LibraryException("Loan is already returned: " + loanId);
         }
-        
+
         loan.returnBook();
         loan.getMember().removeLoan(loan);
     }
-    
+
     public List<Loan> getActiveLoans() {
         return loans.values().stream()
                    .filter(Loan::isActive)
                    .collect(Collectors.toList());
     }
-    
+
     public List<Loan> getOverdueLoans() {
         return loans.values().stream()
                    .filter(Loan::isOverdue)
                    .collect(Collectors.toList());
     }
-    
+
     // Utility methods
     private String generateLoanId() {
         return "LOAN" + System.currentTimeMillis();
     }
-    
+
     public void generateReport() {
         System.out.println("=== Library Report ===");
         System.out.println("Total Books: " + books.size());
         System.out.println("Total Members: " + members.size());
         System.out.println("Active Loans: " + getActiveLoans().size());
         System.out.println("Overdue Loans: " + getOverdueLoans().size());
-        
+
         System.out.println("\nBooks by Genre:");
         Map<String, Long> booksByGenre = books.values().stream()
             .collect(Collectors.groupingBy(Book::getGenre, Collectors.counting()));
-        booksByGenre.forEach((genre, count) -> 
+        booksByGenre.forEach((genre, count) ->
             System.out.println("  " + genre + ": " + count));
-        
+
         System.out.println("\nOverdue Books:");
-        getOverdueLoans().forEach(loan -> 
-            System.out.println("  " + loan.getBook().getTitle() + 
-                              " (Member: " + loan.getMember().getName() + 
+        getOverdueLoans().forEach(loan ->
+            System.out.println("  " + loan.getBook().getTitle() +
+                              " (Member: " + loan.getMember().getName() +
                               ", Days overdue: " + loan.getDaysOverdue() + ")"));
-        
+
         System.out.println("=====================");
     }
 }
@@ -2287,7 +2287,7 @@ public class LibraryException extends Exception {
     public LibraryException(String message) {
         super(message);
     }
-    
+
     public LibraryException(String message, Throwable cause) {
         super(message, cause);
     }
@@ -2297,33 +2297,33 @@ public class LibraryException extends Exception {
 public class LibraryManagementSystem {
     public static void main(String[] args) {
         Library library = new Library(14); // 14-day loan period
-        
+
         // Add books
         library.addBook(new Book("978-0134685997", "Effective Java", "Joshua Bloch", "Programming"));
         library.addBook(new Book("978-0132350884", "Clean Code", "Robert C. Martin", "Programming"));
         library.addBook(new Book("978-0201633610", "Design Patterns", "Gang of Four", "Programming"));
         library.addBook(new Book("978-0596009205", "Head First Java", "Kathy Sierra", "Programming"));
-        
+
         // Add members
         library.addMember(new Member("M001", "Alice Johnson", "alice@email.com"));
         library.addMember(new Member("M002", "Bob Smith", "bob@email.com"));
-        
+
         try {
             // Borrow books
             Loan loan1 = library.borrowBook("978-0134685997", "M001");
             Loan loan2 = library.borrowBook("978-0132350884", "M002");
-            
+
             System.out.println("Books borrowed successfully:");
             System.out.println(loan1);
             System.out.println(loan2);
-            
+
             // Return a book
             library.returnBook(loan1.getLoanId());
             System.out.println("Book returned: " + loan1.getBook().getTitle());
-            
+
             // Generate report
             library.generateReport();
-            
+
         } catch (LibraryException e) {
             System.err.println("Library error: " + e.getMessage());
         }

@@ -7,61 +7,61 @@ public final class ImmutablePerson {
     private final String name;
     private final int age;
     private final List<String> hobbies;  // Must be defensive copied
-    
+
     public ImmutablePerson(String name, int age, List<String> hobbies) {
         this.name = name;
         this.age = age;
         // Defensive copy of mutable parameter
         this.hobbies = new ArrayList<>(hobbies);
     }
-    
+
     // Only getters, no setters
     public String getName() {
         return name;
     }
-    
+
     public int getAge() {
         return age;
     }
-    
+
     // Defensive copy of mutable field
     public List<String> getHobbies() {
         return new ArrayList<>(hobbies);
     }
-    
+
     // Methods that return new instances instead of modifying
     public ImmutablePerson withName(String newName) {
         return new ImmutablePerson(newName, this.age, this.hobbies);
     }
-    
+
     public ImmutablePerson withAge(int newAge) {
         return new ImmutablePerson(this.name, newAge, this.hobbies);
     }
-    
+
     public ImmutablePerson addHobby(String hobby) {
         List<String> newHobbies = new ArrayList<>(this.hobbies);
         newHobbies.add(hobby);
         return new ImmutablePerson(this.name, this.age, newHobbies);
     }
-    
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (!(obj instanceof ImmutablePerson)) return false;
         ImmutablePerson other = (ImmutablePerson) obj;
-        return age == other.age && 
-               Objects.equals(name, other.name) && 
+        return age == other.age &&
+               Objects.equals(name, other.name) &&
                Objects.equals(hobbies, other.hobbies);
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hash(name, age, hobbies);
     }
-    
+
     @Override
     public String toString() {
-        return "ImmutablePerson{name='" + name + "', age=" + age + 
+        return "ImmutablePerson{name='" + name + "', age=" + age +
                ", hobbies=" + hobbies + "}";
     }
 }

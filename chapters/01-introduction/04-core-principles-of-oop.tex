@@ -9,18 +9,18 @@ Object-oriented programming is built on four fundamental principles:
 \begin{javacode}{Encapsulation Example}
 public class BankAccount {
     private double balance;  // Private data (hidden)
-    
+
     // Public methods to access private data
     public double getBalance() {
         return balance;
     }
-    
+
     public void deposit(double amount) {
         if (amount > 0) {
             balance += amount;
         }
     }
-    
+
     public boolean withdraw(double amount) {
         if (amount > 0 && balance >= amount) {
             balance -= amount;
@@ -42,12 +42,12 @@ This demonstrates how encapsulation protects data integrity by controlling acces
 public class Vehicle {
     protected String brand;
     protected int year;
-    
+
     public Vehicle(String brand, int year) {
         this.brand = brand;
         this.year = year;
     }
-    
+
     public void start() {
         System.out.println("Vehicle starting...");
     }
@@ -56,16 +56,16 @@ public class Vehicle {
 // Child class
 public class Car extends Vehicle {
     private int numberOfDoors;
-    
+
     public Car(String brand, int year, int doors) {
         super(brand, year);  // Call parent constructor
         this.numberOfDoors = doors;
     }
-    
+
     public void honk() {
         System.out.println("Car honking!");
     }
-    
+
     @Override
     public void start() {
         System.out.println("Car engine starting...");
@@ -103,11 +103,11 @@ public class PolymorphismDemo {
     public static void main(String[] args) {
         Animal myDog = new Dog();
         Animal myCat = new Cat();
-        
+
         // Same method call, different behavior
         myDog.makeSound();  // Outputs: Woof!
         myCat.makeSound();  // Outputs: Meow!
-        
+
         // Array of different animals
         Animal[] animals = {new Dog(), new Cat(), new Dog()};
         for (Animal animal : animals) {
@@ -128,12 +128,12 @@ Polymorphism enables flexible and extensible code through a common interface.
 public abstract class DatabaseConnection {
     // Abstract method (no implementation)
     public abstract void connect();
-    
+
     // Concrete method (with implementation)
     public void disconnect() {
         System.out.println("Disconnecting from database...");
     }
-    
+
     // Template method
     public void executeQuery(String query) {
         connect();

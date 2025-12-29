@@ -26,7 +26,7 @@ public class TextBlockExample {
                     </body>
                 </html>""";
         System.out.println("---" + " Text Block HTML ---" + "\n" + textBlockHtml);
-        
+
         // Text blocks also handle JSON and SQL cleanly
         String json = """
                 {
@@ -35,7 +35,7 @@ public class TextBlockExample {
                     \"city\": \"New York\"
                 }""";
         System.out.println("\n---" + " JSON with Text Block ---" + "\n" + json);
-        
+
         String sql = """
                 SELECT id, name, email
                 FROM users
@@ -85,7 +85,7 @@ public class SwitchExpressionExample {
             }
         };
         System.out.println("Modern:      " + day + " is a " + typeOfDayModern);
-        
+
         // Switch expression with an enum
         enum TrafficLight { RED, YELLOW, GREEN }
         TrafficLight light = TrafficLight.YELLOW;

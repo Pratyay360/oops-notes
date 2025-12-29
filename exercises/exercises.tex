@@ -20,7 +20,7 @@ public class ProceduralBanking {
     public static void main(String[] args) {
         String[] accountNumbers = {"123", "456", "789"};
         double[] balances = {1000.0, 2500.0, 500.0};
-        
+
         // Deposit $100 to account 123
         for (int i = 0; i < accountNumbers.length; i++) {
             if (accountNumbers[i].equals("123")) {
@@ -28,7 +28,7 @@ public class ProceduralBanking {
                 break;
             }
         }
-        
+
         // Withdraw $50 from account 456
         for (int i = 0; i < accountNumbers.length; i++) {
             if (accountNumbers[i].equals("456")) {
@@ -71,17 +71,17 @@ Identify and fix encapsulation violations in the following code:
 public class BadEncapsulation {
     public List<String> items;
     public double price;
-    
+
     public BadEncapsulation() {
         items = new ArrayList<>();
         price = 0.0;
     }
-    
+
     public void addItem(String item) {
         items.add(item);
         price += 10.0;
     }
-    
+
     public List<String> getItems() {
         return items; // Direct reference exposure
     }
@@ -176,10 +176,10 @@ public class BadDesign {
             // In-store order processing
             System.out.println("Processing in-store order: $" + amount);
         }
-        
+
         // Email notification
         System.out.println("Sending email notification");
-        
+
         // Database save
         System.out.println("Saving to database");
     }

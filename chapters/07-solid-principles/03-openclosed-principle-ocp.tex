@@ -10,10 +10,10 @@ The \concept{Open/Closed Principle} states that software entities (classes, modu
 \begin{javacode}{OCP Violation Example (Java)}
 // Bad: Class that needs modification for new shapes
 public class AreaCalculator {
-    
+
     public double calculateArea(Object shape) {
         double area = 0;
-        
+
         if (shape instanceof Circle) {
             Circle circle = (Circle) shape;
             area = Math.PI * circle.getRadius() * circle.getRadius();
@@ -23,18 +23,18 @@ public class AreaCalculator {
         } else if (shape instanceof Triangle) {
             Triangle triangle = (Triangle) shape;
             double s = (triangle.getSide1() + triangle.getSide2() + triangle.getSide3()) / 2;
-            area = Math.sqrt(s * (s - triangle.getSide1()) * 
-                               (s - triangle.getSide2()) * 
+            area = Math.sqrt(s * (s - triangle.getSide1()) *
+                               (s - triangle.getSide2()) *
                                (s - triangle.getSide3()));
         }
         // What if we add a new shape? We need to modify this class!
-        
+
         return area;
     }
-    
+
     public double calculatePerimeter(Object shape) {
         double perimeter = 0;
-        
+
         if (shape instanceof Circle) {
             Circle circle = (Circle) shape;
             perimeter = 2 * Math.PI * circle.getRadius();
@@ -46,7 +46,7 @@ public class AreaCalculator {
             perimeter = triangle.getSide1() + triangle.getSide2() + triangle.getSide3();
         }
         // Again, need modification for new shapes
-        
+
         return perimeter;
     }
 }
@@ -54,7 +54,7 @@ public class AreaCalculator {
 // Shape classes
 class Circle {
     private double radius;
-    
+
     public Circle(double radius) { this.radius = radius; }
     public double getRadius() { return radius; }
 }
@@ -62,12 +62,12 @@ class Circle {
 class Rectangle {
     private double width;
     private double height;
-    
-    public Rectangle(double width, double height) { 
-        this.width = width; 
-        this.height = height; 
+
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
     }
-    
+
     public double getWidth() { return width; }
     public double getHeight() { return height; }
 }
@@ -76,13 +76,13 @@ class Triangle {
     private double side1;
     private double side2;
     private double side3;
-    
-    public Triangle(double side1, double side2, double side3) { 
-        this.side1 = side1; 
-        this.side2 = side2; 
-        this.side3 = side3; 
+
+    public Triangle(double side1, double side2, double side3) {
+        this.side1 = side1;
+        this.side2 = side2;
+        this.side3 = side3;
     }
-    
+
     public double getSide1() { return side1; }
     public double getSide2() { return side2; }
     public double getSide3() { return side3; }
@@ -94,18 +94,18 @@ class Triangle {
 \begin{javacode}[basicstyle=\ttfamily\scriptsize, frame=single, numbers=none]{OCP Compliant Solution (Java)}
 // Abstract base class for shapes
 public abstract class Shape {
-    
+
     // Abstract methods that must be implemented by subclasses
     public abstract double calculateArea();
     public abstract double calculatePerimeter();
-    
+
     // Common methods that can be used by all shapes
     public void displayInfo() {
         System.out.println("Shape: " + getClass().getSimpleName());
         System.out.println("Area: " + calculateArea());
         System.out.println("Perimeter: " + calculatePerimeter());
     }
-    
+
     // Template method for drawing
     public final void draw() {
         System.out.println("Starting to draw " + getClass().getSimpleName());
@@ -113,13 +113,13 @@ public abstract class Shape {
         addDetails();
         finishDrawing();
     }
-    
+
     protected abstract void drawShape();
-    
+
     protected void addDetails() {
         System.out.println("Adding details to " + getClass().getSimpleName());
     }
-    
+
     protected void finishDrawing() {
         System.out.println("Finished drawing " + getClass().getSimpleName());
     }
@@ -128,41 +128,41 @@ public abstract class Shape {
 // Concrete shape implementations
 public class Circle extends Shape {
     private double radius;
-    
+
     public Circle(double radius) {
         if (radius <= 0) {
             throw new IllegalArgumentException("Radius must be positive");
         }
         this.radius = radius;
     }
-    
+
     @Override
     public double calculateArea() {
         return Math.PI * radius * radius;
     }
-    
+
     @Override
     public double calculatePerimeter() {
         return 2 * Math.PI * radius;
     }
-    
+
     @Override
     protected void drawShape() {
         System.out.println("Drawing circle with radius " + radius);
     }
-    
+
     @Override
     protected void addDetails() {
         super.addDetails();
         System.out.println("Adding center point and radius markings");
     }
-    
+
     // Circle-specific methods
     public double getRadius() { return radius; }
-    public void setRadius(double radius) { 
-        if (radius > 0) this.radius = radius; 
+    public void setRadius(double radius) {
+        if (radius > 0) this.radius = radius;
     }
-    
+
     public double getDiameter() {
         return 2 * radius;
     }
@@ -171,7 +171,7 @@ public class Circle extends Shape {
 public class Rectangle extends Shape {
     private double width;
     private double height;
-    
+
     public Rectangle(double width, double height) {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("Width and height must be positive");
@@ -179,38 +179,38 @@ public class Rectangle extends Shape {
         this.width = width;
         this.height = height;
     }
-    
+
     @Override
     public double calculateArea() {
         return width * height;
     }
-    
+
     @Override
     public double calculatePerimeter() {
         return 2 * (width + height);
     }
-    
+
     @Override
     protected void drawShape() {
         System.out.println("Drawing rectangle " + width + " x " + height);
     }
-    
+
     @Override
     protected void addDetails() {
         super.addDetails();
         System.out.println("Adding corner measurements");
     }
-    
+
     // Rectangle-specific methods
     public double getWidth() { return width; }
     public double getHeight() { return height; }
-    public void setWidth(double width) { 
-        if (width > 0) this.width = width; 
+    public void setWidth(double width) {
+        if (width > 0) this.width = width;
     }
-    public void setHeight(double height) { 
-        if (height > 0) this.height = height; 
+    public void setHeight(double height) {
+        if (height > 0) this.height = height;
     }
-    
+
     public boolean isSquare() {
         return Math.abs(width - height) < 0.001;
     }
@@ -220,7 +220,7 @@ public class Triangle extends Shape {
     private double side1;
     private double side2;
     private double side3;
-    
+
     public Triangle(double side1, double side2, double side3) {
         if (!isValidTriangle(side1, side2, side3)) {
             throw new IllegalArgumentException("Invalid triangle sides");
@@ -229,38 +229,38 @@ public class Triangle extends Shape {
         this.side2 = side2;
         this.side3 = side3;
     }
-    
+
     private boolean isValidTriangle(double a, double b, double c) {
         return a + b > c && a + c > b && b + c > a;
     }
-    
+
     @Override
     public double calculateArea() {
         double s = calculatePerimeter() / 2;
         return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
     }
-    
+
     @Override
     public double calculatePerimeter() {
         return side1 + side2 + side3;
     }
-    
+
     @Override
     protected void drawShape() {
         System.out.println("Drawing triangle with sides " + side1 + ", " + side2 + ", " + side3);
     }
-    
+
     @Override
     protected void addDetails() {
         super.addDetails();
         System.out.println("Adding angle measurements");
     }
-    
+
     // Triangle-specific methods
     public double getSide1() { return side1; }
     public double getSide2() { return side2; }
     public double getSide3() { return side3; }
-    
+
     public String getTriangleType() {
         if (side1 == side2 && side2 == side3) {
             return "Equilateral";
@@ -274,22 +274,22 @@ public class Triangle extends Shape {
 
 // New shape can be added without modifying existing code
 public class Square extends Rectangle {
-    
+
     public Square(double side) {
         super(side, side);
     }
-    
+
     @Override
     protected void drawShape() {
         System.out.println("Drawing square with side " + getWidth());
     }
-    
+
     @Override
     protected void addDetails() {
         super.addDetails();
         System.out.println("Adding equal side indicators");
     }
-    
+
     @Override
     public void setWidth(double width) {
         if (width > 0) {
@@ -297,7 +297,7 @@ public class Square extends Rectangle {
             super.setHeight(width);  // Keep it square
         }
     }
-    
+
     @Override
     public void setHeight(double height) {
         if (height > 0) {
@@ -305,7 +305,7 @@ public class Square extends Rectangle {
             super.setHeight(height);  // Keep it square
         }
     }
-    
+
     public double getSide() {
         return getWidth();  // width == height for square
     }
@@ -313,36 +313,36 @@ public class Square extends Rectangle {
 
 // Calculator that works with any shape without modification
 public class ShapeCalculator {
-    
+
     public double calculateTotalArea(List<Shape> shapes) {
         return shapes.stream()
                    .mapToDouble(Shape::calculateArea)
                    .sum();
     }
-    
+
     public double calculateTotalPerimeter(List<Shape> shapes) {
         return shapes.stream()
                    .mapToDouble(Shape::calculatePerimeter)
                    .sum();
     }
-    
+
     public Shape findLargestShapeByArea(List<Shape> shapes) {
         return shapes.stream()
                    .max(Comparator.comparingDouble(Shape::calculateArea))
                    .orElse(null);
     }
-    
+
     public List<Shape> findShapesWithAreaGreaterThan(List<Shape> shapes, double threshold) {
         return shapes.stream()
                    .filter(shape -> shape.calculateArea() > threshold)
                    .collect(Collectors.toList());
     }
-    
+
     public Map<String, List<Shape>> groupShapesByType(List<Shape> shapes) {
         return shapes.stream()
                    .collect(Collectors.groupingBy(shape -> shape.getClass().getSimpleName()));
     }
-    
+
     public void drawAllShapes(List<Shape> shapes) {
         for (Shape shape : shapes) {
             shape.draw();
@@ -360,15 +360,15 @@ public class ShapeDemo {
             new Triangle(3.0, 4.0, 5.0),
             new Square(3.0)
         );
-        
+
         ShapeCalculator calculator = new ShapeCalculator();
-        
+
         System.out.println("Total area: " + calculator.calculateTotalArea(shapes));
         System.out.println("Total perimeter: " + calculator.calculateTotalPerimeter(shapes));
-        
+
         Shape largest = calculator.findLargestShapeByArea(shapes);
         System.out.println("Largest shape: " + largest.getClass().getSimpleName());
-        
+
         System.out.println("\nDrawing all shapes:");
         calculator.drawAllShapes(shapes);
     }

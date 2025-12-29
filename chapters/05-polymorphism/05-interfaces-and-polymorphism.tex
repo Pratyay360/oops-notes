@@ -29,7 +29,7 @@ public class GraphicObject implements Drawable, Movable, Colorable {
     protected String color;
     protected boolean isTransparent;
     protected String name;
-    
+
     public GraphicObject(String name, double x, double y, String color) {
         this.name = name;
         this.x = x;
@@ -37,28 +37,28 @@ public class GraphicObject implements Drawable, Movable, Colorable {
         this.color = color;
         this.isTransparent = false;
     }
-    
+
     // Drawable interface implementation
     @Override
     public void draw() {
         System.out.println("Drawing " + name + " at (" + x + ", " + y + ") in " + color);
     }
-    
+
     @Override
     public void erase() {
         System.out.println("Erasing " + name);
     }
-    
+
     @Override
     public void resize(double factor) {
         System.out.println("Resizing " + name + " by factor " + factor);
     }
-    
+
     @Override
     public String getDescription() {
         return name + " at (" + x + ", " + y + "), color: " + color;
     }
-    
+
     // Movable interface implementation
     @Override
     public void move(double deltaX, double deltaY) {
@@ -66,43 +66,43 @@ public class GraphicObject implements Drawable, Movable, Colorable {
         this.y += deltaY;
         System.out.println("Moved " + name + " to (" + x + ", " + y + ")");
     }
-    
+
     @Override
     public void setPosition(double x, double y) {
         this.x = x;
         this.y = y;
         System.out.println("Set " + name + " position to (" + x + ", " + y + ")");
     }
-    
+
     @Override
     public double[] getPosition() {
         return new double[]{x, y};
     }
-    
+
     // Colorable interface implementation
     @Override
     public void setColor(String color) {
         this.color = color;
         System.out.println("Changed " + name + " color to " + color);
     }
-    
+
     @Override
     public String getColor() {
         return color;
     }
-    
+
     @Override
     public void makeTransparent() {
         this.isTransparent = true;
         System.out.println(name + " is now transparent");
     }
-    
+
     @Override
     public void makeOpaque() {
         this.isTransparent = false;
         System.out.println(name + " is now opaque");
     }
-    
+
     // Getters
     public String getName() { return name; }
     public boolean isTransparent() { return isTransparent; }
@@ -110,60 +110,60 @@ public class GraphicObject implements Drawable, Movable, Colorable {
 
 public class Circle extends GraphicObject {
     private double radius;
-    
+
     public Circle(double x, double y, double radius, String color) {
         super("Circle", x, y, color);
         this.radius = radius;
     }
-    
+
     @Override
     public void draw() {
-        System.out.println("Drawing circle with radius " + radius + 
+        System.out.println("Drawing circle with radius " + radius +
                           " at (" + x + ", " + y + ") in " + color);
     }
-    
+
     @Override
     public void resize(double factor) {
         radius *= factor;
         System.out.println("Resized circle radius to " + radius);
     }
-    
+
     @Override
     public String getDescription() {
         return super.getDescription() + ", radius: " + radius;
     }
-    
+
     public double getRadius() { return radius; }
 }
 
 public class Rectangle extends GraphicObject {
     private double width;
     private double height;
-    
+
     public Rectangle(double x, double y, double width, double height, String color) {
         super("Rectangle", x, y, color);
         this.width = width;
         this.height = height;
     }
-    
+
     @Override
     public void draw() {
-        System.out.println("Drawing rectangle " + width + "x" + height + 
+        System.out.println("Drawing rectangle " + width + "x" + height +
                           " at (" + x + ", " + y + ") in " + color);
     }
-    
+
     @Override
     public void resize(double factor) {
         width *= factor;
         height *= factor;
         System.out.println("Resized rectangle to " + width + "x" + height);
     }
-    
+
     @Override
     public String getDescription() {
         return super.getDescription() + ", size: " + width + "x" + height;
     }
-    
+
     public double getWidth() { return width; }
     public double getHeight() { return height; }
 }
@@ -173,13 +173,13 @@ public class InterfacePolymorphismDemo {
         // Polymorphic references through interfaces
         Drawable drawable1 = new Circle(10, 20, 5.0, "Red");
         Drawable drawable2 = new Rectangle(30, 40, 8.0, 6.0, "Blue");
-        
+
         Movable movable1 = new Circle(50, 60, 3.0, "Green");
         Movable movable2 = new Rectangle(70, 80, 10.0, 4.0, "Yellow");
-        
+
         Colorable colorable1 = new Circle(90, 100, 7.0, "Purple");
         Colorable colorable2 = new Rectangle(110, 120, 5.0, 8.0, "Orange");
-        
+
         // Interface polymorphism in action
         System.out.println("=== Drawable Interface Polymorphism ===");
         Drawable[] drawables = {drawable1, drawable2};
@@ -189,7 +189,7 @@ public class InterfacePolymorphismDemo {
             System.out.println("Description: " + drawable.getDescription());
             System.out.println();
         }
-        
+
         System.out.println("=== Movable Interface Polymorphism ===");
         Movable[] movables = {movable1, movable2};
         for (Movable movable : movables) {
@@ -198,7 +198,7 @@ public class InterfacePolymorphismDemo {
             System.out.println("New position: (" + pos[0] + ", " + pos[1] + ")");
             System.out.println();
         }
-        
+
         System.out.println("=== Colorable Interface Polymorphism ===");
         Colorable[] colorables = {colorable1, colorable2};
         for (Colorable colorable : colorables) {
@@ -207,13 +207,13 @@ public class InterfacePolymorphismDemo {
             colorable.makeOpaque();
             System.out.println();
         }
-        
+
         // Polymorphic method parameters
         System.out.println("=== Polymorphic Method Parameters ===");
         processDrawable(new Circle(0, 0, 10.0, "Cyan"));
         processDrawable(new Rectangle(0, 0, 15.0, 10.0, "Magenta"));
     }
-    
+
     // Method accepting interface type
     public static void processDrawable(Drawable drawable) {
         System.out.println("Processing drawable:");

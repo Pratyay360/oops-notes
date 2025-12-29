@@ -10,7 +10,7 @@ public class Book {
     private String author;
     private double price;
     private int pageCount;
-    
+
     // Default constructor (no-argument)
     public Book() {
         this.title = "Unknown Title";
@@ -19,7 +19,7 @@ public class Book {
         this.pageCount = 0;
         System.out.println("Default constructor called");
     }
-    
+
     // Parameterized constructor
     public Book(String title, String author) {
         this.title = title;
@@ -28,7 +28,7 @@ public class Book {
         this.pageCount = 0;
         System.out.println("Parameterized constructor (2 args) called");
     }
-    
+
     // Full parameterized constructor
     public Book(String title, String author, double price, int pageCount) {
         this.title = title;
@@ -37,7 +37,7 @@ public class Book {
         this.pageCount = pageCount;
         System.out.println("Full parameterized constructor called");
     }
-    
+
     // Copy constructor
     public Book(Book other) {
         this.title = other.title;
@@ -46,7 +46,7 @@ public class Book {
         this.pageCount = other.pageCount;
         System.out.println("Copy constructor called");
     }
-    
+
     // Constructor chaining using this()
     public Book(String title, String author, double price) {
         this(title, author, price, 0);  // Calls the full constructor
@@ -65,7 +65,7 @@ public class Employee {
     private String name;
     private double salary;
     private String department;
-    
+
     // Good: Initialize all fields and validate input
     public Employee(int id, String name, double salary, String department) {
         // Validate parameters
@@ -78,18 +78,18 @@ public class Employee {
         if (salary < 0) {
             throw new IllegalArgumentException("Salary cannot be negative");
         }
-        
+
         this.id = id;
         this.name = name.trim();
         this.salary = salary;
         this.department = department != null ? department : "Unassigned";
     }
-    
+
     // Factory method alternative to constructor
     public static Employee createIntern(int id, String name) {
         return new Employee(id, name, 0.0, "Internship");
     }
-    
+
     public static Employee createManager(int id, String name, double salary) {
         return new Employee(id, name, salary, "Management");
     }

@@ -11,15 +11,15 @@ public class ProceduralExample {
     public static void main(String[] args) {
         String name = "John Doe";
         int age = 25;
-        
+
         printPerson(name, age);
         updateAge(name, 26);
     }
-    
+
     public static void printPerson(String name, int age) {
         System.out.println("Name: " + name + ", Age: " + age);
     }
-    
+
     public static void updateAge(String name, int newAge) {
         System.out.println("Updated " + name + "'s age to " + newAge);
     }
@@ -31,21 +31,21 @@ public class ProceduralExample {
 public class Person {
     private String name;
     private int age;
-    
+
     public Person(String name, int age) {
         this.name = name;
         this.age = age;
     }
-    
+
     public void printInfo() {
         System.out.println("Name: " + name + ", Age: " + age);
     }
-    
+
     public void updateAge(int newAge) {
         this.age = newAge;
         System.out.println("Updated " + name + "'s age to " + newAge);
     }
-    
+
     public static void main(String[] args) {
         Person person = new Person("John Doe", 25);
         person.printInfo();

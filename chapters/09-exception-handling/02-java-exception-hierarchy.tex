@@ -25,7 +25,7 @@ Java has a well-defined exception hierarchy that all exceptions inherit from.
 //         └── InterruptedException
 
 public class ExceptionHierarchyDemo {
-    
+
     public static void demonstrateExceptionTypes() {
         // Checked exception - must be handled or declared
         try {
@@ -33,7 +33,7 @@ public class ExceptionHierarchyDemo {
         } catch (InterruptedException e) {
             System.out.println("Thread was interrupted: " + e.getMessage());
         }
-        
+
         // Unchecked exception - doesn't need to be declared
         String text = null;
         try {
@@ -41,7 +41,7 @@ public class ExceptionHierarchyDemo {
         } catch (NullPointerException e) {
             System.out.println("Null pointer caught: " + e.getMessage());
         }
-        
+
         // Error - serious problem
         try {
             causeStackOverflow();
@@ -49,11 +49,11 @@ public class ExceptionHierarchyDemo {
             System.out.println("Stack overflow caught: " + e.getMessage());
         }
     }
-    
+
     private static void causeStackOverflow() {
         causeStackOverflow(); // Infinite recursion
     }
-    
+
     public static void main(String[] args) {
         demonstrateExceptionTypes();
     }

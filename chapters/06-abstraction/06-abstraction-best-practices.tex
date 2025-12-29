@@ -9,24 +9,24 @@ Code against interfaces rather than concrete implementations to maximize flexibi
 public class OrderService {
     private PaymentProcessor paymentProcessor;  // Interface reference
     private NotificationService notificationService;  // Interface reference
-    
-    public OrderService(PaymentProcessor paymentProcessor, 
+
+    public OrderService(PaymentProcessor paymentProcessor,
                        NotificationService notificationService) {
         this.paymentProcessor = paymentProcessor;
         this.notificationService = notificationService;
     }
-    
+
     public boolean processOrder(Order order) {
         // Process payment using interface
         boolean paymentSuccess = paymentProcessor.processPayment(order.getPaymentDetails());
-        
+
         if (paymentSuccess) {
             // Send notification using interface
-            notificationService.sendNotification(order.getCustomer(), 
+            notificationService.sendNotification(order.getCustomer(),
                                              "Order processed successfully");
             return true;
         }
-        
+
         return false;
     }
 }
@@ -35,13 +35,13 @@ public class OrderService {
 public class OrderServiceBad {
     private CreditCardProcessor creditCardProcessor;  // Concrete reference
     private EmailNotificationService emailService;  // Concrete reference
-    
-    public OrderServiceBad(CreditCardProcessor creditCardProcessor, 
+
+    public OrderServiceBad(CreditCardProcessor creditCardProcessor,
                          EmailNotificationService emailService) {
         this.creditCardProcessor = creditCardProcessor;
         this.emailService = emailService;
     }
-    
+
     // This is tightly coupled to specific implementations
 }
 \end{javacode}
@@ -52,44 +52,44 @@ Use abstract classes when you want to define a template algorithm with customiza
 
 \begin{javacode}{Template Method Pattern with Abstract Classes}
 public abstract class DataExporter {
-    
+
     // Template method - defines the export algorithm
     public final void exportData(String filename, List<Data> data) {
         System.out.println("Starting data export to " + filename);
-        
+
         // Step 1: Validate data
         if (!validateData(data)) {
             throw new IllegalArgumentException("Invalid data for export");
         }
-        
+
         // Step 2: Prepare export
         prepareExport(filename);
-        
+
         // Step 3: Format data (implemented by subclasses)
         String formattedData = formatData(data);
-        
+
         // Step 4: Write to file (implemented by subclasses)
         writeToFile(filename, formattedData);
-        
+
         // Step 5: Cleanup
         cleanup();
-        
+
         System.out.println("Data export completed");
     }
-    
+
     // Common steps
     private boolean validateData(List<Data> data) {
         return data != null && !data.isEmpty();
     }
-    
+
     private void prepareExport(String filename) {
         System.out.println("Preparing export for " + filename);
     }
-    
+
     private void cleanup() {
         System.out.println("Cleaning up resources");
     }
-    
+
     // Steps to be implemented by subclasses
     protected abstract String formatData(List<Data> data);
     protected abstract void writeToFile(String filename, String data);
@@ -101,16 +101,16 @@ public class CSVExporter extends DataExporter {
     protected String formatData(List<Data> data) {
         StringBuilder sb = new StringBuilder();
         sb.append("ID,Name,Value\n");
-        
+
         for (Data item : data) {
             sb.append(item.getId()).append(",")
               .append(item.getName()).append(",")
               .append(item.getValue()).append("\n");
         }
-        
+
         return sb.toString();
     }
-    
+
     @Override
     protected void writeToFile(String filename, String data) {
         System.out.println("Writing CSV data to " + filename);
@@ -124,7 +124,7 @@ public class JSONExporter extends DataExporter {
     protected String formatData(List<Data> data) {
         StringBuilder sb = new StringBuilder();
         sb.append("[\n");
-        
+
         for (int i = 0; i < data.size(); i++) {
             Data item = data.get(i);
             sb.append("  {\n")
@@ -132,17 +132,17 @@ public class JSONExporter extends DataExporter {
               .append("    \"name\": \"").append(item.getName()).append("\",\n")
               .append("    \"value\": ").append(item.getValue()).append("\n")
               .append("  }");
-            
+
             if (i < data.size() - 1) {
                 sb.append(",");
             }
             sb.append("\n");
         }
-        
+
         sb.append("]");
         return sb.toString();
     }
-    
+
     @Override
     protected void writeToFile(String filename, String data) {
         System.out.println("Writing JSON data to " + filename);
@@ -154,13 +154,13 @@ class Data {
     private int id;
     private String name;
     private double value;
-    
+
     public Data(int id, String name, double value) {
         this.id = id;
         this.name = name;
         this.value = value;
     }
-    
+
     // Getters
     public int getId() { return id; }
     public String getName() { return name; }

@@ -6,42 +6,42 @@ Be careful not to accidentally hide static methods when overriding instance meth
 
 \begin{javacode}{Common Polymorphism Pitfalls}
 public class PolymorphismPitfalls {
-    
+
     // Pitfall 1: Method hiding vs overriding
     public static class Parent {
         public static void staticMethod() {
             System.out.println("Parent static method");
         }
-        
+
         public void instanceMethod() {
             System.out.println("Parent instance method");
         }
     }
-    
+
     public static class Child extends Parent {
         // This hides, not overrides
         public static void staticMethod() {
             System.out.println("Child static method");
         }
-        
+
         // This properly overrides
         @Override
         public void instanceMethod() {
             System.out.println("Child instance method");
         }
     }
-    
+
     // Pitfall 2: Access level reduction
     public static class ParentClass {
         public void publicMethod() {
             System.out.println("Public method");
         }
-        
+
         protected void protectedMethod() {
             System.out.println("Protected method");
         }
     }
-    
+
     // This would cause compilation error
     /*
     public static class ChildClass extends ParentClass {
@@ -51,20 +51,20 @@ public class PolymorphismPitfalls {
         }
     }
     */
-    
+
     // Pitfall 3: Exception handling in overriding
     public static class ParentException {
         public void method() throws IOException {
             System.out.println("Parent method");
         }
     }
-    
+
     public static class ChildException extends ParentException {
         @Override
         public void method() throws FileNotFoundException {  // OK: More specific exception
             System.out.println("Child method");
         }
-        
+
         // This would cause compilation error
         /*
         @Override
@@ -73,14 +73,14 @@ public class PolymorphismPitfalls {
         }
         */
     }
-    
+
     // Pitfall 4: Final methods cannot be overridden
     public static class FinalParent {
         public final void finalMethod() {
             System.out.println("Final method");
         }
     }
-    
+
     public static class FinalChild extends FinalParent {
         // This would cause compilation error
         /*
@@ -90,24 +90,24 @@ public class PolymorphismPitfalls {
         }
         */
     }
-    
+
     // Pitfall 5: Private methods are not visible for overriding
     public static class PrivateParent {
         private void privateMethod() {
             System.out.println("Private method");
         }
-        
+
         public void callPrivate() {
             privateMethod();  // Always calls Parent's private method
         }
     }
-    
+
     public static class PrivateChild extends PrivateParent {
         // This is not overriding - it's a new method
         private void privateMethod() {
             System.out.println("Child private method");
         }
-        
+
         // This doesn't override Parent's private method
         public void callPrivate() {
             privateMethod();  // Calls Child's private method

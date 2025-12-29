@@ -7,7 +7,7 @@
 import java.util.*;
 
 public class PerformanceBestPractices {
-    
+
     // BAD: Creating unnecessary objects
     static class BadObjectCreation {
         public String processString(String input) {
@@ -17,7 +17,7 @@ public class PerformanceBestPractices {
             }
             return result;
         }
-        
+
         public List<String> processData(List<String> data) {
             List<String> result = new ArrayList<>();
             for (String item : data) {
@@ -27,7 +27,7 @@ public class PerformanceBestPractices {
             return result;
         }
     }
-    
+
     // GOOD: Efficient object creation
     static class GoodObjectCreation {
         public String processString(String input) {
@@ -37,7 +37,7 @@ public class PerformanceBestPractices {
             }
             return sb.toString();
         }
-        
+
         public List<String> processData(List<String> data) {
             List<String> result = new ArrayList<>(data.size()); // Pre-size
             for (String item : data) {
@@ -47,13 +47,13 @@ public class PerformanceBestPractices {
             return result;
         }
     }
-    
+
     // BAD: Inefficient collection usage
     static class BadCollectionUsage {
         public boolean containsElement(List<String> list, String element) {
             return list.contains(element); // O(n) for ArrayList
         }
-        
+
         public void removeDuplicates(List<String> list) {
             for (int i = 0; i < list.size(); i++) {
                 for (int j = i + 1; j < list.size(); j++) {
@@ -64,11 +64,11 @@ public class PerformanceBestPractices {
                 }
             }
         }
-        
+
         public Map<String, Integer> countWords(String text) {
             Map<String, Integer> wordCount = new HashMap<>();
             String[] words = text.split("\\s+");
-            
+
             for (String word : words) {
                 if (wordCount.containsKey(word)) {
                     wordCount.put(word, wordCount.get(word) + 1);
@@ -76,41 +76,41 @@ public class PerformanceBestPractices {
                     wordCount.put(word, 1);
                 }
             }
-            
+
             return wordCount;
         }
     }
-    
+
     // GOOD: Efficient collection usage
     static class GoodCollectionUsage {
         public boolean containsElement(Set<String> set, String element) {
             return set.contains(element); // O(1) for HashSet
         }
-        
+
         public List<String> removeDuplicates(List<String> list) {
             return new ArrayList<>(new LinkedHashSet<>(list)); // Preserves order, removes duplicates
         }
-        
+
         public Map<String, Integer> countWords(String text) {
             Map<String, Integer> wordCount = new HashMap<>();
             String[] words = text.split("\\s+");
-            
+
             for (String word : words) {
                 wordCount.merge(word, 1, Integer::sum); // Efficient merge operation
             }
-            
+
             return wordCount;
         }
     }
-    
+
     // BAD: Memory leaks
     static class BadMemoryManagement {
         private static List<Object> staticList = new ArrayList<>(); // Static reference
-        
+
         public void addToStaticList(Object obj) {
             staticList.add(obj); // Objects never garbage collected
         }
-        
+
         public List<Object> createLeakyList() {
             List<Object> list = new ArrayList<>();
             // Add large objects but never clear the list
@@ -119,17 +119,17 @@ public class PerformanceBestPractices {
             }
             return list; // List keeps references to all objects
         }
-        
+
         // Inner class holding reference to outer class
         class InnerClass {
             private final Object largeObject = new byte[1024 * 1024]; // 1MB
         }
-        
+
         public InnerClass createInnerClass() {
             return new InnerClass(); // Holds reference to outer instance
         }
     }
-    
+
     // GOOD: Proper memory management
     static class GoodMemoryManagement {
         public List<Object> createEfficientList() {
@@ -140,16 +140,16 @@ public class PerformanceBestPractices {
             }
             return list;
         }
-        
+
         // Static inner class - doesn't hold reference to outer class
         static class StaticInnerClass {
             private final Object largeObject = new byte[1024 * 1024]; // 1MB
         }
-        
+
         public StaticInnerClass createStaticInnerClass() {
             return new StaticInnerClass(); // No reference to outer instance
         }
-        
+
         // Proper cleanup
         public void processAndCleanup(List<Object> data) {
             try {
@@ -163,7 +163,7 @@ public class PerformanceBestPractices {
             }
         }
     }
-    
+
     // BAD: Inefficient string operations
     static class BadStringOperations {
         public String concatenateStrings(List<String> strings) {
@@ -173,7 +173,7 @@ public class PerformanceBestPractices {
             }
             return result;
         }
-        
+
         public String formatMessage(String template, Object... args) {
             String result = template;
             for (int i = 0; i < args.length; i++) {
@@ -182,7 +182,7 @@ public class PerformanceBestPractices {
             return result;
         }
     }
-    
+
     // GOOD: Efficient string operations
     static class GoodStringOperations {
         public String concatenateStrings(List<String> strings) {
@@ -193,11 +193,11 @@ public class PerformanceBestPractices {
             }
             return sb.toString();
         }
-        
+
         public String formatMessage(String template, Object... args) {
             return String.format(template.replace("{", "%s").replace("}", ""), args);
         }
-        
+
         // For complex string building, consider using StringJoiner
         public String joinWithDelimiter(List<String> strings, String delimiter) {
             StringJoiner joiner = new StringJoiner(delimiter);
@@ -205,68 +205,68 @@ public class PerformanceBestPractices {
             return joiner.toString();
         }
     }
-    
+
     public static void demonstratePerformance() {
         List<String> testData = Arrays.asList("hello", "world", "test", "data", "performance");
-        
+
         System.out.println("=== Performance Examples ===");
-        
+
         // Object creation
         BadObjectCreation badCreator = new BadObjectCreation();
         GoodObjectCreation goodCreator = new GoodObjectCreation();
-        
+
         long start = System.nanoTime();
         String badResult = badCreator.processString("Hello World Performance Test");
         long badTime = System.nanoTime() - start;
-        
+
         start = System.nanoTime();
         String goodResult = goodCreator.processString("Hello World Performance Test");
         long goodTime = System.nanoTime() - start;
-        
+
         System.out.println("Bad string processing time: " + badTime + " ns");
         System.out.println("Good string processing time: " + goodTime + " ns");
         System.out.println("Improvement: " + (badTime / goodTime) + "x faster");
-        
+
         // Collection usage
         BadCollectionUsage badCollections = new BadCollectionUsage();
         GoodCollectionUsage goodCollections = new GoodCollectionUsage();
-        
+
         List<String> testList = new ArrayList<>();
         for (int i = 0; i < 1000; i++) {
             testList.add("item" + i);
         }
-        
+
         Set<String> testSet = new HashSet<>(testList);
-        
+
         start = System.nanoTime();
         boolean badContains = badCollections.containsElement(testList, "item500");
         badTime = System.nanoTime() - start;
-        
+
         start = System.nanoTime();
         boolean goodContains = goodCollections.containsElement(testSet, "item500");
         goodTime = System.nanoTime() - start;
-        
+
         System.out.println("\nBad contains check time: " + badTime + " ns");
         System.out.println("Good contains check time: " + goodTime + " ns");
         System.out.println("Improvement: " + (badTime / goodTime) + "x faster");
-        
+
         // String operations
         BadStringOperations badStrings = new BadStringOperations();
         GoodStringOperations goodStrings = new GoodStringOperations();
-        
+
         start = System.nanoTime();
         String badConcat = badStrings.concatenateStrings(testData);
         badTime = System.nanoTime() - start;
-        
+
         start = System.nanoTime();
         String goodConcat = goodStrings.concatenateStrings(testData);
         goodTime = System.nanoTime() - start;
-        
+
         System.out.println("\nBad concatenation time: " + badTime + " ns");
         System.out.println("Good concatenation time: " + goodTime + " ns");
         System.out.println("Improvement: " + (badTime / goodTime) + "x faster");
     }
-    
+
     public static void main(String[] args) {
         demonstratePerformance();
     }

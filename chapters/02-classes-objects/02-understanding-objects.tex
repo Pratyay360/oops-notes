@@ -13,19 +13,19 @@ public class ObjectCreationDemo {
         Student student1 = new Student();  // Default constructor
         Student student2 = new Student("Alice Johnson", 20, "S12345");
         Student student3 = new Student("Bob Smith", 21, "S67890");
-        
+
         // Using object methods
         student2.study();
         student3.takeExam();
-        
+
         // Accessing object fields through getters
         System.out.println("Student name: " + student2.getName());
         System.out.println("Student age: " + student2.getAge());
-        
+
         // Modifying object fields through setters
         student2.setAge(21);
         student2.setName("Alice Johnson-Smith");
-        
+
         // Using toString method
         System.out.println(student2.toString());
         System.out.println(student3);  // toString called automatically
@@ -46,25 +46,25 @@ public class MemoryDemo {
         Student s1 = new Student("John", 20, "S001");
         Student s2 = new Student("Jane", 21, "S002");
         Student s3 = s1;  // s3 references the same object as s1
-        
+
         // Comparing references
         System.out.println("s1 == s2: " + (s1 == s2));  // false
         System.out.println("s1 == s3: " + (s1 == s3));  // true
-        
+
         // Modifying through different references
         s1.setName("John Doe");
         System.out.println("s3 name: " + s3.getName());  // "John Doe"
-        
+
         // Null reference
         Student s4 = null;
         if (s4 != null) {
             System.out.println(s4.getName());
         }
-        
+
         // Garbage collection
         s1 = null;  // Object becomes eligible for garbage collection
         s3 = null;  // Same object, still referenced by s2
-        
+
         // Explicitly request garbage collection (not guaranteed)
         System.gc();
     }

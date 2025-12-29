@@ -16,26 +16,26 @@ Consider making objects immutable when possible. This makes them thread-safe and
 public final class ImmutablePoint {
     private final double x;
     private final double y;
-    
+
     public ImmutablePoint(double x, double y) {
         this.x = x;
         this.y = y;
     }
-    
+
     public double getX() { return x; }
     public double getY() { return y; }
-    
+
     // No setters - object cannot be modified after creation
-    
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (!(obj instanceof ImmutablePoint)) return false;
         ImmutablePoint other = (ImmutablePoint) obj;
-        return Double.compare(x, other.x) == 0 && 
+        return Double.compare(x, other.x) == 0 &&
                Double.compare(y, other.y) == 0;
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hash(x, y);

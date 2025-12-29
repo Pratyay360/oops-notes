@@ -21,7 +21,7 @@ UML (Unified Modeling Language) class diagrams provide a visual representation o
         + setName(name): void
         \end{tabular}
     };
-    
+
     % Course class
     \node[class] (course) at (6,0) {
         \begin{tabular}{l}
@@ -35,7 +35,7 @@ UML (Unified Modeling Language) class diagrams provide a visual representation o
         + getCredits(): int
         \end{tabular}
     };
-    
+
     % Enrollment class (association)
     \node[class] (enrollment) at (3,-4) {
         \begin{tabular}{l}
@@ -47,11 +47,11 @@ UML (Unified Modeling Language) class diagrams provide a visual representation o
         + setGrade(grade): void
         \end{tabular}
     };
-    
+
     % Relationships
     \draw[arrow] (student) -- (enrollment);
     \draw[arrow] (course) -- (enrollment);
-    
+
     % Multiplicity
     \node[above] at (1.5,0) {1};
     \node[above] at (4.5,0) {*};

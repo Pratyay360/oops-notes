@@ -7,7 +7,7 @@ Avoid common mistakes that make exception handling ineffective.
 
 \begin{javacode}{Common Exception Handling Pitfalls}
 public class ExceptionPitfalls {
-    
+
     // Pitfall 1: Catching Exception too broadly
     public void catchTooBroadly() {
         try {
@@ -17,7 +17,7 @@ public class ExceptionPitfalls {
             System.out.println("Something went wrong"); // Not helpful
         }
     }
-    
+
     // Pitfall 2: Swallowing exceptions
     public void swallowExceptions() {
         try {
@@ -27,7 +27,7 @@ public class ExceptionPitfalls {
             // No logging, no re-throwing, no handling
         }
     }
-    
+
     // Pitfall 3: Using exceptions for flow control
     public boolean useExceptionsForFlowControl(String input) {
         try {
@@ -38,13 +38,13 @@ public class ExceptionPitfalls {
             return false;
         }
     }
-    
+
     // Better: Proper validation instead of exception
     public boolean properValidation(String input) {
         if (input == null || input.trim().isEmpty()) {
             return false;
         }
-        
+
         try {
             int number = Integer.parseInt(input);
             return number > 0;
@@ -52,21 +52,21 @@ public class ExceptionPitfalls {
             return false;
         }
     }
-    
+
     // Pitfall 4: Throwing generic exceptions
     public void throwGenericException(String data) {
         if (data == null) {
             throw new RuntimeException("Data is null"); // Not specific
         }
     }
-    
+
     // Better: Throw specific exceptions
     public void throwSpecificException(String data) {
         if (data == null) {
             throw new IllegalArgumentException("Data cannot be null");
         }
     }
-    
+
     // Pitfall 5: Catching but not handling
     public void catchButNotHandle() {
         try {
@@ -78,7 +78,7 @@ public class ExceptionPitfalls {
             // No logging of details
         }
     }
-    
+
     // Better: Proper exception handling
     public void properExceptionHandling() {
         try {
@@ -94,7 +94,7 @@ public class ExceptionPitfalls {
             e.printStackTrace();
         }
     }
-    
+
     // Pitfall 6: Finally block with exceptions
     public void finallyWithExceptions() {
         try {
@@ -110,7 +110,7 @@ public class ExceptionPitfalls {
             }
         }
     }
-    
+
     // Better: Safe finally block
     public void safeFinallyBlock() {
         try {
@@ -127,7 +127,7 @@ public class ExceptionPitfalls {
             }
         }
     }
-    
+
     // Pitfall 7: Over-logging
     public void overLogging() {
         try {
@@ -141,7 +141,7 @@ public class ExceptionPitfalls {
             e.printStackTrace(); // May be too verbose for production
         }
     }
-    
+
     // Better: Appropriate logging
     public void appropriateLogging() {
         try {
@@ -149,37 +149,37 @@ public class ExceptionPitfalls {
         } catch (Exception e) {
             // Log appropriate level of detail
             System.err.println("Error in operation: " + e.getMessage());
-            
+
             // Log stack trace only in debug mode
             if (isDebugMode()) {
                 e.printStackTrace();
             }
-            
+
             // Consider using a logging framework
             logger.error("Operation failed", e);
         }
     }
-    
+
     private void riskyOperation() throws IOException {
         // Simulate risky operation
         if (Math.random() > 0.7) {
             throw new IOException("Simulated I/O error");
         }
     }
-    
+
     private void cleanup() {
         // Simulate cleanup that might fail
         if (Math.random() > 0.8) {
             throw new RuntimeException("Cleanup failed");
         }
     }
-    
+
     private boolean isDebugMode() {
         return System.getProperty("debug", "false").equals("true");
     }
-    
+
     // Mock logger
-    private static final java.util.logging.Logger logger = 
+    private static final java.util.logging.Logger logger =
         java.util.logging.Logger.getLogger(ExceptionPitfalls.class.getName());
 }
 \end{javacode}

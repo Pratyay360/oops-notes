@@ -6,20 +6,20 @@ The \javainline{final} keyword can be used to prevent inheritance or method over
 // Final class cannot be extended
 public final class ImmutableString {
     private final String value;
-    
+
     public ImmutableString(String value) {
         this.value = value;
     }
-    
+
     public String getValue() {
         return value;
     }
-    
+
     // Final method cannot be overridden
     public final int getLength() {
         return value.length();
     }
-    
+
     // This class cannot be extended
 }
 
@@ -33,12 +33,12 @@ public class ParentClass {
     public final void finalMethod() {
         System.out.println("This is a final method");
     }
-    
+
     // Regular method - can be overridden
     public void regularMethod() {
         System.out.println("This is a regular method");
     }
-    
+
     // Final static method - cannot be hidden
     public static final void staticFinalMethod() {
         System.out.println("This is a final static method");
@@ -51,13 +51,13 @@ public class ChildClass extends ParentClass {
     public void regularMethod() {
         System.out.println("Overridden regular method");
     }
-    
+
     // This would cause compilation error
     // @Override
     // public void finalMethod() {
     //     System.out.println("Cannot override final method");
     // }
-    
+
     // This would cause compilation error
     // public static void staticFinalMethod() {
     //     System.out.println("Cannot hide final static method");

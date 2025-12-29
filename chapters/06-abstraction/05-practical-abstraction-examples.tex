@@ -8,12 +8,12 @@ public abstract class DatabaseConnection {
     protected String connectionString;
     protected boolean isConnected;
     protected String databaseType;
-    
+
     public DatabaseConnection(String connectionString) {
         this.connectionString = connectionString;
         this.isConnected = false;
     }
-    
+
     // Abstract methods - implementation depends on database type
     public abstract void connect() throws DatabaseException;
     public abstract void disconnect() throws DatabaseException;
@@ -22,22 +22,22 @@ public abstract class DatabaseConnection {
     public abstract void beginTransaction() throws DatabaseException;
     public abstract void commitTransaction() throws DatabaseException;
     public abstract void rollbackTransaction() throws DatabaseException;
-    
+
     // Concrete methods - common to all database connections
     public boolean isConnected() {
         return isConnected;
     }
-    
+
     public String getDatabaseType() {
         return databaseType;
     }
-    
+
     // Template method for safe query execution
     public final ResultSet safeExecuteQuery(String sql) {
         if (!isConnected) {
             throw new DatabaseException("Not connected to database");
         }
-        
+
         try {
             return executeQuery(sql);
         } catch (DatabaseException e) {
@@ -45,16 +45,16 @@ public abstract class DatabaseConnection {
             return null;
         }
     }
-    
+
     // Template method for transaction handling
     public final void executeInTransaction(List<String> sqlStatements) {
         try {
             beginTransaction();
-            
+
             for (String sql : sqlStatements) {
                 executeUpdate(sql);
             }
-            
+
             commitTransaction();
             System.out.println("Transaction completed successfully");
         } catch (DatabaseException e) {
@@ -71,13 +71,13 @@ public abstract class DatabaseConnection {
 // Concrete implementation for MySQL
 public class MySQLConnection extends DatabaseConnection {
     private Connection connection;
-    
+
     public MySQLConnection(String host, String database, String username, String password) {
-        super("jdbc:mysql://" + host + "/" + database + 
+        super("jdbc:mysql://" + host + "/" + database +
               "?user=" + username + "&password=" + password);
         this.databaseType = "MySQL";
     }
-    
+
     @Override
     public void connect() throws DatabaseException {
         try {
@@ -89,7 +89,7 @@ public class MySQLConnection extends DatabaseConnection {
             throw new DatabaseException("Failed to connect to MySQL: " + e.getMessage());
         }
     }
-    
+
     @Override
     public void disconnect() throws DatabaseException {
         try {
@@ -102,7 +102,7 @@ public class MySQLConnection extends DatabaseConnection {
             throw new DatabaseException("Failed to disconnect from MySQL: " + e.getMessage());
         }
     }
-    
+
     @Override
     public ResultSet executeQuery(String sql) throws DatabaseException {
         try {
@@ -112,7 +112,7 @@ public class MySQLConnection extends DatabaseConnection {
             throw new DatabaseException("Query execution failed: " + e.getMessage());
         }
     }
-    
+
     @Override
     public int executeUpdate(String sql) throws DatabaseException {
         try {
@@ -122,7 +122,7 @@ public class MySQLConnection extends DatabaseConnection {
             throw new DatabaseException("Update execution failed: " + e.getMessage());
         }
     }
-    
+
     @Override
     public void beginTransaction() throws DatabaseException {
         try {
@@ -132,7 +132,7 @@ public class MySQLConnection extends DatabaseConnection {
             throw new DatabaseException("Failed to start transaction: " + e.getMessage());
         }
     }
-    
+
     @Override
     public void commitTransaction() throws DatabaseException {
         try {
@@ -143,7 +143,7 @@ public class MySQLConnection extends DatabaseConnection {
             throw new DatabaseException("Failed to commit transaction: " + e.getMessage());
         }
     }
-    
+
     @Override
     public void rollbackTransaction() throws DatabaseException {
         try {
@@ -161,7 +161,7 @@ class DatabaseException extends Exception {
     public DatabaseException(String message) {
         super(message);
     }
-    
+
     public DatabaseException(String message, Throwable cause) {
         super(message, cause);
     }
@@ -182,24 +182,24 @@ public interface PaymentProcessor {
     boolean refundPayment(String transactionId, double amount) throws PaymentException;
     PaymentStatus getPaymentStatus(String transactionId);
     List<Transaction> getTransactionHistory(String customerId);
-    
+
     // Default methods for common functionality
     default boolean validatePaymentDetails(PaymentDetails details) {
-        return details != null && 
-               details.getAmount() > 0 && 
+        return details != null &&
+               details.getAmount() > 0 &&
                details.getCurrency() != null &&
                details.getCustomerId() != null;
     }
-    
+
     default String generateTransactionId() {
-        return "TXN" + System.currentTimeMillis() + 
+        return "TXN" + System.currentTimeMillis() +
                (int)(Math.random() * 1000);
     }
-    
-    default void logTransaction(String transactionId, PaymentDetails details, 
+
+    default void logTransaction(String transactionId, PaymentDetails details,
                               boolean success) {
         String status = success ? "SUCCESS" : "FAILED";
-        System.out.println("[" + status + "] Transaction " + transactionId + 
+        System.out.println("[" + status + "] Transaction " + transactionId +
                           ": " + details.getAmount() + " " + details.getCurrency());
     }
 }
@@ -209,13 +209,13 @@ public abstract class AbstractPaymentProcessor implements PaymentProcessor {
     protected String merchantId;
     protected String apiKey;
     protected boolean isTestMode;
-    
+
     public AbstractPaymentProcessor(String merchantId, String apiKey, boolean isTestMode) {
         this.merchantId = merchantId;
         this.apiKey = apiKey;
         this.isTestMode = isTestMode;
     }
-    
+
     // Template method for payment processing
     @Override
     public final boolean processPayment(PaymentDetails details) throws PaymentException {
@@ -223,73 +223,73 @@ public abstract class AbstractPaymentProcessor implements PaymentProcessor {
         if (!validatePaymentDetails(details)) {
             throw new PaymentException("Invalid payment details");
         }
-        
+
         // Generate transaction ID
         String transactionId = generateTransactionId();
-        
+
         try {
             // Pre-processing hook
             preProcessPayment(details);
-            
+
             // Actual processing (implemented by subclasses)
             boolean success = doProcessPayment(transactionId, details);
-            
+
             // Post-processing hook
             postProcessPayment(transactionId, details, success);
-            
+
             // Log transaction
             logTransaction(transactionId, details, success);
-            
+
             return success;
         } catch (Exception e) {
             logTransaction(transactionId, details, false);
             throw new PaymentException("Payment processing failed: " + e.getMessage(), e);
         }
     }
-    
+
     // Hook methods for subclasses to override
     protected void preProcessPayment(PaymentDetails details) {
         System.out.println("Pre-processing payment for customer " + details.getCustomerId());
     }
-    
-    protected abstract boolean doProcessPayment(String transactionId, PaymentDetails details) 
+
+    protected abstract boolean doProcessPayment(String transactionId, PaymentDetails details)
             throws PaymentException;
-    
-    protected void postProcessPayment(String transactionId, PaymentDetails details, 
+
+    protected void postProcessPayment(String transactionId, PaymentDetails details,
                                    boolean success) {
-        System.out.println("Post-processing payment " + transactionId + 
+        System.out.println("Post-processing payment " + transactionId +
                           ", success: " + success);
     }
-    
+
     // Common implementation for refund
     @Override
     public boolean refundPayment(String transactionId, double amount) throws PaymentException {
         if (amount <= 0) {
             throw new PaymentException("Refund amount must be positive");
         }
-        
+
         return doRefundPayment(transactionId, amount);
     }
-    
-    protected abstract boolean doRefundPayment(String transactionId, double amount) 
+
+    protected abstract boolean doRefundPayment(String transactionId, double amount)
             throws PaymentException;
 }
 
 // Credit card processor implementation
 public class CreditCardProcessor extends AbstractPaymentProcessor {
     private String gatewayUrl;
-    
-    public CreditCardProcessor(String merchantId, String apiKey, 
+
+    public CreditCardProcessor(String merchantId, String apiKey,
                              String gatewayUrl, boolean isTestMode) {
         super(merchantId, apiKey, isTestMode);
         this.gatewayUrl = gatewayUrl;
     }
-    
+
     @Override
-    protected boolean doProcessPayment(String transactionId, PaymentDetails details) 
+    protected boolean doProcessPayment(String transactionId, PaymentDetails details)
             throws PaymentException {
         System.out.println("Processing credit card payment via " + gatewayUrl);
-        
+
         // Simulate credit card processing
         if (isTestMode) {
             System.out.println("TEST MODE: Simulating credit card processing");
@@ -300,21 +300,21 @@ public class CreditCardProcessor extends AbstractPaymentProcessor {
             return true;  // Simplified for example
         }
     }
-    
+
     @Override
-    protected boolean doRefundPayment(String transactionId, double amount) 
+    protected boolean doRefundPayment(String transactionId, double amount)
             throws PaymentException {
-        System.out.println("Refunding credit card payment " + transactionId + 
+        System.out.println("Refunding credit card payment " + transactionId +
                           ", amount: " + amount);
         return true;  // Simplified for example
     }
-    
+
     @Override
     public PaymentStatus getPaymentStatus(String transactionId) {
         // Simulate status check
         return Math.random() > 0.5 ? PaymentStatus.COMPLETED : PaymentStatus.PENDING;
     }
-    
+
     @Override
     public List<Transaction> getTransactionHistory(String customerId) {
         // Return mock transaction history
@@ -328,18 +328,18 @@ public class CreditCardProcessor extends AbstractPaymentProcessor {
 // PayPal processor implementation
 public class PayPalProcessor extends AbstractPaymentProcessor {
     private String apiEndpoint;
-    
-    public PayPalProcessor(String merchantId, String apiKey, 
+
+    public PayPalProcessor(String merchantId, String apiKey,
                          String apiEndpoint, boolean isTestMode) {
         super(merchantId, apiKey, isTestMode);
         this.apiEndpoint = apiEndpoint;
     }
-    
+
     @Override
-    protected boolean doProcessPayment(String transactionId, PaymentDetails details) 
+    protected boolean doProcessPayment(String transactionId, PaymentDetails details)
             throws PaymentException {
         System.out.println("Processing PayPal payment via " + apiEndpoint);
-        
+
         // Simulate PayPal processing
         if (isTestMode) {
             System.out.println("TEST MODE: Simulating PayPal processing");
@@ -350,21 +350,21 @@ public class PayPalProcessor extends AbstractPaymentProcessor {
             return true;  // Simplified for example
         }
     }
-    
+
     @Override
-    protected boolean doRefundPayment(String transactionId, double amount) 
+    protected boolean doRefundPayment(String transactionId, double amount)
             throws PaymentException {
-        System.out.println("Refunding PayPal payment " + transactionId + 
+        System.out.println("Refunding PayPal payment " + transactionId +
                           ", amount: " + amount);
         return true;  // Simplified for example
     }
-    
+
     @Override
     public PaymentStatus getPaymentStatus(String transactionId) {
         // Simulate status check
         return PaymentStatus.COMPLETED;
     }
-    
+
     @Override
     public List<Transaction> getTransactionHistory(String customerId) {
         // Return mock transaction history
@@ -381,14 +381,14 @@ class PaymentDetails {
     private double amount;
     private String currency;
     private String paymentMethod;
-    
+
     public PaymentDetails(String customerId, double amount, String currency, String paymentMethod) {
         this.customerId = customerId;
         this.amount = amount;
         this.currency = currency;
         this.paymentMethod = paymentMethod;
     }
-    
+
     // Getters
     public String getCustomerId() { return customerId; }
     public double getAmount() { return amount; }
@@ -406,8 +406,8 @@ class Transaction {
     private double amount;
     private String currency;
     private PaymentStatus status;
-    
-    public Transaction(String transactionId, String customerId, double amount, 
+
+    public Transaction(String transactionId, String customerId, double amount,
                      String currency, PaymentStatus status) {
         this.transactionId = transactionId;
         this.customerId = customerId;
@@ -415,7 +415,7 @@ class Transaction {
         this.currency = currency;
         this.status = status;
     }
-    
+
     // Getters
     public String getTransactionId() { return transactionId; }
     public String getCustomerId() { return customerId; }
@@ -428,7 +428,7 @@ class PaymentException extends Exception {
     public PaymentException(String message) {
         super(message);
     }
-    
+
     public PaymentException(String message, Throwable cause) {
         super(message, cause);
     }

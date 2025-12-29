@@ -8,11 +8,11 @@ Code against interfaces rather than concrete classes to maximize flexibility.
 // Good: Programming to interface
 public class DataProcessor {
     private List<String> data;  // Interface reference
-    
+
     public DataProcessor() {
         this.data = new ArrayList<>();  // Concrete implementation
     }
-    
+
     public void processData(Processor processor) {  // Interface parameter
         processor.process(data);
     }
@@ -21,11 +21,11 @@ public class DataProcessor {
 // Bad: Programming to implementation
 public class DataProcessorBad {
     private ArrayList<String> data;  // Concrete reference
-    
+
     public DataProcessorBad() {
         this.data = new ArrayList<>();
     }
-    
+
     public void processData(SpecificProcessor processor) {  // Concrete parameter
         processor.process(data);
     }
@@ -77,24 +77,24 @@ abstract class Shape {
 
 class Circle extends Shape {
     private double radius;
-    
+
     @Override
     public void render() {
         System.out.println("Rendering circle with radius " + radius);
     }
-    
+
     public double getRadius() { return radius; }
 }
 
 class Rectangle extends Shape {
     private double width;
     private double height;
-    
+
     @Override
     public void render() {
         System.out.println("Rendering rectangle " + width + "x" + height);
     }
-    
+
     public double getWidth() { return width; }
     public double getHeight() { return height; }
 }

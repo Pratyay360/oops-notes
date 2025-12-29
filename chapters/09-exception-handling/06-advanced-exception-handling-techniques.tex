@@ -7,14 +7,14 @@
 // Chain of Responsibility Pattern for Exception Handling
 public abstract class ExceptionHandler {
     protected ExceptionHandler nextHandler;
-    
+
     public ExceptionHandler setNext(ExceptionHandler handler) {
         this.nextHandler = handler;
         return handler;
     }
-    
+
     public abstract boolean handle(Exception exception, String context);
-    
+
     protected boolean passToNext(Exception exception, String context) {
         if (nextHandler != null) {
             return nextHandler.handle(exception, context);
@@ -24,24 +24,24 @@ public abstract class ExceptionHandler {
 }
 
 public class DatabaseExceptionHandler extends ExceptionHandler {
-    
+
     @Override
     public boolean handle(Exception exception, String context) {
         if (exception instanceof SQLException) {
             System.err.println("Database error in " + context + ": " + exception.getMessage());
-            
+
             // Try to recover
             if (exception.getMessage().contains("connection")) {
                 System.err.println("Attempting to reconnect to database...");
                 return attemptReconnection();
             }
-            
+
             return false;
         }
-        
+
         return passToNext(exception, context);
     }
-    
+
     private boolean attemptReconnection() {
         try {
             // Simulate reconnection attempt
@@ -56,25 +56,25 @@ public class DatabaseExceptionHandler extends ExceptionHandler {
 }
 
 public class NetworkExceptionHandler extends ExceptionHandler {
-    
+
     @Override
     public boolean handle(Exception exception, String context) {
-        if (exception instanceof IOException || 
+        if (exception instanceof IOException ||
             exception instanceof java.net.ConnectException) {
             System.err.println("Network error in " + context + ": " + exception.getMessage());
-            
+
             // Try to recover
             if (exception.getMessage().contains("timeout")) {
                 System.err.println("Retrying with timeout...");
                 return retryWithTimeout();
             }
-            
+
             return false;
         }
-        
+
         return passToNext(exception, context);
     }
-    
+
     private boolean retryWithTimeout() {
         try {
             // Simulate retry with longer timeout
@@ -89,23 +89,23 @@ public class NetworkExceptionHandler extends ExceptionHandler {
 }
 
 public class ValidationExceptionHandler extends ExceptionHandler {
-    
+
     @Override
     public boolean handle(Exception exception, String context) {
-        if (exception instanceof IllegalArgumentException || 
+        if (exception instanceof IllegalArgumentException ||
             exception instanceof NumberFormatException) {
             System.err.println("Validation error in " + context + ": " + exception.getMessage());
-            
+
             // Provide user-friendly error message
             String userMessage = generateUserFriendlyMessage(exception);
             System.err.println("User message: " + userMessage);
-            
+
             return true; // Handled
         }
-        
+
         return passToNext(exception, context);
     }
-    
+
     private String generateUserFriendlyMessage(Exception exception) {
         if (exception.getMessage().contains("email")) {
             return "Please enter a valid email address";
@@ -120,7 +120,7 @@ public class ValidationExceptionHandler extends ExceptionHandler {
 }
 
 public class DefaultExceptionHandler extends ExceptionHandler {
-    
+
     @Override
     public boolean handle(Exception exception, String context) {
         System.err.println("Unhandled exception in " + context + ":");
@@ -128,13 +128,13 @@ public class DefaultExceptionHandler extends ExceptionHandler {
         System.err.println("  Message: " + exception.getMessage());
         System.err.println("  Stack trace:");
         exception.printStackTrace();
-        
+
         // Log to file or external service
         logException(exception, context);
-        
+
         return true; // Always handled
     }
-    
+
     private void logException(Exception exception, String context) {
         try (PrintWriter writer = new PrintWriter(new FileWriter("error.log", true))) {
             writer.println("[" + java.time.LocalDateTime.now() + "] " + context + ": " + exception.toString());
@@ -149,29 +149,29 @@ public class DefaultExceptionHandler extends ExceptionHandler {
 // Exception handling context
 public class ExceptionHandlingContext {
     private ExceptionHandler firstHandler;
-    
+
     public ExceptionHandlingContext() {
         setupHandlerChain();
     }
-    
+
     private void setupHandlerChain() {
         ExceptionHandler databaseHandler = new DatabaseExceptionHandler();
         ExceptionHandler networkHandler = new NetworkExceptionHandler();
         ExceptionHandler validationHandler = new ValidationExceptionHandler();
         ExceptionHandler defaultHandler = new DefaultExceptionHandler();
-        
+
         // Set up the chain
         databaseHandler.setNext(networkHandler)
                      .setNext(validationHandler)
                      .setNext(defaultHandler);
-        
+
         this.firstHandler = databaseHandler;
     }
-    
+
     public boolean handleException(Exception exception, String context) {
         return firstHandler.handle(exception, context);
     }
-    
+
     public void executeWithHandling(Runnable operation, String context) {
         try {
             operation.run();
@@ -179,7 +179,7 @@ public class ExceptionHandlingContext {
             handleException(e, context);
         }
     }
-    
+
     public <T> T executeWithHandling(java.util.concurrent.Callable<T> operation, String context) {
         try {
             return operation.call();
@@ -192,7 +192,7 @@ public class ExceptionHandlingContext {
 
 // Template Method Pattern for Exception Handling
 public abstract class RobustOperation {
-    
+
     public final void execute() {
         try {
             preOperation();
@@ -206,31 +206,31 @@ public abstract class RobustOperation {
             cleanup();
         }
     }
-    
+
     protected void preOperation() throws Exception {
         // Default implementation - can be overridden
         System.out.println("Starting operation: " + getOperationName());
     }
-    
+
     protected abstract void doOperation() throws Exception;
-    
+
     protected void postOperation() throws Exception {
         // Default implementation - can be overridden
         System.out.println("Operation completed successfully: " + getOperationName());
     }
-    
+
     protected void handleException(Exception e) {
         System.err.println("Error in " + getOperationName() + ": " + e.getMessage());
         logError(e);
     }
-    
+
     protected void cleanup() {
         // Default implementation - can be overridden
         System.out.println("Cleaning up resources for: " + getOperationName());
     }
-    
+
     protected abstract String getOperationName();
-    
+
     private void logError(Exception e) {
         // Log error details
         System.err.println("Error details:");
@@ -243,12 +243,12 @@ public abstract class RobustOperation {
 public class FileOperation extends RobustOperation {
     private String filename;
     private String content;
-    
+
     public FileOperation(String filename, String content) {
         this.filename = filename;
         this.content = content;
     }
-    
+
     @Override
     protected void doOperation() throws Exception {
         try (FileWriter writer = new FileWriter(filename)) {
@@ -256,12 +256,12 @@ public class FileOperation extends RobustOperation {
             System.out.println("Content written to file: " + filename);
         }
     }
-    
+
     @Override
     protected String getOperationName() {
         return "File Write Operation";
     }
-    
+
     @Override
     protected void cleanup() {
         System.out.println("File operation cleanup completed");
@@ -271,12 +271,12 @@ public class FileOperation extends RobustOperation {
 public class DatabaseOperation extends RobustOperation {
     private String sql;
     private DatabaseConnection connection;
-    
+
     public DatabaseOperation(DatabaseConnection connection, String sql) {
         this.connection = connection;
         this.sql = sql;
     }
-    
+
     @Override
     protected void doOperation() throws Exception {
         connection.connect();
@@ -287,12 +287,12 @@ public class DatabaseOperation extends RobustOperation {
             connection.disconnect();
         }
     }
-    
+
     @Override
     protected String getOperationName() {
         return "Database Operation";
     }
-    
+
     @Override
     protected void cleanup() {
         if (connection != null) {
@@ -308,7 +308,7 @@ public class DatabaseOperation extends RobustOperation {
 // Mock database connection
 class DatabaseConnection {
     private boolean connected;
-    
+
     public void connect() throws SQLException {
         if (!connected) {
             // Simulate connection
@@ -316,7 +316,7 @@ class DatabaseConnection {
             System.out.println("Database connected");
         }
     }
-    
+
     public void disconnect() throws SQLException {
         if (connected) {
             // Simulate disconnection
@@ -324,7 +324,7 @@ class DatabaseConnection {
             System.out.println("Database disconnected");
         }
     }
-    
+
     public void executeUpdate(String sql) throws SQLException {
         if (!connected) {
             throw new SQLException("Not connected to database");

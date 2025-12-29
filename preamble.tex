@@ -116,8 +116,8 @@
     bottomrule=0.5pt,
     title={#2},
     fonttitle=\bfseries\color{white},
-    coltitle=blue!70!black,
-    colbacktitle=blue!15!white,
+    coltitle=white,
+    colbacktitle=blue!60!black,
     before skip=12pt,
     after skip=12pt
 }
@@ -164,6 +164,32 @@
     fonttitle=\bfseries,
     before skip=10pt,
     after skip=10pt
+}
+
+% Alternative code environment with different styling for emphasis
+\newtcblisting{javacodehigh}[2][]{
+    listing only,
+    listing engine=listings,
+    breakable,
+    enhanced,
+    listing options={
+        style=JavaStyle,
+        texcl=false,
+        #1
+    },
+    colback=yellow!5!white,
+    colframe=orange!70!black,
+    arc=3pt,
+    leftrule=2pt,
+    rightrule=0.5pt,
+    toprule=0.5pt,
+    bottomrule=0.5pt,
+    title={#2},
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    colbacktitle=orange!70!black,
+    before skip=12pt,
+    after skip=12pt
 }
 
 % ==================== DIAGRAM PACKAGES ====================
@@ -236,6 +262,9 @@
 \usepackage{caption}
 \setcounter{LTchunksize}{20}
 
+% ==================== ADDITIONAL FORMATTING PACKAGES ====================
+\usepackage{microtype} % Improves typography
+
 % ==================== DOCUMENT OPTIMIZATION ====================
 % Reduce overfull/underfull box warnings
 \tolerance=2000
@@ -255,10 +284,16 @@
 \setlength{\parskip}{0.6em plus 0.2em minus 0.1em}
 \setlength{\parindent}{0pt}
 
+% Consistent spacing for lists
+\usepackage{enumitem}
+\setlist[enumerate]{itemsep=0.5em, topsep=0.5em}
+\setlist[itemize]{itemsep=0.5em, topsep=0.5em}
+
 % ==================== CUSTOM COMMANDS ====================
 
 % Inline Java code
 \newcommand{\java}[1]{\texttt{\color{javapurple}#1}}
+\newcommand{\javainline}[1]{\texttt{\color{javapurple}#1}}
 
 % Conceptual emphasis
 \newcommand{\concept}[1]{\textbf{\color{blue!70!black}#1}}
@@ -268,6 +303,9 @@
 
 % Highlighting
 \newcommand{\highlight}[1]{\textbf{\color{orange!70!black}#1}}
+
+% Code snippets in running text
+\newcommand{\code}[1]{\texttt{#1}}
 
 % Symbols
 \newcommand{\xmark}{\ensuremath{\times}}
@@ -345,6 +383,10 @@
 \usepackage{imakeidx}
 \makeindex[columns=2, title=Index, intoc]
 
+% ==================== CROSS-REFERENCING ====================
+\usepackage{varioref} % Enhanced cross-referencing with page numbers
+\usepackage{cleveref} % Intelligent cross-referencing
+
 % ==================== HYPERREF (LOAD LAST) ====================
 \usepackage{hyperref}
 \hypersetup{
@@ -355,8 +397,8 @@
     bookmarksopen=true,
     bookmarksnumbered=true,
     pdfstartview=FitH,
-    pdftitle={Java Programming Guide},
-    pdfauthor={Your Name},
+    pdftitle={Object-Oriented Programming with Java},
+    pdfauthor={Author Name},
     pdfsubject={Java Programming},
     pdfkeywords={Java, Programming, OOP}
 }

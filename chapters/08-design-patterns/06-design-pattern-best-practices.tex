@@ -15,49 +15,49 @@ Start with the simplest solution that works, then refactor to patterns if needed
 
 \begin{javacode}{Pattern Usage Best Practices}
 public class PatternBestPractices {
-    
+
     // Good: Simple solution that evolves to pattern when needed
     public class SimpleLogger {
         private List<String> logs = new ArrayList<>();
-        
+
         public void log(String message) {
             logs.add(message);
             System.out.println(message);
         }
-        
+
         public List<String> getLogs() {
             return new ArrayList<>(logs);
         }
     }
-    
+
     // Bad: Using Singleton when not needed
     public class UnnecessarySingleton {
         private static UnnecessarySingleton instance;
-        
+
         private UnnecessarySingleton() {}
-        
+
         public static UnnecessarySingleton getInstance() {
             if (instance == null) {
                 instance = new UnnecessarySingleton();
             }
             return instance;
         }
-        
+
         public void doSomething() {
             // This doesn't need to be a singleton
         }
     }
-    
+
     // Good: Pattern used appropriately
     public class AppropriateSingleton {
         private static AppropriateSingleton instance;
         private Connection databaseConnection;
-        
+
         private AppropriateSingleton() {
             // Expensive resource initialization
             databaseConnection = createDatabaseConnection();
         }
-        
+
         public static AppropriateSingleton getInstance() {
             if (instance == null) {
                 synchronized (AppropriateSingleton.class) {
@@ -68,36 +68,36 @@ public class PatternBestPractices {
             }
             return instance;
         }
-        
+
         private Connection createDatabaseConnection() {
             // Complex connection logic
             return null; // Simplified
         }
-        
+
         public Connection getConnection() {
             return databaseConnection;
         }
     }
-    
+
     // Good: Factory for object creation with variations
     public interface Vehicle {
         void drive();
     }
-    
+
     public class Car implements Vehicle {
         @Override
         public void drive() {
             System.out.println("Driving a car");
         }
     }
-    
+
     public class Motorcycle implements Vehicle {
         @Override
         public void drive() {
             System.out.println("Riding a motorcycle");
         }
     }
-    
+
     public class VehicleFactory {
         public static Vehicle createVehicle(String type) {
             switch (type.toLowerCase()) {
@@ -110,7 +110,7 @@ public class PatternBestPractices {
             }
         }
     }
-    
+
     // Bad: Factory when simple instantiation would work
     public class UnnecessaryFactory {
         public static SimpleLogger createLogger() {

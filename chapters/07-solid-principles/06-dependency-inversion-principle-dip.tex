@@ -14,22 +14,22 @@ The \concept{Dependency Inversion Principle} states that:
 \begin{javacode}{DIP Violation - High-Level Depends on Low-Level}
 // Bad: High-level module depends directly on low-level modules
 public class LightBulb {
-    
+
     public void turnOn() {
         System.out.println("Light bulb is on");
     }
-    
+
     public void turnOff() {
         System.out.println("Light bulb is off");
     }
 }
 
 public class Fan {
-    
+
     public void turnOn() {
         System.out.println("Fan is on");
     }
-    
+
     public void turnOff() {
         System.out.println("Fan is off");
     }
@@ -39,34 +39,34 @@ public class Fan {
 public class Switch {
     private LightBulb lightBulb;
     private Fan fan;
-    
+
     public Switch(LightBulb lightBulb, Fan fan) {
         this.lightBulb = lightBulb;
         this.fan = fan;
     }
-    
+
     public void turnOnLight() {
         lightBulb.turnOn();
     }
-    
+
     public void turnOffLight() {
         lightBulb.turnOff();
     }
-    
+
     public void turnOnFan() {
         fan.turnOn();
     }
-    
+
     public void turnOffFan() {
         fan.turnOff();
     }
-    
+
     // What if we want to add a new device? We need to modify Switch!
 }
 
 // Another example with notification system
 public class EmailNotification {
-    
+
     public void sendEmail(String recipient, String subject, String message) {
         System.out.println("Sending email to " + recipient);
         System.out.println("Subject: " + subject);
@@ -75,7 +75,7 @@ public class EmailNotification {
 }
 
 public class SMSNotification {
-    
+
     public void sendSMS(String phoneNumber, String message) {
         System.out.println("Sending SMS to " + phoneNumber);
         System.out.println("Message: " + message);
@@ -86,37 +86,37 @@ public class SMSNotification {
 public class NotificationService {
     private EmailNotification emailNotification;
     private SMSNotification smsNotification;
-    
+
     public NotificationService() {
         this.emailNotification = new EmailNotification();
         this.smsNotification = new SMSNotification();
     }
-    
+
     public void sendWelcomeEmail(String email, String name) {
         String subject = "Welcome!";
         String message = "Welcome " + name + " to our service!";
         emailNotification.sendEmail(email, subject, message);
     }
-    
+
     public void sendAppointmentSMS(String phone, String appointment) {
         String message = "You have an appointment: " + appointment;
         smsNotification.sendSMS(phone, message);
     }
-    
+
     // What if we want to add push notifications? Need to modify this class!
 }
 
 // Database example
 public class MySQLDatabase {
-    
+
     public void connect() {
         System.out.println("Connecting to MySQL database");
     }
-    
+
     public void executeQuery(String sql) {
         System.out.println("Executing MySQL query: " + sql);
     }
-    
+
     public void disconnect() {
         System.out.println("Disconnecting from MySQL database");
     }
@@ -125,25 +125,25 @@ public class MySQLDatabase {
 // High-level module depends on specific database
 public class UserService {
     private MySQLDatabase database;
-    
+
     public UserService() {
         this.database = new MySQLDatabase();
     }
-    
+
     public void saveUser(String name, String email) {
         database.connect();
         String sql = "INSERT INTO users (name, email) VALUES ('" + name + "', '" + email + "')";
         database.executeQuery(sql);
         database.disconnect();
     }
-    
+
     public List<String> getAllUsers() {
         database.connect();
         database.executeQuery("SELECT * FROM users");
         database.disconnect();
         return List.of(); // Simplified
     }
-    
+
     // What if we want to switch to PostgreSQL? Need to modify this class!
 }
 \end{javacode}
@@ -171,26 +171,26 @@ public interface SpeedControllable extends Switchable {
 public class LightBulb implements Switchable, Dimmable {
     private boolean isOn;
     private int brightness;
-    
+
     public LightBulb() {
         this.isOn = false;
         this.brightness = 0;
     }
-    
+
     @Override
     public void turnOn() {
         isOn = true;
         brightness = 100;
         System.out.println("Light bulb is on at full brightness");
     }
-    
+
     @Override
     public void turnOff() {
         isOn = false;
         brightness = 0;
         System.out.println("Light bulb is off");
     }
-    
+
     @Override
     public void setBrightness(int level) {
         if (level >= 0 && level <= 100) {
@@ -199,12 +199,12 @@ public class LightBulb implements Switchable, Dimmable {
             System.out.println("Light bulb brightness set to " + level + "%");
         }
     }
-    
+
     @Override
     public int getBrightness() {
         return brightness;
     }
-    
+
     public boolean isOn() {
         return isOn;
     }
@@ -213,26 +213,26 @@ public class LightBulb implements Switchable, Dimmable {
 public class Fan implements Switchable, SpeedControllable {
     private boolean isOn;
     private int speed;
-    
+
     public Fan() {
         this.isOn = false;
         this.speed = 0;
     }
-    
+
     @Override
     public void turnOn() {
         isOn = true;
         speed = 1;
         System.out.println("Fan is on at speed 1");
     }
-    
+
     @Override
     public void turnOff() {
         isOn = false;
         speed = 0;
         System.out.println("Fan is off");
     }
-    
+
     @Override
     public void setSpeed(int speed) {
         if (speed >= 0 && speed <= 5) {
@@ -241,12 +241,12 @@ public class Fan implements Switchable, SpeedControllable {
             System.out.println("Fan speed set to " + speed);
         }
     }
-    
+
     @Override
     public int getSpeed() {
         return speed;
     }
-    
+
     public boolean isOn() {
         return isOn;
     }
@@ -256,27 +256,27 @@ public class AirConditioner implements Switchable, SpeedControllable {
     private boolean isOn;
     private int speed;
     private int temperature;
-    
+
     public AirConditioner() {
         this.isOn = false;
         this.speed = 0;
         this.temperature = 22; // Default temperature
     }
-    
+
     @Override
     public void turnOn() {
         isOn = true;
         speed = 2;
         System.out.println("Air conditioner is on at speed 2, temperature " + temperature + "°C");
     }
-    
+
     @Override
     public void turnOff() {
         isOn = false;
         speed = 0;
         System.out.println("Air conditioner is off");
     }
-    
+
     @Override
     public void setSpeed(int speed) {
         if (speed >= 0 && speed <= 5) {
@@ -285,23 +285,23 @@ public class AirConditioner implements Switchable, SpeedControllable {
             System.out.println("AC speed set to " + speed);
         }
     }
-    
+
     @Override
     public int getSpeed() {
         return speed;
     }
-    
+
     public void setTemperature(int temperature) {
         if (temperature >= 16 && temperature <= 30) {
             this.temperature = temperature;
             System.out.println("AC temperature set to " + temperature + "°C");
         }
     }
-    
+
     public int getTemperature() {
         return temperature;
     }
-    
+
     public boolean isOn() {
         return isOn;
     }
@@ -311,12 +311,12 @@ public class AirConditioner implements Switchable, SpeedControllable {
 public class SmartSwitch {
     private Switchable device;
     private String name;
-    
+
     public SmartSwitch(String name, Switchable device) {
         this.name = name;
         this.device = device;
     }
-    
+
     public void press() {
         if (isDeviceOn()) {
             device.turnOff();
@@ -326,17 +326,17 @@ public class SmartSwitch {
             System.out.println(name + " turned on");
         }
     }
-    
+
     public void turnOn() {
         device.turnOn();
         System.out.println(name + " turned on");
     }
-    
+
     public void turnOff() {
         device.turnOff();
         System.out.println(name + " turned off");
     }
-    
+
     private boolean isDeviceOn() {
         if (device instanceof LightBulb) {
             return ((LightBulb) device).isOn();
@@ -347,7 +347,7 @@ public class SmartSwitch {
         }
         return false;
     }
-    
+
     public String getName() {
         return name;
     }
@@ -356,28 +356,28 @@ public class SmartSwitch {
 // Advanced switch for dimmable devices
 public class DimmerSwitch extends SmartSwitch {
     private Dimmable dimmableDevice;
-    
+
     public DimmerSwitch(String name, Dimmable device) {
         super(name, device);
         this.dimmableDevice = device;
     }
-    
+
     public void setBrightness(int level) {
         dimmableDevice.setBrightness(level);
         System.out.println(getName() + " brightness set to " + level + "%");
     }
-    
+
     public int getBrightness() {
         return dimmableDevice.getBrightness();
     }
-    
+
     public void dim() {
         int currentBrightness = dimmableDevice.getBrightness();
         if (currentBrightness > 10) {
             setBrightness(currentBrightness - 10);
         }
     }
-    
+
     public void brighten() {
         int currentBrightness = dimmableDevice.getBrightness();
         if (currentBrightness < 100) {
@@ -392,7 +392,7 @@ public interface NotificationService {
 }
 
 public class EmailNotificationService implements NotificationService {
-    
+
     @Override
     public void send(String recipient, String subject, String message) {
         System.out.println("Sending email to " + recipient);
@@ -403,7 +403,7 @@ public class EmailNotificationService implements NotificationService {
 }
 
 public class SMSNotificationService implements NotificationService {
-    
+
     @Override
     public void send(String recipient, String subject, String message) {
         System.out.println("Sending SMS to " + recipient);
@@ -413,7 +413,7 @@ public class SMSNotificationService implements NotificationService {
 }
 
 public class PushNotificationService implements NotificationService {
-    
+
     @Override
     public void send(String recipient, String subject, String message) {
         System.out.println("Sending push notification to " + recipient);
@@ -426,31 +426,31 @@ public class PushNotificationService implements NotificationService {
 // High-level module depends on abstraction
 public class NotificationManager {
     private List<NotificationService> notificationServices;
-    
+
     public NotificationManager() {
         this.notificationServices = new ArrayList<>();
     }
-    
+
     public void addNotificationService(NotificationService service) {
         notificationServices.add(service);
     }
-    
+
     public void removeNotificationService(NotificationService service) {
         notificationServices.remove(service);
     }
-    
+
     public void sendNotification(String recipient, String subject, String message) {
         for (NotificationService service : notificationServices) {
             try {
                 service.send(recipient, subject, message);
             } catch (Exception e) {
-                System.err.println("Failed to send notification via " + 
+                System.err.println("Failed to send notification via " +
                                    service.getClass().getSimpleName() + ": " + e.getMessage());
             }
         }
     }
-    
-    public void sendNotification(String recipient, String subject, String message, 
+
+    public void sendNotification(String recipient, String subject, String message,
                                Class<? extends NotificationService> serviceType) {
         for (NotificationService service : notificationServices) {
             if (serviceType.isInstance(service)) {
@@ -475,7 +475,7 @@ public interface Database {
 
 public class MySQLDatabase implements Database {
     private Connection connection;
-    
+
     @Override
     public void connect() {
         try {
@@ -485,7 +485,7 @@ public class MySQLDatabase implements Database {
             throw new RuntimeException("Failed to connect to MySQL", e);
         }
     }
-    
+
     @Override
     public void disconnect() {
         try {
@@ -497,17 +497,17 @@ public class MySQLDatabase implements Database {
             throw new RuntimeException("Failed to disconnect from MySQL", e);
         }
     }
-    
+
     @Override
     public List<Map<String, Object>> executeQuery(String sql) {
         try {
             Statement stmt = connection.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
             List<Map<String, Object>> results = new ArrayList<>();
-            
+
             ResultSetMetaData metaData = rs.getMetaData();
             int columnCount = metaData.getColumnCount();
-            
+
             while (rs.next()) {
                 Map<String, Object> row = new HashMap<>();
                 for (int i = 1; i <= columnCount; i++) {
@@ -515,13 +515,13 @@ public class MySQLDatabase implements Database {
                 }
                 results.add(row);
             }
-            
+
             return results;
         } catch (SQLException e) {
             throw new RuntimeException("Failed to execute query", e);
         }
     }
-    
+
     @Override
     public int executeUpdate(String sql) {
         try {
@@ -531,7 +531,7 @@ public class MySQLDatabase implements Database {
             throw new RuntimeException("Failed to execute update", e);
         }
     }
-    
+
     @Override
     public void beginTransaction() {
         try {
@@ -541,7 +541,7 @@ public class MySQLDatabase implements Database {
             throw new RuntimeException("Failed to start transaction", e);
         }
     }
-    
+
     @Override
     public void commit() {
         try {
@@ -552,7 +552,7 @@ public class MySQLDatabase implements Database {
             throw new RuntimeException("Failed to commit transaction", e);
         }
     }
-    
+
     @Override
     public void rollback() {
         try {
@@ -567,7 +567,7 @@ public class MySQLDatabase implements Database {
 
 public class PostgreSQLDatabase implements Database {
     private Connection connection;
-    
+
     @Override
     public void connect() {
         try {
@@ -577,7 +577,7 @@ public class PostgreSQLDatabase implements Database {
             throw new RuntimeException("Failed to connect to PostgreSQL", e);
         }
     }
-    
+
     @Override
     public void disconnect() {
         try {
@@ -589,17 +589,17 @@ public class PostgreSQLDatabase implements Database {
             throw new RuntimeException("Failed to disconnect from PostgreSQL", e);
         }
     }
-    
+
     @Override
     public List<Map<String, Object>> executeQuery(String sql) {
         try {
             Statement stmt = connection.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
             List<Map<String, Object>> results = new ArrayList<>();
-            
+
             ResultSetMetaData metaData = rs.getMetaData();
             int columnCount = metaData.getColumnCount();
-            
+
             while (rs.next()) {
                 Map<String, Object> row = new HashMap<>();
                 for (int i = 1; i <= columnCount; i++) {
@@ -607,13 +607,13 @@ public class PostgreSQLDatabase implements Database {
                 }
                 results.add(row);
             }
-            
+
             return results;
         } catch (SQLException e) {
             throw new RuntimeException("Failed to execute query", e);
         }
     }
-    
+
     @Override
     public int executeUpdate(String sql) {
         try {
@@ -623,7 +623,7 @@ public class PostgreSQLDatabase implements Database {
             throw new RuntimeException("Failed to execute update", e);
         }
     }
-    
+
     @Override
     public void beginTransaction() {
         try {
@@ -633,7 +633,7 @@ public class PostgreSQLDatabase implements Database {
             throw new RuntimeException("Failed to start transaction", e);
         }
     }
-    
+
     @Override
     public void commit() {
         try {
@@ -644,7 +644,7 @@ public class PostgreSQLDatabase implements Database {
             throw new RuntimeException("Failed to commit transaction", e);
         }
     }
-    
+
     @Override
     public void rollback() {
         try {
@@ -660,19 +660,19 @@ public class PostgreSQLDatabase implements Database {
 // High-level module depends on abstraction
 public class UserRepository {
     private Database database;
-    
+
     public UserRepository(Database database) {
         this.database = database;
     }
-    
+
     public void saveUser(String name, String email) {
         database.connect();
         try {
             database.beginTransaction();
-            
+
             String sql = "INSERT INTO users (name, email) VALUES ('" + name + "', '" + email + "')";
             int result = database.executeUpdate(sql);
-            
+
             if (result > 0) {
                 database.commit();
                 System.out.println("User saved successfully");
@@ -687,7 +687,7 @@ public class UserRepository {
             database.disconnect();
         }
     }
-    
+
     public List<Map<String, Object>> getAllUsers() {
         database.connect();
         try {
@@ -696,7 +696,7 @@ public class UserRepository {
             database.disconnect();
         }
     }
-    
+
     public Map<String, Object> getUserById(int id) {
         database.connect();
         try {
@@ -713,28 +713,28 @@ public class UserRepository {
 public class DIContainer {
     private Map<Class<?>, Object> instances = new HashMap<>();
     private Map<Class<?>, Class<?>> implementations = new HashMap<>();
-    
+
     public <T> void register(Class<T> interfaceClass, Class<? extends T> implementationClass) {
         implementations.put(interfaceClass, implementationClass);
     }
-    
+
     public <T> void registerInstance(Class<T> interfaceClass, T instance) {
         instances.put(interfaceClass, instance);
     }
-    
+
     @SuppressWarnings("unchecked")
     public <T> T resolve(Class<T> interfaceClass) {
         // Check if instance already exists
         if (instances.containsKey(interfaceClass)) {
             return (T) instances.get(interfaceClass);
         }
-        
+
         // Create new instance
         Class<?> implementationClass = implementations.get(interfaceClass);
         if (implementationClass == null) {
             throw new RuntimeException("No implementation registered for " + interfaceClass.getName());
         }
-        
+
         try {
             T instance = (T) implementationClass.getDeclaredConstructor().newInstance();
             instances.put(interfaceClass, instance);
@@ -752,36 +752,36 @@ public class SOLIDDemo {
         DIContainer container = new DIContainer();
         container.register(Database.class, MySQLDatabase.class);
         container.register(NotificationService.class, EmailNotificationService.class);
-        
+
         // Resolve dependencies
         Database database = container.resolve(Database.class);
         NotificationService emailService = container.resolve(NotificationService.class);
-        
+
         // Use high-level modules
         UserRepository userRepo = new UserRepository(database);
         NotificationManager notificationManager = new NotificationManager();
         notificationManager.addNotificationService(emailService);
-        
+
         // Smart home devices
         LightBulb livingRoomLight = new LightBulb();
         Fan bedroomFan = new Fan();
         AirConditioner ac = new AirConditioner();
-        
+
         SmartSwitch lightSwitch = new SmartSwitch("Living Room Light", livingRoomLight);
         DimmerSwitch dimmer = new DimmerSwitch("Bedroom Light", new LightBulb());
         SmartSwitch fanSwitch = new SmartSwitch("Bedroom Fan", bedroomFan);
         SmartSwitch acSwitch = new SmartSwitch("AC", ac);
-        
+
         // Control devices
         lightSwitch.turnOn();
         dimmer.setBrightness(50);
         fanSwitch.turnOn();
         acSwitch.turnOn();
-        
+
         // User operations
         userRepo.saveUser("John Doe", "john@example.com");
         notificationManager.sendNotification("john@example.com", "Welcome!", "Welcome to our service!");
-        
+
         System.out.println("All users: " + userRepo.getAllUsers().size());
     }
 }

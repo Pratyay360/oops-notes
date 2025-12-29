@@ -11,29 +11,29 @@ public interface Drawable {
     void draw();
     void erase();
     void resize(double factor);
-    
+
     // Constants (implicitly public, static, and final)
     double DEFAULT_SCALE = 1.0;
     String DEFAULT_COLOR = "Black";
-    
+
     // Default methods (Java 8+) - have implementation
     default void displayInfo() {
-        System.out.println("Drawable object - scale: " + DEFAULT_SCALE + 
+        System.out.println("Drawable object - scale: " + DEFAULT_SCALE +
                           ", color: " + DEFAULT_COLOR);
     }
-    
+
     // Static methods (Java 8+) - belong to interface
     static void printInterfaceInfo() {
         System.out.println("Drawable interface - provides drawing capabilities");
     }
-    
+
     // Private methods (Java 9+) - for code reuse within interface
     private void validateScale(double factor) {
         if (factor <= 0) {
             throw new IllegalArgumentException("Scale factor must be positive");
         }
     }
-    
+
     // Using private method in default method
     default void safeResize(double factor) {
         validateScale(factor);
@@ -46,7 +46,7 @@ public interface AdvancedDrawable extends Drawable {
     void rotate(double angle);
     void translate(double deltaX, double deltaY);
     void setOpacity(double opacity);
-    
+
     // Can override default methods from parent interface
     @Override
     default void displayInfo() {
@@ -61,12 +61,12 @@ public interface Colorable {
     String getColor();
     void makeTransparent();
     void makeOpaque();
-    
+
     default void fadeOut() {
         System.out.println("Fading out...");
         makeTransparent();
     }
-    
+
     default void fadeIn() {
         System.out.println("Fading in...");
         makeOpaque();
@@ -77,7 +77,7 @@ public interface Movable {
     void move(double deltaX, double deltaY);
     void setPosition(double x, double y);
     double[] getPosition();
-    
+
     default void moveToOrigin() {
         setPosition(0, 0);
     }
@@ -90,7 +90,7 @@ public class GraphicObject implements AdvancedDrawable, Colorable, Movable {
     protected boolean isTransparent;
     protected double opacity;
     protected double scale;
-    
+
     public GraphicObject(double x, double y, String color) {
         this.x = x;
         this.y = y;
@@ -99,88 +99,88 @@ public class GraphicObject implements AdvancedDrawable, Colorable, Movable {
         this.opacity = 1.0;
         this.scale = DEFAULT_SCALE;
     }
-    
+
     // Implement AdvancedDrawable interface
     @Override
     public void draw() {
         System.out.println("Drawing object at (" + x + ", " + y + ") " +
                           "with color " + color + " and scale " + scale);
     }
-    
+
     @Override
     public void erase() {
         System.out.println("Erasing object");
     }
-    
+
     @Override
     public void resize(double factor) {
         this.scale *= factor;
-        System.out.println("Resized object by factor " + factor + 
+        System.out.println("Resized object by factor " + factor +
                           ", new scale: " + scale);
     }
-    
+
     @Override
     public void rotate(double angle) {
         System.out.println("Rotating object by " + angle + " degrees");
     }
-    
+
     @Override
     public void translate(double deltaX, double deltaY) {
         this.x += deltaX;
         this.y += deltaY;
         System.out.println("Translated object to (" + x + ", " + y + ")");
     }
-    
+
     @Override
     public void setOpacity(double opacity) {
         this.opacity = Math.max(0.0, Math.min(1.0, opacity));
         System.out.println("Set opacity to " + this.opacity);
     }
-    
+
     // Implement Colorable interface
     @Override
     public void setColor(String color) {
         this.color = color;
         System.out.println("Changed color to " + color);
     }
-    
+
     @Override
     public String getColor() {
         return color;
     }
-    
+
     @Override
     public void makeTransparent() {
         this.isTransparent = true;
         this.opacity = 0.5;
         System.out.println("Made object transparent");
     }
-    
+
     @Override
     public void makeOpaque() {
         this.isTransparent = false;
         this.opacity = 1.0;
         System.out.println("Made object opaque");
     }
-    
+
     // Implement Movable interface
     @Override
     public void move(double deltaX, double deltaY) {
         translate(deltaX, deltaY);
     }
-    
+
     @Override
     public void setPosition(double x, double y) {
         this.x = x;
         this.y = y;
         System.out.println("Set position to (" + x + ", " + y + ")");
     }
-    
+
     @Override
     public double[] getPosition() {
         return new double[]{x, y};
     }
-    
+
     // Class-specific methods
     public void displayFullInfo() {
         displayInfo();  // Call default method from interface
@@ -188,7 +188,7 @@ public class GraphicObject implements AdvancedDrawable, Colorable, Movable {
         System.out.println("Opacity: " + opacity);
         System.out.println("Transparent: " + isTransparent);
     }
-    
+
     // Getters
     public double getX() { return x; }
     public double getY() { return y; }
@@ -205,37 +205,37 @@ public class GraphicObject implements AdvancedDrawable, Colorable, Movable {
 public interface Logger {
     void log(String message);
     void logError(String error);
-    
+
     // Default method providing common functionality
     default void logWithTimestamp(String message) {
         String timestamp = java.time.LocalDateTime.now().toString();
         log("[" + timestamp + "] " + message);
     }
-    
+
     default void logErrorWithTimestamp(String error) {
         String timestamp = java.time.LocalDateTime.now().toString();
         logError("[" + timestamp + "] ERROR: " + error);
     }
-    
+
     // Static method in interface
     static Logger createConsoleLogger() {
         return new ConsoleLogger();
     }
-    
+
     static Logger createFileLogger(String filename) {
         return new FileLogger(filename);
     }
-    
+
     // Private method for code reuse (Java 9+)
     private String formatMessage(String level, String message) {
         return "[" + level.toUpperCase() + "] " + message;
     }
-    
+
     // Using private method in default methods
     default void logInfo(String message) {
         log(formatMessage("INFO", message));
     }
-    
+
     default void logWarning(String message) {
         log(formatMessage("WARNING", message));
     }
@@ -245,17 +245,17 @@ public interface Logger {
 @FunctionalInterface
 public interface Calculator {
     double calculate(double a, double b);
-    
+
     // Can still have default methods
     default void printResult(double a, double b) {
         System.out.println("Result: " + calculate(a, b));
     }
-    
+
     // Can still have static methods
     static Calculator createAdder() {
         return (a, b) -> a + b;
     }
-    
+
     static Calculator createMultiplier() {
         return (a, b) -> a * b;
     }
@@ -267,12 +267,12 @@ public interface Repository<T> {
     T findById(Long id);
     List<T> findAll();
     void delete(Long id);
-    
+
     // Default method with generic type
     default boolean exists(Long id) {
         return findById(id) != null;
     }
-    
+
     // Default method with generic processing
     default List<T> saveAll(List<T> entities) {
         for (T entity : entities) {
@@ -280,7 +280,7 @@ public interface Repository<T> {
         }
         return entities;
     }
-    
+
     // Static method with generic type
     static <T> Repository<T> createInMemoryRepository() {
         return new InMemoryRepository<>();
@@ -301,13 +301,13 @@ public class User implements Serializable, Cloneable {
     private Long id;
     private String name;
     private String email;
-    
+
     public User(Long id, String name, String email) {
         this.id = id;
         this.name = name;
         this.email = email;
     }
-    
+
     // Implement Cloneable interface
     @Override
     public User clone() {
@@ -317,7 +317,7 @@ public class User implements Serializable, Cloneable {
             throw new RuntimeException("Clone not supported", e);
         }
     }
-    
+
     // Getters and setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -333,7 +333,7 @@ class ConsoleLogger implements Logger {
     public void log(String message) {
         System.out.println(message);
     }
-    
+
     @Override
     public void logError(String error) {
         System.err.println(error);
@@ -342,16 +342,16 @@ class ConsoleLogger implements Logger {
 
 class FileLogger implements Logger {
     private String filename;
-    
+
     public FileLogger(String filename) {
         this.filename = filename;
     }
-    
+
     @Override
     public void log(String message) {
         System.out.println("Writing to file " + filename + ": " + message);
     }
-    
+
     @Override
     public void logError(String error) {
         System.out.println("Writing error to file " + filename + ": " + error);
@@ -361,22 +361,22 @@ class FileLogger implements Logger {
 class InMemoryRepository<T> implements Repository<T> {
     private Map<Long, T> storage = new HashMap<>();
     private Long nextId = 1L;
-    
+
     @Override
     public void save(T entity) {
         storage.put(nextId++, entity);
     }
-    
+
     @Override
     public T findById(Long id) {
         return storage.get(id);
     }
-    
+
     @Override
     public List<T> findAll() {
         return new ArrayList<>(storage.values());
     }
-    
+
     @Override
     public void delete(Long id) {
         storage.remove(id);

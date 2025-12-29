@@ -11,7 +11,7 @@ public class BankAccount {
     protected double balance;
     protected String accountHolder;
     protected List<String> transactionHistory;
-    
+
     public BankAccount(String accountNumber, String accountHolder, double initialBalance) {
         if (accountNumber == null || accountNumber.trim().isEmpty()) {
             throw new InvalidAccountException(accountNumber, "Account number cannot be null or empty");
@@ -22,71 +22,71 @@ public class BankAccount {
         if (initialBalance < 0) {
             throw new InvalidAccountException(accountNumber, "Initial balance cannot be negative");
         }
-        
+
         this.accountNumber = accountNumber;
         this.accountHolder = accountHolder;
         this.balance = initialBalance;
         this.transactionHistory = new ArrayList<>();
     }
-    
+
     public void deposit(double amount) throws BankingException {
         validateAmount(amount);
-        
+
         if (amount <= 0) {
             throw new BankingException("DEPOSIT", accountNumber, "Deposit amount must be positive");
         }
-        
+
         balance += amount;
         String transactionId = generateTransactionId();
         transactionHistory.add(String.format("DEPOSIT|%s|%.2f|%.2f", transactionId, amount, balance));
-        
+
         System.out.println("Deposited $" + String.format("%.2f", amount) + " to account " + accountNumber);
         System.out.println("New balance: $" + String.format("%.2f", balance));
     }
-    
+
     public void withdraw(double amount) throws BankingException {
         validateAmount(amount);
         checkAccountLock();
-        
+
         if (amount <= 0) {
             throw new BankingException("WITHDRAW", accountNumber, "Withdrawal amount must be positive");
         }
-        
+
         if (amount > balance) {
             throw new InsufficientFundsException(balance, amount);
         }
-        
+
         balance -= amount;
         String transactionId = generateTransactionId();
         transactionHistory.add(String.format("WITHDRAW|%s|%.2f|%.2f", transactionId, amount, balance));
-        
+
         System.out.println("Withdrew $" + String.format("%.2f", amount) + " from account " + accountNumber);
         System.out.println("New balance: $" + String.format("%.2f", balance));
     }
-    
+
     public void transfer(BankAccount targetAccount, double amount) throws BankingException {
         validateAmount(amount);
         checkAccountLock();
-        
+
         if (targetAccount == null) {
             throw new BankingException("TRANSFER", accountNumber, "Target account cannot be null");
         }
-        
+
         if (amount <= 0) {
             throw new BankingException("TRANSFER", accountNumber, "Transfer amount must be positive");
         }
-        
+
         if (amount > balance) {
             throw new InsufficientFundsException(balance, amount);
         }
-        
+
         // Check for duplicate transaction
         String transactionId = generateTransactionId();
         if (hasDuplicateTransaction(transactionId)) {
-            throw new DuplicateTransactionException(accountNumber, 
+            throw new DuplicateTransactionException(accountNumber,
                 getOriginalTransactionId(transactionId), transactionId);
         }
-        
+
         // Perform transfer
         withdraw(amount);
         try {
@@ -95,44 +95,44 @@ public class BankAccount {
         } catch (BankingException e) {
             // Rollback withdrawal if deposit fails
             balance += amount;
-            throw new BankingException("TRANSFER", accountNumber, 
+            throw new BankingException("TRANSFER", accountNumber,
                 "Transfer failed - amount refunded", e);
         }
-        
-        System.out.println("Transferred $" + String.format("%.2f", amount) + 
+
+        System.out.println("Transferred $" + String.format("%.2f", amount) +
                           " from " + accountNumber + " to " + targetAccount.getAccountNumber());
     }
-    
+
     // Protected methods for subclass use
     protected void validateAmount(double amount) throws BankingException {
         if (Double.isNaN(amount) || Double.isInfinite(amount)) {
             throw new BankingException("VALIDATION", accountNumber, "Invalid amount");
         }
     }
-    
+
     protected void checkAccountLock() throws AccountLockedException {
         // Default implementation - no lock
     }
-    
+
     protected String generateTransactionId() {
         return "TXN" + System.currentTimeMillis() + (int)(Math.random() * 1000);
     }
-    
+
     protected boolean hasDuplicateTransaction(String transactionId) {
         return transactionHistory.stream()
                              .anyMatch(transaction -> transaction.startsWith(transactionId));
     }
-    
+
     protected String getOriginalTransactionId(String transactionId) {
         return transactionId; // Simplified
     }
-    
+
     // Getters
     public String getAccountNumber() { return accountNumber; }
     public double getBalance() { return balance; }
     public String getAccountHolder() { return accountHolder; }
-    public List<String> getTransactionHistory() { 
-        return new ArrayList<>(transactionHistory); 
+    public List<String> getTransactionHistory() {
+        return new ArrayList<>(transactionHistory);
     }
 }
 
@@ -142,79 +142,79 @@ public class SavingsAccount extends BankAccount {
     private int withdrawalCount;
     private static final int MAX_FREE_WITHDRAWALS = 6;
     private static final double WITHDRAWAL_FEE = 2.0;
-    
-    public SavingsAccount(String accountNumber, String accountHolder, double initialBalance, 
+
+    public SavingsAccount(String accountNumber, String accountHolder, double initialBalance,
                        double interestRate, double minimumBalance) {
         super(accountNumber, accountHolder, initialBalance);
         this.interestRate = interestRate;
         this.minimumBalance = minimumBalance;
         this.withdrawalCount = 0;
     }
-    
+
     @Override
     public void withdraw(double amount) throws BankingException {
         validateAmount(amount);
         checkAccountLock();
-        
+
         if (amount <= 0) {
             throw new BankingException("WITHDRAW", accountNumber, "Withdrawal amount must be positive");
         }
-        
+
         if (amount > balance) {
             throw new InsufficientFundsException(balance, amount);
         }
-        
+
         if (balance - amount < minimumBalance) {
-            throw new BankingException("WITHDRAW", accountNumber, 
+            throw new BankingException("WITHDRAW", accountNumber,
                 String.format("Withdrawal would breach minimum balance of $%.2f", minimumBalance));
         }
-        
+
         double withdrawalAmount = amount;
         if (withdrawalCount >= MAX_FREE_WITHDRAWALS) {
             withdrawalAmount += WITHDRAWAL_FEE;
             System.out.println("Withdrawal fee of $" + WITHDRAWAL_FEE + " applied");
         }
-        
+
         balance -= withdrawalAmount;
         withdrawalCount++;
-        
+
         String transactionId = generateTransactionId();
-        String feeInfo = withdrawalCount > MAX_FREE_WITHDRAWALS ? 
+        String feeInfo = withdrawalCount > MAX_FREE_WITHDRAWALS ?
             String.format("|%.2f", WITHDRAWAL_FEE) : "";
-        transactionHistory.add(String.format("WITHDRAW|%s|%.2f|%.2f%s", 
+        transactionHistory.add(String.format("WITHDRAW|%s|%.2f|%.2f%s",
                                         transactionId, withdrawalAmount, balance, feeInfo));
-        
+
         System.out.println("Withdrew $" + String.format("%.2f", amount) + " from savings account " + accountNumber);
         if (withdrawalCount > MAX_FREE_WITHDRAWALS) {
             System.out.println("Withdrawal fee of $" + WITHDRAWAL_FEE + " applied");
         }
         System.out.println("New balance: $" + String.format("%.2f", balance));
     }
-    
+
     public void applyInterest() throws BankingException {
         checkAccountLock();
-        
+
         if (interestRate <= 0) {
             throw new BankingException("INTEREST", accountNumber, "Interest rate must be positive");
         }
-        
+
         double interest = balance * (interestRate / 100 / 12); // Monthly interest
         balance += interest;
-        
+
         String transactionId = generateTransactionId();
-        transactionHistory.add(String.format("INTEREST|%s|%.2f|%.2f", 
+        transactionHistory.add(String.format("INTEREST|%s|%.2f|%.2f",
                                         transactionId, interest, balance));
-        
-        System.out.println("Interest of $" + String.format("%.2f", interest) + 
+
+        System.out.println("Interest of $" + String.format("%.2f", interest) +
                           " applied to savings account " + accountNumber);
         System.out.println("New balance: $" + String.format("%.2f", balance));
     }
-    
+
     public void resetWithdrawalCount() {
         withdrawalCount = 0;
         System.out.println("Withdrawal count reset for account " + accountNumber);
     }
-    
+
     // Getters
     public double getInterestRate() { return interestRate; }
     public double getMinimumBalance() { return minimumBalance; }
@@ -228,56 +228,56 @@ public class LockedAccount extends BankAccount {
     private String lockReason;
     private java.time.LocalDateTime lockTime;
     private java.time.LocalDateTime unlockTime;
-    
+
     public LockedAccount(String accountNumber, String accountHolder, double initialBalance) {
         super(accountNumber, accountHolder, initialBalance);
         this.isLocked = false;
     }
-    
+
     public void lockAccount(String reason, java.time.Duration lockDuration) {
         this.isLocked = true;
         this.lockReason = reason;
         this.lockTime = java.time.LocalDateTime.now();
         this.unlockTime = lockTime.plus(lockDuration);
-        
+
         System.out.println("Account " + accountNumber + " locked for reason: " + reason);
         System.out.println("Locked until: " + unlockTime);
     }
-    
+
     public void unlockAccount() {
         this.isLocked = false;
         this.lockReason = null;
         this.lockTime = null;
         this.unlockTime = null;
-        
+
         System.out.println("Account " + accountNumber + " unlocked");
     }
-    
+
     @Override
     protected void checkAccountLock() throws AccountLockedException {
         if (isLocked) {
             throw new AccountLockedException(accountNumber, lockReason, unlockTime);
         }
     }
-    
+
     @Override
     public void deposit(double amount) throws BankingException {
         checkAccountLock();
         super.deposit(amount);
     }
-    
+
     @Override
     public void withdraw(double amount) throws BankingException {
         checkAccountLock();
         super.withdraw(amount);
     }
-    
+
     @Override
     public void transfer(BankAccount targetAccount, double amount) throws BankingException {
         checkAccountLock();
         super.transfer(targetAccount, amount);
     }
-    
+
     // Getters
     public boolean isLocked() { return isLocked; }
     public String getLockReason() { return lockReason; }
@@ -292,58 +292,58 @@ public class LockedAccount extends BankAccount {
 public abstract class PaymentProcessor {
     protected String processorName;
     protected List<String> transactionLog;
-    
+
     public PaymentProcessor(String processorName) {
         this.processorName = processorName;
         this.transactionLog = new ArrayList<>();
     }
-    
+
     // Template method with exception handling
     public final boolean processPayment(PaymentDetails details) {
         try {
             validatePaymentDetails(details);
-            
+
             String transactionId = generateTransactionId();
             logTransaction("START", transactionId, details.getAmount(), "Payment processing started");
-            
+
             boolean success = doProcessPayment(transactionId, details);
-            
+
             if (success) {
                 logTransaction("SUCCESS", transactionId, details.getAmount(), "Payment completed successfully");
             } else {
                 logTransaction("FAILED", transactionId, details.getAmount(), "Payment processing failed");
             }
-            
+
             return success;
-            
+
         } catch (PaymentException e) {
-            logTransaction("ERROR", e.getTransactionId(), details.getAmount(), 
+            logTransaction("ERROR", e.getTransactionId(), details.getAmount(),
                          "Payment error: " + e.getMessage());
             throw e; // Re-throw for caller to handle
         } catch (Exception e) {
-            logTransaction("ERROR", "UNKNOWN", details.getAmount(), 
+            logTransaction("ERROR", "UNKNOWN", details.getAmount(),
                          "Unexpected error: " + e.getMessage());
-            throw new PaymentException("UNKNOWN", "Unexpected payment processing error", 
+            throw new PaymentException("UNKNOWN", "Unexpected payment processing error",
                                    e.getMessage(), true, e);
         }
     }
-    
+
     // Abstract methods for subclasses to implement
     protected abstract void validatePaymentDetails(PaymentDetails details) throws PaymentException;
-    protected abstract boolean doProcessPayment(String transactionId, PaymentDetails details) 
+    protected abstract boolean doProcessPayment(String transactionId, PaymentDetails details)
             throws PaymentException;
-    
+
     protected String generateTransactionId() {
         return processorName + "_" + System.currentTimeMillis();
     }
-    
+
     protected void logTransaction(String status, String transactionId, double amount, String message) {
-        String logEntry = String.format("[%s] %s: TXN=%s, AMT=%.2f, MSG=%s", 
+        String logEntry = String.format("[%s] %s: TXN=%s, AMT=%.2f, MSG=%s",
                                        java.time.LocalDateTime.now(), status, transactionId, amount, message);
         transactionLog.add(logEntry);
         System.out.println(logEntry);
     }
-    
+
     // Getters
     public String getProcessorName() { return processorName; }
     public List<String> getTransactionLog() { return new ArrayList<>(transactionLog); }
@@ -351,29 +351,29 @@ public abstract class PaymentProcessor {
 
 public class CreditCardProcessor extends PaymentProcessor {
     private static final double MAX_AMOUNT = 10000.0;
-    
+
     public CreditCardProcessor() {
         super("CREDIT_CARD");
     }
-    
+
     @Override
     protected void validatePaymentDetails(PaymentDetails details) throws PaymentException {
         if (details.getCardNumber() == null || details.getCardNumber().length() != 16) {
-            throw new PaymentException("INVALID_CARD", "INVALID_CARD", 
+            throw new PaymentException("INVALID_CARD", "INVALID_CARD",
                                    "Invalid credit card number", false);
         }
-        
+
         if (details.getAmount() <= 0 || details.getAmount() > MAX_AMOUNT) {
-            throw new PaymentException("INVALID_AMOUNT", "INVALID_AMOUNT", 
+            throw new PaymentException("INVALID_AMOUNT", "INVALID_AMOUNT",
                                    String.format("Amount must be between $0.01 and $%.2f", MAX_AMOUNT), false);
         }
-        
+
         if (details.getExpiryDate() == null || isCardExpired(details.getExpiryDate())) {
-            throw new PaymentException("CARD_EXPIRED", "CARD_EXPIRED", 
+            throw new PaymentException("CARD_EXPIRED", "CARD_EXPIRED",
                                    "Credit card has expired", false);
         }
     }
-    
+
     @Override
     protected boolean doProcessPayment(String transactionId, PaymentDetails details) throws PaymentException {
         try {
@@ -381,37 +381,37 @@ public class CreditCardProcessor extends PaymentProcessor {
             System.out.println("Processing credit card payment...");
             System.out.println("Card: ****-****-****-" + details.getCardNumber().substring(12));
             System.out.println("Amount: $" + String.format("%.2f", details.getAmount()));
-            
+
             // Simulate processing delay
             Thread.sleep(2000);
-            
+
             // Simulate 95% success rate
             boolean success = Math.random() > 0.05;
-            
+
             if (!success) {
-                throw new PaymentException(transactionId, "PROCESSING_ERROR", 
+                throw new PaymentException(transactionId, "PROCESSING_ERROR",
                                        "Bank declined transaction", true);
             }
-            
+
             return success;
-            
+
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new PaymentException(transactionId, "INTERRUPTED", 
+            throw new PaymentException(transactionId, "INTERRUPTED",
                                    "Payment processing was interrupted", true, e);
         }
     }
-    
+
     private boolean isCardExpired(String expiryDate) {
         // Simplified expiry check - format MM/YY
         try {
             String[] parts = expiryDate.split("/");
             int month = Integer.parseInt(parts[0]);
             int year = 2000 + Integer.parseInt(parts[1]);
-            
+
             java.time.YearMonth current = java.time.YearMonth.now();
             java.time.YearMonth expiry = java.time.YearMonth.of(year, month);
-            
+
             return expiry.isBefore(current);
         } catch (Exception e) {
             return true; // Treat invalid format as expired
@@ -421,29 +421,29 @@ public class CreditCardProcessor extends PaymentProcessor {
 
 public class PayPalProcessor extends PaymentProcessor {
     private static final double MAX_AMOUNT = 5000.0;
-    
+
     public PayPalProcessor() {
         super("PAYPAL");
     }
-    
+
     @Override
     protected void validatePaymentDetails(PaymentDetails details) throws PaymentException {
         if (details.getEmail() == null || !details.getEmail().contains("@")) {
-            throw new PaymentException("INVALID_EMAIL", "INVALID_EMAIL", 
+            throw new PaymentException("INVALID_EMAIL", "INVALID_EMAIL",
                                    "Invalid PayPal email address", false);
         }
-        
+
         if (details.getAmount() <= 0 || details.getAmount() > MAX_AMOUNT) {
-            throw new PaymentException("INVALID_AMOUNT", "INVALID_AMOUNT", 
+            throw new PaymentException("INVALID_AMOUNT", "INVALID_AMOUNT",
                                    String.format("Amount must be between $0.01 and $%.2f", MAX_AMOUNT), false);
         }
-        
+
         if (details.getPassword() == null || details.getPassword().length() < 8) {
-            throw new PaymentException("INVALID_PASSWORD", "INVALID_PASSWORD", 
+            throw new PaymentException("INVALID_PASSWORD", "INVALID_PASSWORD",
                                    "PayPal password must be at least 8 characters", false);
         }
     }
-    
+
     @Override
     protected boolean doProcessPayment(String transactionId, PaymentDetails details) throws PaymentException {
         try {
@@ -451,23 +451,23 @@ public class PayPalProcessor extends PaymentProcessor {
             System.out.println("Processing PayPal payment...");
             System.out.println("Email: " + details.getEmail());
             System.out.println("Amount: $" + String.format("%.2f", details.getAmount()));
-            
+
             // Simulate API call
             Thread.sleep(1500);
-            
+
             // Simulate 98% success rate
             boolean success = Math.random() > 0.02;
-            
+
             if (!success) {
-                throw new PaymentException(transactionId, "PAYPAL_ERROR", 
+                throw new PaymentException(transactionId, "PAYPAL_ERROR",
                                        "PayPal API error: Invalid credentials", true);
             }
-            
+
             return success;
-            
+
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new PaymentException(transactionId, "INTERRUPTED", 
+            throw new PaymentException(transactionId, "INTERRUPTED",
                                    "PayPal processing was interrupted", true, e);
         }
     }
@@ -475,30 +475,30 @@ public class PayPalProcessor extends PaymentProcessor {
 
 public class BitcoinProcessor extends PaymentProcessor {
     private static final double MAX_AMOUNT = 50000.0;
-    
+
     public BitcoinProcessor() {
         super("BITCOIN");
     }
-    
+
     @Override
     protected void validatePaymentDetails(PaymentDetails details) throws PaymentException {
-        if (details.getWalletAddress() == null || !details.getWalletAddress().startsWith("1") || 
+        if (details.getWalletAddress() == null || !details.getWalletAddress().startsWith("1") ||
             details.getWalletAddress().length() < 26 || details.getWalletAddress().length() > 35) {
-            throw new PaymentException("INVALID_WALLET", "INVALID_WALLET", 
+            throw new PaymentException("INVALID_WALLET", "INVALID_WALLET",
                                    "Invalid Bitcoin wallet address", false);
         }
-        
+
         if (details.getAmount() <= 0 || details.getAmount() > MAX_AMOUNT) {
-            throw new PaymentException("INVALID_AMOUNT", "INVALID_AMOUNT", 
+            throw new PaymentException("INVALID_AMOUNT", "INVALID_AMOUNT",
                                    String.format("Amount must be between $0.01 and $%.2f", MAX_AMOUNT), false);
         }
-        
+
         if (details.getPrivateKey() == null || details.getPrivateKey().length() < 32) {
-            throw new PaymentException("INVALID_PRIVATE_KEY", "INVALID_PRIVATE_KEY", 
+            throw new PaymentException("INVALID_PRIVATE_KEY", "INVALID_PRIVATE_KEY",
                                    "Invalid Bitcoin private key", false);
         }
     }
-    
+
     @Override
     protected boolean doProcessPayment(String transactionId, PaymentDetails details) throws PaymentException {
         try {
@@ -506,23 +506,23 @@ public class BitcoinProcessor extends PaymentProcessor {
             System.out.println("Processing Bitcoin payment...");
             System.out.println("Wallet: " + details.getWalletAddress());
             System.out.println("Amount: $" + String.format("%.2f", details.getAmount()));
-            
+
             // Simulate blockchain transaction
             Thread.sleep(3000);
-            
+
             // Simulate 90% success rate
             boolean success = Math.random() > 0.10;
-            
+
             if (!success) {
-                throw new PaymentException(transactionId, "BITCOIN_ERROR", 
+                throw new PaymentException(transactionId, "BITCOIN_ERROR",
                                        "Insufficient confirmations", true);
             }
-            
+
             return success;
-            
+
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new PaymentException(transactionId, "INTERRUPTED", 
+            throw new PaymentException(transactionId, "INTERRUPTED",
                                    "Bitcoin processing was interrupted", true, e);
         }
     }
@@ -537,26 +537,26 @@ class PaymentDetails {
     private String password;
     private String privateKey;
     private String expiryDate;
-    
+
     // Constructors for different payment types
     public PaymentDetails(double amount, String cardNumber, String expiryDate) {
         this.amount = amount;
         this.cardNumber = cardNumber;
         this.expiryDate = expiryDate;
     }
-    
+
     public PaymentDetails(double amount, String email, String password) {
         this.amount = amount;
         this.email = email;
         this.password = password;
     }
-    
+
     public PaymentDetails(double amount, String walletAddress, String privateKey, boolean isBitcoin) {
         this.amount = amount;
         this.walletAddress = walletAddress;
         this.privateKey = privateKey;
     }
-    
+
     // Getters
     public double getAmount() { return amount; }
     public String getCardNumber() { return cardNumber; }
@@ -572,29 +572,29 @@ class PaymentException extends Exception {
     private String transactionId;
     private String errorCode;
     private boolean isRecoverable;
-    
+
     public PaymentException(String errorCode, String message, boolean isRecoverable) {
         super(message);
         this.errorCode = errorCode;
         this.isRecoverable = isRecoverable;
     }
-    
-    public PaymentException(String transactionId, String errorCode, String message, 
+
+    public PaymentException(String transactionId, String errorCode, String message,
                        boolean isRecoverable) {
         super(message);
         this.transactionId = transactionId;
         this.errorCode = errorCode;
         this.isRecoverable = isRecoverable;
     }
-    
-    public PaymentException(String transactionId, String errorCode, String message, 
+
+    public PaymentException(String transactionId, String errorCode, String message,
                        boolean isRecoverable, Throwable cause) {
         super(message, cause);
         this.transactionId = transactionId;
         this.errorCode = errorCode;
         this.isRecoverable = isRecoverable;
     }
-    
+
     public String getTransactionId() { return transactionId; }
     public String getErrorCode() { return errorCode; }
     public boolean isRecoverable() { return isRecoverable; }

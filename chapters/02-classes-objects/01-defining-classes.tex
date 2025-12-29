@@ -9,51 +9,51 @@ public class Student {
     private int age;
     private String studentId;
     private double gpa;
-    
+
     // Constructors
     public Student() {
         // Default constructor
     }
-    
+
     public Student(String name, int age, String studentId) {
         this.name = name;
         this.age = age;
         this.studentId = studentId;
         this.gpa = 0.0;
     }
-    
+
     // Methods
     public void study() {
         System.out.println(name + " is studying");
     }
-    
+
     public void takeExam() {
         System.out.println(name + " is taking an exam");
     }
-    
+
     // Getters and Setters
     public String getName() {
         return name;
     }
-    
+
     public void setName(String name) {
         this.name = name;
     }
-    
+
     public int getAge() {
         return age;
     }
-    
+
     public void setAge(int age) {
         if (age > 0) {
             this.age = age;
         }
     }
-    
+
     // toString method for object representation
     @Override
     public String toString() {
-        return "Student{name='" + name + "', age=" + age + 
+        return "Student{name='" + name + "', age=" + age +
                ", studentId='" + studentId + "', gpa=" + gpa + "}";
     }
 }
@@ -73,19 +73,19 @@ public class Car {
     public String model;           // Public instance field
     protected int year;            // Protected instance field
     int mileage;                   // Package-private instance field
-    
+
     // Static fields (shared by all objects of the class)
     public static final int WHEELS = 4;  // Constant
     private static int carCount = 0;      // Class variable
-    
+
     // Final instance field (can be set only once)
     private final String vin;
-    
+
     public Car(String vin) {
         this.vin = vin;
         carCount++;  // Increment shared counter
     }
-    
+
     public static int getCarCount() {
         return carCount;
     }
@@ -103,37 +103,37 @@ public class Calculator {
     public double add(double a, double b) {
         return a + b;
     }
-    
+
     // Static method (doesn't require object instance)
     public static double multiply(double a, double b) {
         return a * b;
     }
-    
+
     // Void method (no return value)
     public void printResult(double result) {
         System.out.println("Result: " + result);
     }
-    
+
     // Method with variable arguments
     public double average(double... numbers) {
         if (numbers.length == 0) return 0;
-        
+
         double sum = 0;
         for (double num : numbers) {
             sum += num;
         }
         return sum / numbers.length;
     }
-    
+
     // Method overloading (same name, different parameters)
     public int add(int a, int b) {
         return a + b;
     }
-    
+
     public double add(double a, double b) {
         return a + b;
     }
-    
+
     public int add(int a, int b, int c) {
         return a + b + c;
     }
@@ -153,7 +153,7 @@ Records provide a compact syntax for declaring classes that are transparent hold
 \begin{javacode}{Student Record (Java 16+)}
 // This single line generates a complete immutable data class
 public record StudentRecord(String name, int age, String studentId, double gpa) {
-    
+
     // Compact constructor for validation (optional)
     public StudentRecord {
         if (age < 0) {
@@ -163,7 +163,7 @@ public record StudentRecord(String name, int age, String studentId, double gpa) 
             throw new IllegalArgumentException("Invalid GPA");
         }
     }
-    
+
     // You can still add instance methods
     public boolean isHonorStudent() {
         return gpa >= 3.5;
@@ -181,14 +181,14 @@ public class ModernSyntax {
         // Traditional
         String name = "Alice";
         ArrayList<String> list = new ArrayList<>();
-        
+
         // Modern (Inferred types)
         var modernName = "Alice";            // Inferred as String
         var modernList = new ArrayList<String>(); // Inferred as ArrayList<String>
-        
+
         // Particularly useful for complex generic types
         var studentGrades = new HashMap<String, Map<String, Double>>();
-        
+
         // In loops
         for (var entry : studentGrades.entrySet()) {
             System.out.println(entry.getKey() + ": " + entry.getValue());

@@ -6,23 +6,23 @@ The \java{this} keyword refers to the current object instance. It has several im
 public class Rectangle {
     private double width;
     private double height;
-    
+
     // 1. Distinguish between instance variables and parameters
     public Rectangle(double width, double height) {
         this.width = width;   // this.width refers to instance variable
         this.height = height; // height refers to parameter
     }
-    
+
     // 2. Call another constructor in the same class
     public Rectangle() {
         this(1.0, 1.0);  // Calls the parameterized constructor
     }
-    
+
     // 3. Pass the current object as a parameter
     public boolean isLargerThan(Rectangle other) {
         return this.getArea() > other.getArea();
     }
-    
+
     // 4. Return the current object from a method (method chaining)
     public Rectangle setWidth(double width) {
         if (width > 0) {
@@ -30,24 +30,24 @@ public class Rectangle {
         }
         return this;  // Enables method chaining
     }
-    
+
     public Rectangle setHeight(double height) {
         if (height > 0) {
             this.height = height;
         }
         return this;  // Enables method chaining
     }
-    
+
     public double getArea() {
         return this.width * this.height;
     }
-    
+
     // Method chaining example
     public static void demonstrateChaining() {
         Rectangle rect = new Rectangle()
             .setWidth(5.0)
             .setHeight(3.0);
-        
+
         System.out.println("Area: " + rect.getArea());
     }
 }

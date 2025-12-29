@@ -6,13 +6,13 @@ Understanding the lifecycle of objects is important for memory management and re
 public class ObjectLifecycle {
     private String name;
     private static int objectCount = 0;
-    
+
     public ObjectLifecycle(String name) {
         this.name = name;
         objectCount++;
         System.out.println("Object " + name + " created. Total objects: " + objectCount);
     }
-    
+
     // Finalizer method (deprecated in Java 9+)
     @Override
     protected void finalize() throws Throwable {
@@ -20,21 +20,21 @@ public class ObjectLifecycle {
         System.out.println("Object " + name + " finalized. Total objects: " + objectCount);
         super.finalize();
     }
-    
+
     public static void main(String[] args) {
         ObjectLifecycle obj1 = new ObjectLifecycle("A");
         ObjectLifecycle obj2 = new ObjectLifecycle("B");
-        
+
         obj1 = null;  // Object "A" becomes eligible for garbage collection
-        
+
         // Create more objects
         for (int i = 0; i < 5; i++) {
             new ObjectLifecycle("Temp" + i);
         }
-        
+
         // Suggest garbage collection
         System.gc();
-        
+
         try {
             Thread.sleep(1000);  // Give time for finalizers
         } catch (InterruptedException e) {

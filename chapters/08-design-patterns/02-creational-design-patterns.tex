@@ -12,7 +12,7 @@ The \concept{Singleton Pattern} ensures a class has only one instance and provid
 public class DatabaseConnection {
     private static DatabaseConnection instance;
     private Connection connection;
-    
+
     // Private constructor to prevent instantiation
     private DatabaseConnection() {
         try {
@@ -23,7 +23,7 @@ public class DatabaseConnection {
             throw new RuntimeException("Failed to connect to database", e);
         }
     }
-    
+
     // Global access point
     public static DatabaseConnection getInstance() {
         if (instance == null) {
@@ -31,11 +31,11 @@ public class DatabaseConnection {
         }
         return instance;
     }
-    
+
     public Connection getConnection() {
         return connection;
     }
-    
+
     public void executeQuery(String sql) {
         try {
             Statement stmt = connection.createStatement();
@@ -46,7 +46,7 @@ public class DatabaseConnection {
             System.err.println("Query failed: " + e.getMessage());
         }
     }
-    
+
     public void close() {
         try {
             if (connection != null && !connection.isClosed()) {
@@ -63,12 +63,12 @@ public class DatabaseConnection {
 public class Logger {
     private static volatile Logger instance;
     private List<String> logMessages;
-    
+
     private Logger() {
         logMessages = new ArrayList<>();
         System.out.println("Logger initialized");
     }
-    
+
     // Double-checked locking for thread safety
     public static Logger getInstance() {
         if (instance == null) {
@@ -80,26 +80,26 @@ public class Logger {
         }
         return instance;
     }
-    
+
     public void log(String message) {
         String timestamp = java.time.LocalDateTime.now().toString();
         String logEntry = "[" + timestamp + "] " + message;
         logMessages.add(logEntry);
         System.out.println(logEntry);
     }
-    
+
     public void logError(String error) {
         log("ERROR: " + error);
     }
-    
+
     public void logWarning(String warning) {
         log("WARNING: " + warning);
     }
-    
+
     public List<String> getLogMessages() {
         return new ArrayList<>(logMessages);
     }
-    
+
     public void clearLog() {
         logMessages.clear();
         System.out.println("Log cleared");
@@ -109,14 +109,14 @@ public class Logger {
 // Enum-based Singleton (recommended approach)
 public enum ConfigurationManager {
     INSTANCE;
-    
+
     private Properties properties;
-    
+
     ConfigurationManager() {
         properties = new Properties();
         loadConfiguration();
     }
-    
+
     private void loadConfiguration() {
         try (FileInputStream fis = new FileInputStream("config.properties")) {
             properties.load(fis);
@@ -126,7 +126,7 @@ public enum ConfigurationManager {
             setDefaultConfiguration();
         }
     }
-    
+
     private void setDefaultConfiguration() {
         properties.setProperty("database.url", "jdbc:mysql://localhost:3306/mydb");
         properties.setProperty("database.user", "default_user");
@@ -135,19 +135,19 @@ public enum ConfigurationManager {
         properties.setProperty("app.version", "1.0.0");
         System.out.println("Default configuration set");
     }
-    
+
     public String getProperty(String key) {
         return properties.getProperty(key);
     }
-    
+
     public String getProperty(String key, String defaultValue) {
         return properties.getProperty(key, defaultValue);
     }
-    
+
     public void setProperty(String key, String value) {
         properties.setProperty(key, value);
     }
-    
+
     public void saveConfiguration() {
         try (FileOutputStream fos = new FileOutputStream("config.properties")) {
             properties.store(fos, "Application Configuration");
@@ -156,10 +156,10 @@ public enum ConfigurationManager {
             System.err.println("Failed to save configuration: " + e.getMessage());
         }
     }
-    
+
     public void printConfiguration() {
         System.out.println("Current Configuration:");
-        properties.forEach((key, value) -> 
+        properties.forEach((key, value) ->
             System.out.println(key + " = " + value));
     }
 }
@@ -170,26 +170,26 @@ public class SingletonDemo {
         // Database connection singleton
         DatabaseConnection db1 = DatabaseConnection.getInstance();
         DatabaseConnection db2 = DatabaseConnection.getInstance();
-        
+
         System.out.println("Same instance: " + (db1 == db2)); // true
-        
+
         db1.executeQuery("SELECT * FROM users");
         db2.executeQuery("SELECT * FROM products");
-        
+
         // Logger singleton
         Logger logger1 = Logger.getInstance();
         Logger logger2 = Logger.getInstance();
-        
+
         System.out.println("Same logger instance: " + (logger1 == logger2)); // true
-        
+
         logger1.log("Application started");
         logger2.logError("Database connection failed");
-        
+
         // Configuration manager singleton
         ConfigurationManager config = ConfigurationManager.INSTANCE;
         System.out.println("App name: " + config.getProperty("app.name"));
         System.out.println("App version: " + config.getProperty("app.version"));
-        
+
         config.printConfiguration();
     }
 }
@@ -210,26 +210,26 @@ public interface Shape {
 // Concrete products
 public class Circle implements Shape {
     private double radius;
-    
+
     public Circle(double radius) {
         this.radius = radius;
     }
-    
+
     @Override
     public void draw() {
         System.out.println("Drawing circle with radius " + radius);
     }
-    
+
     @Override
     public double getArea() {
         return Math.PI * radius * radius;
     }
-    
+
     @Override
     public double getPerimeter() {
         return 2 * Math.PI * radius;
     }
-    
+
     public double getRadius() {
         return radius;
     }
@@ -238,31 +238,31 @@ public class Circle implements Shape {
 public class Rectangle implements Shape {
     private double width;
     private double height;
-    
+
     public Rectangle(double width, double height) {
         this.width = width;
         this.height = height;
     }
-    
+
     @Override
     public void draw() {
         System.out.println("Drawing rectangle " + width + " x " + height);
     }
-    
+
     @Override
     public double getArea() {
         return width * height;
     }
-    
+
     @Override
     public double getPerimeter() {
         return 2 * (width + height);
     }
-    
+
     public double getWidth() {
         return width;
     }
-    
+
     public double getHeight() {
         return height;
     }
@@ -272,37 +272,37 @@ public class Triangle implements Shape {
     private double side1;
     private double side2;
     private double side3;
-    
+
     public Triangle(double side1, double side2, double side3) {
         this.side1 = side1;
         this.side2 = side2;
         this.side3 = side3;
     }
-    
+
     @Override
     public void draw() {
         System.out.println("Drawing triangle with sides " + side1 + ", " + side2 + ", " + side3);
     }
-    
+
     @Override
     public double getArea() {
         double s = getPerimeter() / 2;
         return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
     }
-    
+
     @Override
     public double getPerimeter() {
         return side1 + side2 + side3;
     }
-    
+
     public double getSide1() {
         return side1;
     }
-    
+
     public double getSide2() {
         return side2;
     }
-    
+
     public double getSide3() {
         return side3;
     }
@@ -310,12 +310,12 @@ public class Triangle implements Shape {
 
 // Simple Factory
 public class ShapeFactory {
-    
+
     public static Shape createShape(String shapeType) {
         if (shapeType == null || shapeType.isEmpty()) {
             return null;
         }
-        
+
         switch (shapeType.toUpperCase()) {
             case "CIRCLE":
                 return new Circle(5.0); // Default radius
@@ -327,12 +327,12 @@ public class ShapeFactory {
                 throw new IllegalArgumentException("Unknown shape type: " + shapeType);
         }
     }
-    
+
     public static Shape createShape(String shapeType, double... parameters) {
         if (shapeType == null || shapeType.isEmpty()) {
             return null;
         }
-        
+
         switch (shapeType.toUpperCase()) {
             case "CIRCLE":
                 if (parameters.length >= 1) {
@@ -357,10 +357,10 @@ public class ShapeFactory {
 
 // Factory Method Pattern
 public abstract class AnimalFactory {
-    
+
     // Factory method
     public abstract Animal createAnimal();
-    
+
     public void processAnimal() {
         Animal animal = createAnimal();
         animal.makeSound();
@@ -370,7 +370,7 @@ public abstract class AnimalFactory {
 }
 
 public class DogFactory extends AnimalFactory {
-    
+
     @Override
     public Animal createAnimal() {
         return new Dog("Buddy", "Golden Retriever");
@@ -378,7 +378,7 @@ public class DogFactory extends AnimalFactory {
 }
 
 public class CatFactory extends AnimalFactory {
-    
+
     @Override
     public Animal createAnimal() {
         return new Cat("Whiskers", true);
@@ -393,17 +393,17 @@ public interface GUIFactory {
 }
 
 public class WindowsFactory implements GUIFactory {
-    
+
     @Override
     public Button createButton() {
         return new WindowsButton();
     }
-    
+
     @Override
     public Checkbox createCheckbox() {
         return new WindowsCheckbox();
     }
-    
+
     @Override
     public TextField createTextField() {
         return new WindowsTextField();
@@ -411,17 +411,17 @@ public class WindowsFactory implements GUIFactory {
 }
 
 public class MacFactory implements GUIFactory {
-    
+
     @Override
     public Button createButton() {
         return new MacButton();
     }
-    
+
     @Override
     public Checkbox createCheckbox() {
         return new MacCheckbox();
     }
-    
+
     @Override
     public TextField createTextField() {
         return new MacTextField();
@@ -447,12 +447,12 @@ public interface TextField {
 }
 
 public class WindowsButton implements Button {
-    
+
     @Override
     public void paint() {
         System.out.println("Rendering Windows button with rectangular border");
     }
-    
+
     @Override
     public void click() {
         System.out.println("Windows button clicked - showing Windows-style dialog");
@@ -460,12 +460,12 @@ public class WindowsButton implements Button {
 }
 
 public class MacButton implements Button {
-    
+
     @Override
     public void paint() {
         System.out.println("Rendering Mac button with rounded corners");
     }
-    
+
     @Override
     public void click() {
         System.out.println("Mac button clicked - showing Mac-style dialog");
@@ -474,18 +474,18 @@ public class MacButton implements Button {
 
 public class WindowsCheckbox implements Checkbox {
     private boolean checked = false;
-    
+
     @Override
     public void paint() {
         System.out.println("Rendering Windows checkbox with square check box");
     }
-    
+
     @Override
     public void check() {
         checked = true;
         System.out.println("Windows checkbox checked");
     }
-    
+
     @Override
     public void uncheck() {
         checked = false;
@@ -495,18 +495,18 @@ public class WindowsCheckbox implements Checkbox {
 
 public class MacCheckbox implements Checkbox {
     private boolean checked = false;
-    
+
     @Override
     public void paint() {
         System.out.println("Rendering Mac checkbox with rounded check box");
     }
-    
+
     @Override
     public void check() {
         checked = true;
         System.out.println("Mac checkbox checked");
     }
-    
+
     @Override
     public void uncheck() {
         checked = false;
@@ -516,18 +516,18 @@ public class MacCheckbox implements Checkbox {
 
 public class WindowsTextField implements TextField {
     private String text = "";
-    
+
     @Override
     public void paint() {
         System.out.println("Rendering Windows text field with rectangular border");
     }
-    
+
     @Override
     public void setText(String text) {
         this.text = text;
         System.out.println("Windows text field text set to: " + text);
     }
-    
+
     @Override
     public String getText() {
         return text;
@@ -536,18 +536,18 @@ public class WindowsTextField implements TextField {
 
 public class MacTextField implements TextField {
     private String text = "";
-    
+
     @Override
     public void paint() {
         System.out.println("Rendering Mac text field with rounded border");
     }
-    
+
     @Override
     public void setText(String text) {
         this.text = text;
         System.out.println("Mac text field text set to: " + text);
     }
-    
+
     @Override
     public String getText() {
         return text;
@@ -557,15 +557,15 @@ public class MacTextField implements TextField {
 // Supporting classes
 abstract class Animal {
     protected String name;
-    
+
     public Animal(String name) {
         this.name = name;
     }
-    
+
     public abstract void makeSound();
     public abstract void move();
     public abstract void eat();
-    
+
     public String getName() {
         return name;
     }
@@ -573,27 +573,27 @@ abstract class Animal {
 
 class Dog extends Animal {
     private String breed;
-    
+
     public Dog(String name, String breed) {
         super(name);
         this.breed = breed;
     }
-    
+
     @Override
     public void makeSound() {
         System.out.println(name + " barks: Woof! Woof!");
     }
-    
+
     @Override
     public void move() {
         System.out.println(name + " runs on four legs");
     }
-    
+
     @Override
     public void eat() {
         System.out.println(name + " eats dog food");
     }
-    
+
     public String getBreed() {
         return breed;
     }
@@ -601,27 +601,27 @@ class Dog extends Animal {
 
 class Cat extends Animal {
     private boolean isIndoor;
-    
+
     public Cat(String name, boolean isIndoor) {
         super(name);
         this.isIndoor = isIndoor;
     }
-    
+
     @Override
     public void makeSound() {
         System.out.println(name + " meows: Meow! Meow!");
     }
-    
+
     @Override
     public void move() {
         System.out.println(name + " walks gracefully");
     }
-    
+
     @Override
     public void eat() {
         System.out.println(name + " eats cat food");
     }
-    
+
     public boolean isIndoor() {
         return isIndoor;
     }
@@ -635,46 +635,46 @@ public class FactoryDemo {
         Shape circle = ShapeFactory.createShape("CIRCLE", 3.0);
         Shape rectangle = ShapeFactory.createShape("RECTANGLE", 5.0, 4.0);
         Shape triangle = ShapeFactory.createShape("TRIANGLE", 3.0, 4.0, 5.0);
-        
+
         circle.draw();
         rectangle.draw();
         triangle.draw();
-        
+
         System.out.println("Circle area: " + circle.getArea());
         System.out.println("Rectangle area: " + rectangle.getArea());
         System.out.println("Triangle area: " + triangle.getArea());
-        
+
         // Factory Method demo
         System.out.println("\n=== Factory Method Demo ===");
         AnimalFactory dogFactory = new DogFactory();
         AnimalFactory catFactory = new CatFactory();
-        
+
         dogFactory.processAnimal();
         catFactory.processAnimal();
-        
+
         // Abstract Factory demo
         System.out.println("\n=== Abstract Factory Demo ===");
-        
+
         // Create Windows GUI
         GUIFactory windowsFactory = new WindowsFactory();
         createGUI(windowsFactory, "Windows");
-        
+
         // Create Mac GUI
         GUIFactory macFactory = new MacFactory();
         createGUI(macFactory, "Mac");
     }
-    
+
     private static void createGUI(GUIFactory factory, String osType) {
         System.out.println("\nCreating " + osType + " GUI:");
-        
+
         Button button = factory.createButton();
         Checkbox checkbox = factory.createCheckbox();
         TextField textField = factory.createTextField();
-        
+
         button.paint();
         checkbox.paint();
         textField.paint();
-        
+
         button.click();
         checkbox.check();
         textField.setText("Hello " + osType + "!");
@@ -698,7 +698,7 @@ public class Computer {
     private boolean hasBluetooth;
     private String powerSupply;
     private String caseType;
-    
+
     // Private constructor to enforce builder usage
     private Computer(Builder builder) {
         this.cpu = builder.cpu;
@@ -711,7 +711,7 @@ public class Computer {
         this.powerSupply = builder.powerSupply;
         this.caseType = builder.caseType;
     }
-    
+
     // Getters
     public String getCpu() { return cpu; }
     public String getRam() { return ram; }
@@ -722,7 +722,7 @@ public class Computer {
     public boolean hasBluetooth() { return hasBluetooth; }
     public String getPowerSupply() { return powerSupply; }
     public String getCaseType() { return caseType; }
-    
+
     @Override
     public String toString() {
         return "Computer Specifications:\n" +
@@ -736,7 +736,7 @@ public class Computer {
                "  Power Supply: " + powerSupply + "\n" +
                "  Case Type: " + caseType;
     }
-    
+
     // Builder class
     public static class Builder {
         private String cpu;
@@ -748,48 +748,48 @@ public class Computer {
         private boolean hasBluetooth = true;
         private String powerSupply = "500W";
         private String caseType = "Tower";
-        
+
         public Builder(String cpu, String ram, String storage) {
             this.cpu = cpu;
             this.ram = ram;
             this.storage = storage;
         }
-        
+
         public Builder graphicsCard(String graphicsCard) {
             this.graphicsCard = graphicsCard;
             return this;
         }
-        
+
         public Builder operatingSystem(String operatingSystem) {
             this.operatingSystem = operatingSystem;
             return this;
         }
-        
+
         public Builder hasWiFi(boolean hasWiFi) {
             this.hasWiFi = hasWiFi;
             return this;
         }
-        
+
         public Builder hasBluetooth(boolean hasBluetooth) {
             this.hasBluetooth = hasBluetooth;
             return this;
         }
-        
+
         public Builder powerSupply(String powerSupply) {
             this.powerSupply = powerSupply;
             return this;
         }
-        
+
         public Builder caseType(String caseType) {
             this.caseType = caseType;
             return this;
         }
-        
+
         public Computer build() {
             validate();
             return new Computer(this);
         }
-        
+
         private void validate() {
             if (cpu == null || cpu.trim().isEmpty()) {
                 throw new IllegalStateException("CPU is required");
@@ -814,7 +814,7 @@ public class Pizza {
     private String size;
     private boolean isGlutenFree;
     private String cookingStyle;
-    
+
     private Pizza(Builder builder) {
         this.dough = builder.dough;
         this.sauce = builder.sauce;
@@ -825,7 +825,7 @@ public class Pizza {
         this.isGlutenFree = builder.isGlutenFree;
         this.cookingStyle = builder.cookingStyle;
     }
-    
+
     public static class Builder {
         private String dough;
         private String sauce;
@@ -835,52 +835,52 @@ public class Pizza {
         private String size = "Medium";
         private boolean isGlutenFree = false;
         private String cookingStyle = "Wood-fired";
-        
+
         public Builder(String dough, String sauce) {
             this.dough = dough;
             this.sauce = sauce;
         }
-        
+
         public Builder addTopping(String topping) {
             this.toppings.add(topping);
             return this;
         }
-        
+
         public Builder addToppings(List<String> toppings) {
             this.toppings.addAll(toppings);
             return this;
         }
-        
+
         public Builder cheese(String cheese) {
             this.cheese = cheese;
             return this;
         }
-        
+
         public Builder extraCheese(boolean hasExtraCheese) {
             this.hasExtraCheese = hasExtraCheese;
             return this;
         }
-        
+
         public Builder size(String size) {
             this.size = size;
             return this;
         }
-        
+
         public Builder glutenFree(boolean isGlutenFree) {
             this.isGlutenFree = isGlutenFree;
             return this;
         }
-        
+
         public Builder cookingStyle(String cookingStyle) {
             this.cookingStyle = cookingStyle;
             return this;
         }
-        
+
         public Pizza build() {
             validate();
             return new Pizza(this);
         }
-        
+
         private void validate() {
             if (dough == null || dough.trim().isEmpty()) {
                 throw new IllegalStateException("Dough is required");
@@ -890,7 +890,7 @@ public class Pizza {
             }
         }
     }
-    
+
     @Override
     public String toString() {
         return "Pizza Details:\n" +
@@ -906,7 +906,7 @@ public class Pizza {
 
 // Director class for common configurations
 public class ComputerDirector {
-    
+
     public static Computer buildGamingComputer() {
         return new Computer.Builder("Intel i9-12900K", "32GB DDR4", "1TB NVMe SSD")
                 .graphicsCard("NVIDIA RTX 4080")
@@ -917,7 +917,7 @@ public class ComputerDirector {
                 .hasBluetooth(true)
                 .build();
     }
-    
+
     public static Computer buildOfficeComputer() {
         return new Computer.Builder("Intel i5-12400", "16GB DDR4", "512GB SSD")
                 .graphicsCard("Integrated Intel UHD")
@@ -928,7 +928,7 @@ public class ComputerDirector {
                 .hasBluetooth(false)
                 .build();
     }
-    
+
     public static Computer buildDeveloperComputer() {
         return new Computer.Builder("AMD Ryzen 9 5900X", "64GB DDR4", "2TB NVMe SSD")
                 .graphicsCard("NVIDIA RTX 3070")
@@ -942,7 +942,7 @@ public class ComputerDirector {
 }
 
 public class PizzaDirector {
-    
+
     public static Pizza buildMargherita() {
         return new Pizza.Builder("Thin Crust", "Tomato")
                 .cheese("Mozzarella")
@@ -950,7 +950,7 @@ public class PizzaDirector {
                 .cookingStyle("Wood-fired")
                 .build();
     }
-    
+
     public static Pizza buildPepperoni() {
         return new Pizza.Builder("Thick Crust", "Tomato")
                 .addTopping("Pepperoni")
@@ -960,7 +960,7 @@ public class PizzaDirector {
                 .cookingStyle("Pan")
                 .build();
     }
-    
+
     public static Pizza buildVegetarian() {
         return new Pizza.Builder("Whole Wheat", "Tomato")
                 .addToppings(List.of("Bell Peppers", "Onions", "Olives", "Mushrooms"))
@@ -984,18 +984,18 @@ public class BuilderDemo {
                 .powerSupply("650W")
                 .caseType("Mid Tower")
                 .build();
-        
+
         System.out.println(customComputer);
-        
+
         // Pre-configured computers
         System.out.println("\n=== Gaming Computer ===");
         Computer gamingComputer = ComputerDirector.buildGamingComputer();
         System.out.println(gamingComputer);
-        
+
         System.out.println("\n=== Office Computer ===");
         Computer officeComputer = ComputerDirector.buildOfficeComputer();
         System.out.println(officeComputer);
-        
+
         // Custom pizza build
         System.out.println("\n=== Custom Pizza ===");
         Pizza customPizza = new Pizza.Builder("Thin Crust", "Tomato")
@@ -1008,14 +1008,14 @@ public class BuilderDemo {
                 .glutenFree(false)
                 .cookingStyle("Wood-fired")
                 .build();
-        
+
         System.out.println(customPizza);
-        
+
         // Pre-configured pizzas
         System.out.println("\n=== Margherita Pizza ===");
         Pizza margherita = PizzaDirector.buildMargherita();
         System.out.println(margherita);
-        
+
         System.out.println("\n=== Vegetarian Pizza ===");
         Pizza vegetarian = PizzaDirector.buildVegetarian();
         System.out.println(vegetarian);

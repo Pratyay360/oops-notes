@@ -15,7 +15,7 @@ public class Dog extends Animal {
 public class Car {
     private Engine engine;  // Car HAS an Engine
     private Wheel[] wheels; // Car HAS wheels
-    
+
     public Car() {
         this.engine = new Engine();
         this.wheels = new Wheel[4];
@@ -46,15 +46,15 @@ Subclasses should be substitutable for their base classes without altering progr
 public class Rectangle {
     protected double width;
     protected double height;
-    
+
     public void setWidth(double width) {
         this.width = width;
     }
-    
+
     public void setHeight(double height) {
         this.height = height;
     }
-    
+
     public double getArea() {
         return width * height;
     }
@@ -67,7 +67,7 @@ public class Square extends Rectangle {
         this.width = width;
         this.height = width;  // Forces height = width
     }
-    
+
     @Override
     public void setHeight(double height) {
         this.height = height;
@@ -83,13 +83,13 @@ public interface Shape {
 public class Rectangle implements Shape {
     private double width;
     private double height;
-    
+
     // Implementation...
 }
 
 public class Square implements Shape {
     private double side;
-    
+
     // Implementation...
 }
 \end{javacode}

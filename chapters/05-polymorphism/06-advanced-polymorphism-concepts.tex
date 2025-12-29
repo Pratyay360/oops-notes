@@ -5,53 +5,53 @@
 \begin{javacode}{Covariant Return Types}
 public class Animal {
     protected String name;
-    
+
     public Animal(String name) {
         this.name = name;
     }
-    
+
     // Returns Animal type
     public Animal reproduce() {
         System.out.println(name + " reproduces");
         return new Animal("Baby " + name);
     }
-    
+
     public String getName() { return name; }
 }
 
 public class Dog extends Animal {
     private String breed;
-    
+
     public Dog(String name, String breed) {
         super(name);
         this.breed = breed;
     }
-    
+
     // Covariant return type - returns Dog instead of Animal
     @Override
     public Dog reproduce() {
         System.out.println(name + " (Dog) reproduces");
         return new Dog("Puppy " + name, breed);
     }
-    
+
     public String getBreed() { return breed; }
 }
 
 public class Cat extends Animal {
     private boolean isIndoor;
-    
+
     public Cat(String name, boolean isIndoor) {
         super(name);
         this.isIndoor = isIndoor;
     }
-    
+
     // Covariant return type - returns Cat instead of Animal
     @Override
     public Cat reproduce() {
         System.out.println(name + " (Cat) reproduces");
         return new Cat("Kitten " + name, isIndoor);
     }
-    
+
     public boolean isIndoor() { return isIndoor; }
 }
 
@@ -60,12 +60,12 @@ public class CovariantReturnDemo {
         Animal animal = new Animal("Generic");
         Dog dog = new Dog("Buddy", "Golden Retriever");
         Cat cat = new Cat("Whiskers", true);
-        
+
         // Covariant return types in action
         Animal babyAnimal = animal.reproduce();  // Returns Animal
         Dog babyDog = dog.reproduce();           // Returns Dog
         Cat babyCat = cat.reproduce();            // Returns Cat
-        
+
         System.out.println("Baby animal: " + babyAnimal.getName());
         System.out.println("Baby dog: " + babyDog.getName() + ", breed: " + babyDog.getBreed());
         System.out.println("Baby cat: " + babyCat.getName() + ", indoor: " + babyCat.isIndoor());
@@ -77,15 +77,15 @@ public class CovariantReturnDemo {
 
 \begin{javacode}{Dynamic Method Dispatch}
 public class PaymentProcessor {
-    
+
     // Method that demonstrates dynamic method dispatch
     public void processPayment(PaymentMethod paymentMethod, double amount) {
         System.out.println("Processing payment of $" + amount);
-        
+
         // Dynamic method dispatch - actual method called depends on runtime object
         paymentMethod.validatePayment();
         boolean success = paymentMethod.processAmount(amount);
-        
+
         if (success) {
             paymentMethod.sendConfirmation();
             System.out.println("Payment processed successfully");
@@ -94,10 +94,10 @@ public class PaymentProcessor {
         }
         System.out.println();
     }
-    
+
     public static void main(String[] args) {
         PaymentProcessor processor = new PaymentProcessor();
-        
+
         // Different payment methods - same interface, different behaviors
         PaymentMethod[] methods = {
             new CreditCard("1234-5678-9012-3456"),
@@ -105,7 +105,7 @@ public class PaymentProcessor {
             new BankTransfer("ACC123456"),
             new Cryptocurrency("BTC", "1A2b3C4d5E6f7G8h9I")
         };
-        
+
         double amount = 100.0;
         for (PaymentMethod method : methods) {
             processor.processPayment(method, amount);
@@ -115,16 +115,16 @@ public class PaymentProcessor {
 
 abstract class PaymentMethod {
     protected String identifier;
-    
+
     public PaymentMethod(String identifier) {
         this.identifier = identifier;
     }
-    
+
     // Abstract methods to be implemented by subclasses
     public abstract void validatePayment();
     public abstract boolean processAmount(double amount);
     public abstract void sendConfirmation();
-    
+
     public String getIdentifier() { return identifier; }
 }
 
@@ -132,20 +132,20 @@ class CreditCard extends PaymentMethod {
     public CreditCard(String cardNumber) {
         super(cardNumber);
     }
-    
+
     @Override
     public void validatePayment() {
-        System.out.println("Validating credit card: ****-****-****-" + 
+        System.out.println("Validating credit card: ****-****-****-" +
                           identifier.substring(identifier.length() - 4));
     }
-    
+
     @Override
     public boolean processAmount(double amount) {
         System.out.println("Processing credit card payment of $" + amount);
         // Simulate processing
         return Math.random() > 0.1;  // 90% success rate
     }
-    
+
     @Override
     public void sendConfirmation() {
         System.out.println("Credit card confirmation sent to cardholder");
@@ -156,18 +156,18 @@ class PayPal extends PaymentMethod {
     public PayPal(String email) {
         super(email);
     }
-    
+
     @Override
     public void validatePayment() {
         System.out.println("Validating PayPal account: " + identifier);
     }
-    
+
     @Override
     public boolean processAmount(double amount) {
         System.out.println("Processing PayPal payment of $" + amount);
         return Math.random() > 0.05;  // 95% success rate
     }
-    
+
     @Override
     public void sendConfirmation() {
         System.out.println("PayPal confirmation sent to " + identifier);
@@ -178,18 +178,18 @@ class BankTransfer extends PaymentMethod {
     public BankTransfer(String accountNumber) {
         super(accountNumber);
     }
-    
+
     @Override
     public void validatePayment() {
         System.out.println("Validating bank account: " + identifier);
     }
-    
+
     @Override
     public boolean processAmount(double amount) {
         System.out.println("Processing bank transfer of $" + amount);
         return Math.random() > 0.15;  // 85% success rate
     }
-    
+
     @Override
     public void sendConfirmation() {
         System.out.println("Bank transfer confirmation sent to account holder");
@@ -198,23 +198,23 @@ class BankTransfer extends PaymentMethod {
 
 class Cryptocurrency extends PaymentMethod {
     private String currency;
-    
+
     public Cryptocurrency(String currency, String address) {
         super(address);
         this.currency = currency;
     }
-    
+
     @Override
     public void validatePayment() {
         System.out.println("Validating " + currency + " address: " + identifier);
     }
-    
+
     @Override
     public boolean processAmount(double amount) {
         System.out.println("Processing " + currency + " payment of $" + amount);
         return Math.random() > 0.2;  // 80% success rate
     }
-    
+
     @Override
     public void sendConfirmation() {
         System.out.println(currency + " transaction confirmed on blockchain");

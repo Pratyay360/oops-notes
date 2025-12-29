@@ -26,66 +26,66 @@ public interface Worker {
 
 // Robot is forced to implement methods it doesn't need
 public class Robot implements Worker {
-    
+
     @Override
     public void work() {
         System.out.println("Robot working efficiently");
     }
-    
+
     @Override
     public void eat() {
         // Robots don't eat!
         throw new UnsupportedOperationException("Robots don't eat");
     }
-    
+
     @Override
     public void sleep() {
         // Robots don't sleep!
         throw new UnsupportedOperationException("Robots don't sleep");
     }
-    
+
     @Override
     public void takeBreak() {
         // Robots don't need breaks!
         throw new UnsupportedOperationException("Robots don't take breaks");
     }
-    
+
     @Override
     public void attendMeeting() {
         System.out.println("Robot attending meeting via video conference");
     }
-    
+
     @Override
     public void submitReport() {
         System.out.println("Robot submitting automated report");
     }
-    
+
     @Override
     public void requestVacation() {
         // Robots don't need vacation!
         throw new UnsupportedOperationException("Robots don't need vacation");
     }
-    
+
     @Override
     public void attendTraining() {
         System.out.println("Robot updating software");
     }
-    
+
     @Override
     public void collaborateWithTeam() {
         System.out.println("Robot collaborating via network");
     }
-    
+
     @Override
     public void manageProject() {
         System.out.println("Robot managing project timeline");
     }
-    
+
     @Override
     public void conductInterview() {
         System.out.println("Robot conducting structured interview");
     }
-    
+
     @Override
     public void approveBudget() {
         System.out.println("Robot analyzing budget data");
@@ -94,64 +94,64 @@ public class Robot implements Worker {
 
 // Human has to implement all methods, even if some don't apply
 public class HumanWorker implements Worker {
-    
+
     @Override
     public void work() {
         System.out.println("Human working");
     }
-    
+
     @Override
     public void eat() {
         System.out.println("Human eating lunch");
     }
-    
+
     @Override
     public void sleep() {
         System.out.println("Human sleeping");
     }
-    
+
     @Override
     public void takeBreak() {
         System.out.println("Human taking coffee break");
     }
-    
+
     @Override
     public void attendMeeting() {
         System.out.println("Human attending meeting");
     }
-    
+
     @Override
     public void submitReport() {
         System.out.println("Human submitting report");
     }
-    
+
     @Override
     public void requestVacation() {
         System.out.println("Human requesting vacation");
     }
-    
+
     @Override
     public void attendTraining() {
         System.out.println("Human attending training");
     }
-    
+
     @Override
     public void collaborateWithTeam() {
         System.out.println("Human collaborating with team");
     }
-    
+
     @Override
     public void manageProject() {
         // This worker doesn't manage projects!
         throw new UnsupportedOperationException("This worker doesn't manage projects");
     }
-    
+
     @Override
     public void conductInterview() {
         // This worker doesn't conduct interviews!
         throw new UnsupportedOperationException("This worker doesn't conduct interviews");
     }
-    
+
     @Override
     public void approveBudget() {
         // This worker doesn't approve budgets!
@@ -208,42 +208,42 @@ public interface Vacationable {
 
 // Robot implements only relevant interfaces
 public class Robot implements Workable, Reportable, Attendable, Collaborative, Manageable, Interviewable {
-    
+
     @Override
     public void work() {
         System.out.println("Robot working efficiently 24/7");
     }
-    
+
     @Override
     public void submitReport() {
         System.out.println("Robot submitting detailed performance report");
     }
-    
+
     @Override
     public void attendMeeting() {
         System.out.println("Robot attending meeting via video conference");
     }
-    
+
     @Override
     public void attendTraining() {
         System.out.println("Robot updating software and algorithms");
     }
-    
+
     @Override
     public void collaborateWithTeam() {
         System.out.println("Robot sharing data and insights via network");
     }
-    
+
     @Override
     public void manageProject() {
         System.out.println("Robot optimizing project timeline and resources");
     }
-    
+
     @Override
     public void approveBudget() {
         System.out.println("Robot analyzing budget data and providing recommendations");
     }
-    
+
     @Override
     public void conductInterview() {
         System.out.println("Robot conducting structured technical interview");
@@ -251,49 +251,49 @@ public class Robot implements Workable, Reportable, Attendable, Collaborative, M
 }
 
 // Human implements relevant interfaces
-public class HumanWorker implements Workable, Eatable, Sleepable, Breakable, 
+public class HumanWorker implements Workable, Eatable, Sleepable, Breakable,
                                    Reportable, Attendable, Collaborative, Vacationable {
-    
+
     @Override
     public void work() {
         System.out.println("Human working from 9 to 5");
     }
-    
+
     @Override
     public void eat() {
         System.out.println("Human eating lunch and snacks");
     }
-    
+
     @Override
     public void sleep() {
         System.out.println("Human sleeping 8 hours");
     }
-    
+
     @Override
     public void takeBreak() {
         System.out.println("Human taking coffee breaks");
     }
-    
+
     @Override
     public void submitReport() {
         System.out.println("Human submitting weekly report");
     }
-    
+
     @Override
     public void attendMeeting() {
         System.out.println("Human attending team meetings");
     }
-    
+
     @Override
     public void attendTraining() {
         System.out.println("Human attending professional development");
     }
-    
+
     @Override
     public void collaborateWithTeam() {
         System.out.println("Human collaborating with colleagues");
     }
-    
+
     @Override
     public void requestVacation() {
         System.out.println("Human requesting annual vacation");
@@ -302,17 +302,17 @@ public class HumanWorker implements Workable, Eatable, Sleepable, Breakable,
 
 // Manager implements additional interfaces
 public class Manager extends HumanWorker implements Manageable, Interviewable {
-    
+
     @Override
     public void manageProject() {
         System.out.println("Manager leading project team");
     }
-    
+
     @Override
     public void approveBudget() {
         System.out.println("Manager approving department budget");
     }
-    
+
     @Override
     public void conductInterview() {
         System.out.println("Manager conducting candidate interviews");
@@ -362,61 +362,61 @@ public interface Searchable {
 public class TextDocument implements Document, Printable, Editable, Searchable {
     private String title;
     private String content;
-    
+
     public TextDocument(String title, String content) {
         this.title = title;
         this.content = content;
     }
-    
+
     @Override
     public String getContent() { return content; }
-    
+
     @Override
     public void setContent(String content) { this.content = content; }
-    
+
     @Override
     public String getTitle() { return title; }
-    
+
     @Override
     public void setTitle(String title) { this.title = title; }
-    
+
     @Override
     public void print() {
         System.out.println("Printing: " + title);
         System.out.println(content);
     }
-    
+
     @Override
     public void printPreview() {
         System.out.println("Preview: " + title);
         System.out.println(content.substring(0, Math.min(100, content.length())) + "...");
     }
-    
+
     @Override
     public void cut() {
         System.out.println("Cutting selected text");
     }
-    
+
     @Override
     public void copy() {
         System.out.println("Copying selected text");
     }
-    
+
     @Override
     public void paste() {
         System.out.println("Pasting clipboard content");
     }
-    
+
     @Override
     public void undo() {
         System.out.println("Undoing last action");
     }
-    
+
     @Override
     public void redo() {
         System.out.println("Redoing last undone action");
     }
-    
+
     @Override
     public List<Integer> find(String text) {
         List<Integer> positions = new ArrayList<>();
@@ -427,7 +427,7 @@ public class TextDocument implements Document, Printable, Editable, Searchable {
         }
         return positions;
     }
-    
+
     @Override
     public boolean replace(String oldText, String newText) {
         if (content.contains(oldText)) {
@@ -436,7 +436,7 @@ public class TextDocument implements Document, Printable, Editable, Searchable {
         }
         return false;
     }
-    
+
     @Override
     public boolean replaceAll(String oldText, String newText) {
         if (content.contains(oldText)) {
@@ -449,36 +449,36 @@ public class TextDocument implements Document, Printable, Editable, Searchable {
 
 // Advanced document implements additional interfaces
 public class AdvancedDocument extends TextDocument implements Exportable, Shareable {
-    
+
     public AdvancedDocument(String title, String content) {
         super(title, content);
     }
-    
+
     @Override
     public void exportToPdf(String filename) {
         System.out.println("Exporting '" + title + "' to PDF: " + filename);
     }
-    
+
     @Override
     public void exportToWord(String filename) {
         System.out.println("Exporting '" + title + "' to Word: " + filename);
     }
-    
+
     @Override
     public void exportToHtml(String filename) {
         System.out.println("Exporting '" + title + "' to HTML: " + filename);
     }
-    
+
     @Override
     public void shareViaEmail(String recipient) {
         System.out.println("Sharing '" + title + "' via email to: " + recipient);
     }
-    
+
     @Override
     public void shareViaCloud(String service) {
         System.out.println("Sharing '" + title + "' via " + service);
     }
-    
+
     @Override
     public void shareViaSocialMedia(String platform) {
         System.out.println("Sharing '" + title + "' via " + platform);
@@ -487,42 +487,42 @@ public class AdvancedDocument extends TextDocument implements Exportable, Sharea
 
 // Client code that uses specific interfaces
 public class DocumentProcessor {
-    
+
     public void processPrintable(Printable document) {
         System.out.println("Processing printable document:");
         document.printPreview();
         document.print();
     }
-    
+
     public void processEditable(Editable document) {
         System.out.println("Processing editable document:");
         document.copy();
         document.paste();
         document.undo();
     }
-    
+
     public void processExportable(Exportable document) {
         System.out.println("Processing exportable document:");
         document.exportToPdf("document.pdf");
         document.exportToWord("document.docx");
     }
-    
+
     public void processShareable(Shareable document) {
         System.out.println("Processing shareable document:");
         document.shareViaEmail("user@example.com");
         document.shareViaCloud("Google Drive");
     }
-    
+
     public static void main(String[] args) {
         DocumentProcessor processor = new DocumentProcessor();
-        
+
         TextDocument simpleDoc = new TextDocument("Simple Note", "This is a simple text document.");
-        AdvancedDocument advancedDoc = new AdvancedDocument("Advanced Report", 
+        AdvancedDocument advancedDoc = new AdvancedDocument("Advanced Report",
             "This is an advanced document with export and sharing capabilities.");
-        
+
         processor.processPrintable(simpleDoc);
         processor.processEditable(simpleDoc);
-        
+
         processor.processPrintable(advancedDoc);
         processor.processEditable(advancedDoc);
         processor.processExportable(advancedDoc);

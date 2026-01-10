@@ -7,12 +7,12 @@
 
 % ==================== PAGE LAYOUT ====================
 \geometry{
-    a4paper,
-    left=2.5cm,
-    right=2.5cm,
-    top=2.5cm,
-    bottom=2.5cm,
-    headheight=15pt
+  a4paper,
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  headheight=15pt
 }
 
 % ==================== HEADER AND FOOTER ====================
@@ -26,23 +26,23 @@
 
 % ==================== CHAPTER AND SECTION FORMATTING ====================
 \titleformat{\chapter}[display]
-    {\normalfont\huge\bfseries\color{blue!70!black}}
-    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+{\normalfont\huge\bfseries\color{blue!70!black}}
+{\chaptertitlename\ \thechapter}{20pt}{\Huge}
 \titlespacing*{\chapter}{0pt}{0pt}{20pt}
 
 \titleformat{\section}
-    {\normalfont\Large\bfseries\color{blue!60!black}}
-    {\thesection}{1em}{}
+{\normalfont\Large\bfseries\color{blue!60!black}}
+{\thesection}{1em}{}
 \titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}
 
 \titleformat{\subsection}
-    {\normalfont\large\bfseries\color{blue!50!black}}
-    {\thesubsection}{1em}{}
+{\normalfont\large\bfseries\color{blue!50!black}}
+{\thesubsection}{1em}{}
 \titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{6pt plus 2pt minus 2pt}
 
 \titleformat{\subsubsection}
-    {\normalfont\normalsize\bfseries\color{blue!40!black}}
-    {\thesubsubsection}{1em}{}
+{\normalfont\normalsize\bfseries\color{blue!40!black}}
+{\thesubsubsection}{1em}{}
 
 % ==================== CODE LISTING PACKAGES ====================
 \usepackage{listings}
@@ -61,36 +61,36 @@
 \definecolor{javacomment}{rgb}{0.25,0.35,0.75}
 
 \lstdefinestyle{JavaStyle}{
-    language=Java,
-    basicstyle=\ttfamily\footnotesize,
-    keywordstyle=\color{javapurple}\bfseries,
-    stringstyle=\color{javagreen},
-    commentstyle=\itshape\color{javacomment},
-    morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
-    numbers=left,
-    numberstyle=\tiny\color{javagrey},
-    numbersep=8pt,
-    tabsize=4,
-    showspaces=false,
-    showstringspaces=false,
-    breaklines=true,
-    breakatwhitespace=true,
-    postbreak=\mbox{\textcolor{javagrey}{$\hookrightarrow$}\space},
-    frame=single,
-    frameround=tttt,
-    rulecolor=\color{blue!50!black},
-    captionpos=b,
-    columns=flexible,
-    keepspaces=true,
-    morekeywords={var, record, sealed, permits, yield, module, requires, exports, opens, uses, provides, with}
+  language=Java,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{javapurple}\bfseries,
+  stringstyle=\color{javagreen},
+  commentstyle=\itshape\color{javacomment},
+  morecomment=[s][\itshape\color{javagrey}]{/**}{*/},
+  numbers=left,
+  numberstyle=\tiny\color{javagrey},
+  numbersep=8pt,
+  tabsize=4,
+  showspaces=false,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{javagrey}{$\hookrightarrow$}\space},
+  frame=single,
+  frameround=tttt,
+  rulecolor=\color{blue!50!black},
+  captionpos=b,
+  columns=flexible,
+  keepspaces=true,
+  morekeywords={var, record, sealed, permits, yield, module, requires, exports, opens, uses, provides, with}
 }
 
 \lstset{style=JavaStyle}
 
 % Optimize listings for memory efficiency
 \lstset{
-    inputencoding=utf8,
-    showstringspaces=false
+  inputencoding=utf8,
+  showstringspaces=false
 }
 
 % ==================== JAVA CODE ENVIRONMENTS ====================
@@ -98,98 +98,100 @@
 % Primary environment: javacode with title (breakable, for most use cases)
 % Robustified: disable TeX-style comments within listings to prevent '%' from starting LaTeX comments.
 \newtcblisting{javacode}[2][]{
-    listing only,
-    listing engine=listings,
-    breakable,
-    enhanced,
-    listing options={
-        style=JavaStyle,
-        texcl=false,
-        #1
-    },
-    colback=blue!5!white,
-    colframe=blue!50!black,
-    arc=3pt,
-    leftrule=2pt,
-    rightrule=0.5pt,
-    toprule=0.5pt,
-    bottomrule=0.5pt,
-    title={#2},
-    fonttitle=\bfseries\color{white},
-    coltitle=white,
-    colbacktitle=blue!60!black,
-    before skip=12pt,
-    after skip=12pt
+  listing only,
+  listing only,
+  listing engine=listings,
+  breakable,
+  enhanced,
+  listing options={
+    style=JavaStyle,
+    texcl=false,
+    #1
+  },
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  arc=3pt,
+  leftrule=2pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  title={#2},
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=blue!60!black,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % Untitled code environment
 \newtcblisting{javacode*}[1][]{
-    listing only,
-    listing engine=listings,
-    breakable,
-    enhanced,
-    listing options={
-        style=JavaStyle,
-        texcl=false,
-        #1
-    },
-    colback=blue!5!white,
-    colframe=blue!50!black,
-    arc=3pt,
-    leftrule=2pt,
-    rightrule=0.5pt,
-    toprule=0.5pt,
-    bottomrule=0.5pt,
-    before skip=12pt,
-    after skip=12pt
+  listing only,
+  listing only,
+  listing engine=listings,
+  breakable,
+  enhanced,
+  listing options={
+    style=JavaStyle,
+    texcl=false,
+    #1
+  },
+  colback=blue!5!white,
+  colframe=blue!50!black,
+  arc=3pt,
+  leftrule=2pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % Lightweight verbatim environment for extremely long code (10,000+ lines)
 % Uses verbatim engine to avoid memory issues and to prevent LaTeX from interpreting characters like % or { }.
 \newtcblisting{javaverbatim}[2][]{
-    listing only,
-    listing engine=verbatim,
-    breakable,
-    enhanced,
-    verbatim options={
-        fontsize=\footnotesize,
-        % allow extra formatting commands via #1
-        #1
-    },
-    colback=blue!3!white,
-    colframe=blue!40!black,
-    arc=2pt,
-    leftrule=1pt,
-    title={#2},
-    fonttitle=\bfseries,
-    before skip=10pt,
-    after skip=10pt
+  listing only,
+  listing engine=verbatim,
+  breakable,
+  enhanced,
+  verbatim options={
+    fontsize=\footnotesize,
+    % allow extra formatting commands via #1
+    #1
+  },
+  colback=blue!3!white,
+  colframe=blue!40!black,
+  arc=2pt,
+  leftrule=1pt,
+  title={#2},
+  fonttitle=\bfseries,
+  before skip=10pt,
+  after skip=10pt
 }
 
 % Alternative code environment with different styling for emphasis
 \newtcblisting{javacodehigh}[2][]{
-    listing only,
-    listing engine=listings,
-    breakable,
-    enhanced,
-    listing options={
-        style=JavaStyle,
-        texcl=false,
-        #1
-    },
-    colback=yellow!5!white,
-    colframe=orange!70!black,
-    arc=3pt,
-    leftrule=2pt,
-    rightrule=0.5pt,
-    toprule=0.5pt,
-    bottomrule=0.5pt,
-    title={#2},
-    fonttitle=\bfseries\color{white},
-    coltitle=white,
-    colbacktitle=orange!70!black,
-    before skip=12pt,
-    after skip=12pt
+  listing only,
+  listing engine=listings,
+  breakable,
+  enhanced,
+  listing options={
+    style=JavaStyle,
+    texcl=false,
+    #1
+  },
+  colback=yellow!5!white,
+  colframe=orange!70!black,
+  arc=3pt,
+  leftrule=2pt,
+  rightrule=0.5pt,
+  toprule=0.5pt,
+  bottomrule=0.5pt,
+  title={#2},
+  fonttitle=\bfseries\color{white},
+  coltitle=white,
+  colbacktitle=orange!70!black,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % ==================== DIAGRAM PACKAGES ====================
@@ -203,50 +205,50 @@
 
 % ==================== UML DIAGRAM STYLES ====================
 \tikzset{
-    class/.style={
-        rectangle,
-        draw=black,
-        fill=blue!10,
-        text width=5cm,
-        align=center,
-        minimum height=1.5cm,
-        line width=1pt
-    },
-    abstractclass/.style={
-        rectangle,
-        draw=black,
-        fill=green!10,
-        text width=5cm,
-        align=center,
-        minimum height=1.5cm,
-        line width=1pt,
-        font=\itshape
-    },
-    interface/.style={
-        rectangle,
-        draw=black,
-        fill=yellow!10,
-        text width=5cm,
-        align=center,
-        minimum height=1.5cm,
-        line width=1pt
-    },
-    arrow/.style={
-        thick,
-        ->,
-        >=Stealth
-    },
-    inheritance/.style={
-        thick,
-        ->,
-        >=Stealth,
-        dashed
-    },
-    composition/.style={
-        thick,
-        ->,
-        >=diamond
-    }
+  class/.style={
+    rectangle,
+    draw=black,
+    fill=blue!10,
+    text width=5cm,
+    align=center,
+    minimum height=1.5cm,
+    line width=1pt
+  },
+  abstractclass/.style={
+    rectangle,
+    draw=black,
+    fill=green!10,
+    text width=5cm,
+    align=center,
+    minimum height=1.5cm,
+    line width=1pt,
+    font=\itshape
+  },
+  interface/.style={
+    rectangle,
+    draw=black,
+    fill=yellow!10,
+    text width=5cm,
+    align=center,
+    minimum height=1.5cm,
+    line width=1pt
+  },
+  arrow/.style={
+    thick,
+    ->,
+    >=Stealth
+  },
+  inheritance/.style={
+    thick,
+    ->,
+    >=Stealth,
+    dashed
+  },
+  composition/.style={
+    thick,
+    ->,
+    >=diamond
+  }
 }
 
 % ==================== MATH PACKAGES ====================
@@ -316,66 +318,68 @@
 
 % Note boxes
 \newtcolorbox{notebox}[1][Note]{
-    colback=blue!5!white,
-    colframe=blue!75!black,
-    fonttitle=\bfseries,
-    title={#1},
-    breakable,
-    enhanced,
-    arc=3pt,
-    before skip=12pt,
-    after skip=12pt
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  arc=3pt,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % Convenience macro for inline use
-\newcommand{\note}[1]{\begin{notebox}#1\end{notebox}}
+\newcommand{\note}[1]{
+  \begin{notebox}#1
+\end{notebox}}
 
 % Warning boxes
 \newtcolorbox{warning}[1][Warning]{
-    colback=red!5!white,
-    colframe=red!75!black,
-    fonttitle=\bfseries,
-    title={#1},
-    breakable,
-    enhanced,
-    arc=3pt,
-    before skip=12pt,
-    after skip=12pt
+  colback=red!5!white,
+  colframe=red!75!black,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  arc=3pt,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % Best practice boxes
 \newtcolorbox{bestpractice}[1][Best Practice]{
-    colback=green!5!white,
-    colframe=green!75!black,
-    fonttitle=\bfseries,
-    title={#1},
-    breakable,
-    enhanced,
-    arc=3pt,
-    before skip=12pt,
-    after skip=12pt
+  colback=green!5!white,
+  colframe=green!75!black,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  arc=3pt,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % Example boxes
 \newtcolorbox{example}[1][Example]{
-    colback=gray!5!white,
-    colframe=gray!50!black,
-    fonttitle=\bfseries,
-    title={#1},
-    breakable,
-    enhanced,
-    boxrule=1pt,
-    arc=3pt,
-    before skip=12pt,
-    after skip=12pt
+  colback=gray!5!white,
+  colframe=gray!50!black,
+  fonttitle=\bfseries,
+  title={#1},
+  breakable,
+  enhanced,
+  boxrule=1pt,
+  arc=3pt,
+  before skip=12pt,
+  after skip=12pt
 }
 
 % ==================== BIBLIOGRAPHY ====================
 \usepackage[
-    style=numeric,
-    sorting=nyt,
-    backend=biber,
-    maxbibnames=99
+  style=numeric,
+  sorting=nyt,
+  backend=biber,
+  maxbibnames=99
 ]{biblatex}
 \addbibresource{references.bib}
 
@@ -385,22 +389,22 @@
 
 % ==================== CROSS-REFERENCING ====================
 \usepackage{varioref} % Enhanced cross-referencing with page numbers
-\usepackage{cleveref} % Intelligent cross-referencing
 
 % ==================== HYPERREF (LOAD LAST) ====================
 \usepackage{hyperref}
+\usepackage{cleveref} % Intelligent cross-referencing
 \hypersetup{
-    colorlinks=true,
-    linkcolor=blue!60!black,
-    citecolor=green!60!black,
-    urlcolor=red!60!black,
-    bookmarksopen=true,
-    bookmarksnumbered=true,
-    pdfstartview=FitH,
-    pdftitle={Object-Oriented Programming with Java},
-    pdfauthor={Author Name},
-    pdfsubject={Java Programming},
-    pdfkeywords={Java, Programming, OOP}
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!60!black,
+  urlcolor=red!60!black,
+  bookmarksopen=true,
+  bookmarksnumbered=true,
+  pdfstartview=FitH,
+  pdftitle={Object-Oriented Programming with Java},
+  pdfauthor={Author Name},
+  pdfsubject={Java Programming},
+  pdfkeywords={Java, Programming, OOP}
 }
 
 % ==================== COUNTERS ====================

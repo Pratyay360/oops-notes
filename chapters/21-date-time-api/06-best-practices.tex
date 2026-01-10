@@ -1,0 +1,10 @@
+\section{Best Practices}
+
+\begin{bestpractice}
+\begin{itemize}
+    \item Avoid \code{java.util.Date} and \code{java.util.Calendar}.
+    \item Use \code{LocalDate} / \code{LocalDateTime} unless you specifically need time zone awareness.
+    \item Use \code{ZonedDateTime} for storing events that happen at a specific moment in the universe (like a meeting across time zones).
+    \item Always use \code{DateTimeFormatter} instead of \code{SimpleDateFormat}.
+\end{itemize}
+\end{bestpractice}

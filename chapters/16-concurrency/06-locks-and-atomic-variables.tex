@@ -1,0 +1,25 @@
+\section{Locks and Atomic Variables}
+
+\subsection{Lock Objects}
+
+The \code{java.util.concurrent.locks} package provides more sophisticated locking mechanisms than synchronized methods. The most basic is \code{ReentrantLock}.
+
+\begin{javacode}{Using ReentrantLock}
+Lock lock = new ReentrantLock();
+...
+lock.lock();
+try {
+    // access the resource protected by this lock
+} finally {
+    lock.unlock();
+}
+\end{javacode}
+
+\subsection{Atomic Variables}
+
+The \code{java.util.concurrent.atomic} package defines classes that support atomic operations on single variables.
+
+\begin{javacode}{AtomicInteger Example}
+AtomicInteger atomicCounter = new AtomicInteger(0);
+atomicCounter.incrementAndGet();
+\end{javacode}

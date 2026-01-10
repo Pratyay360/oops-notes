@@ -1,0 +1,39 @@
+\section{Creating Threads}
+
+In Java, there are two main ways to create a thread:
+
+\subsection{1. Implementing the Runnable Interface}
+
+The \code{Runnable} interface defines a single method, \code{run()}, which contains the code that will be executed in the thread.
+
+\begin{javacode}{Implementing Runnable}
+public class MyRunnable implements Runnable {
+    public void run() {
+        System.out.println("Hello from a thread!");
+    }
+
+    public static void main(String args[]) {
+        (new Thread(new MyRunnable())).start();
+    }
+}
+\end{javacode}
+
+\subsection{2. Extending the Thread Class}
+
+The \code{Thread} class itself implements \code{Runnable}, though its \code{run()} method does nothing. An application can subclass \code{Thread}, providing its own implementation of \code{run()}.
+
+\begin{javacode}{Extending Thread}
+public class MyThread extends Thread {
+    public void run() {
+        System.out.println("Hello from a thread!");
+    }
+
+    public static void main(String args[]) {
+        (new MyThread()).start();
+    }
+}
+\end{javacode}
+
+\begin{notebox}
+The \code{Runnable} approach is generally preferred because it allows your class to extend another class (since Java doesn't support multiple inheritance).
+\end{notebox}

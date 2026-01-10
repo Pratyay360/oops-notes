@@ -1,0 +1,16 @@
+\section{Transient and Static Fields}
+
+Not all fields of a class are serialized.
+
+\begin{itemize}
+    \item \term{Static fields} belong to the class, not the object, so they are not serialized.
+    \item \term{Transient fields} are explicitly marked with the \code{transient} keyword and are skipped during serialization. This is useful for sensitive information like passwords or for fields that can be easily recalculated.
+\end{itemize}
+
+\begin{javacode}{Using transient}
+public class User implements Serializable {
+    private String username;
+    private transient String password; // Will not be serialized
+}
+\end{javacode}
+

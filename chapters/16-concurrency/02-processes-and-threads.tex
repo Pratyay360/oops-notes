@@ -1,0 +1,11 @@
+\section{Processes and Threads}
+
+In concurrent programming, there are two basic units of execution: processes and threads.
+
+\begin{itemize}
+    \item \term{Processes}: A process is a self-contained execution environment. It has its own memory space and resources.
+    \item \term{Threads}: A thread is a "lightweight process." Both processes and threads provide an execution environment, but creating a new thread requires fewer resources than creating a new process. Threads exist within a process and share the process's resources, including memory and open files.
+\end{itemize}
+
+Java applications are generally executed as a single process, and they use threads to achieve concurrency.
+

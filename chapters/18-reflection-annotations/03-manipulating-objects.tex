@@ -1,0 +1,14 @@
+\section{Manipulating Objects}
+
+Reflection also allows you to create new instances, get/set field values, and invoke methods at runtime.
+
+\begin{javacode}{Invoking a Method via Reflection}
+Class<?> c = Class.forName("com.example.MyClass");
+Object obj = c.getDeclaredConstructor().newInstance();
+Method m = c.getDeclaredMethod("myMethod", String.class);
+m.invoke(obj, "Hello reflection!");
+\end{javacode}
+
+\begin{warning}
+Reflection can access private members if \code{setAccessible(true)} is called on the \code{Field} or \code{Method} object, which can break encapsulation.
+\end{warning}

@@ -1,0 +1,27 @@
+\section{Synchronization}
+
+Threads communicate primarily by sharing access to fields and the objects reference fields refer to. This form of communication is extremely efficient, but makes two kinds of errors possible: \concept{thread interference} and \concept{memory consistency errors}. The tool needed to prevent these errors is \term{synchronization}.
+
+\subsection{Synchronized Methods}
+
+The Java language provides the \code{synchronized} keyword to control access to an object's methods.
+
+\begin{javacode}{Synchronized Method}
+public class Counter {
+    private int c = 0;
+
+    public synchronized void increment() {
+        c++;
+    }
+
+    public synchronized void decrement() {
+        c--;
+    }
+
+    public synchronized int value() {
+        return c;
+    }
+}
+\end{javacode}
+
+When a thread invokes a synchronized method, it automatically acquires the \term{intrinsic lock} (or monitor lock) for that method's object and releases it when the method returns.

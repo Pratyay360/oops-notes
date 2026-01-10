@@ -1,0 +1,13 @@
+\section{Zoned Date and Time}
+
+When you need to handle time zones, use \code{ZonedDateTime}. It adds a time zone to the local date-time.
+
+\begin{javacode}{Using Time Zones}
+// Current time in a specific zone
+ZonedDateTime tokyoTime = ZonedDateTime.now(ZoneId.of("Asia/Tokyo"));
+
+// Converting between zones
+ZonedDateTime nyTime = tokyoTime.withZoneSameInstant(ZoneId.of("America/New_York"));
+\end{javacode}
+
+This API handles daylight saving time (DST) transitions automatically.

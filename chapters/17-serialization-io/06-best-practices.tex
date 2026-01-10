@@ -1,0 +1,11 @@
+\section{Best Practices for I/O and Serialization}
+
+\begin{bestpractice}
+\begin{itemize}
+    \item Always use try-with-resources to ensure streams are closed properly.
+    \item Prefer NIO (\code{java.nio.file}) for file operations in modern Java.
+    \item Always define a \code{serialVersionUID} in serializable classes to ensure compatibility during deserialization.
+    \item Be careful with serialization for long-term storage, as class changes can break deserialization.
+    \item Don't serialize sensitive data; mark it as \code{transient}.
+\end{itemize}
+\end{bestpractice}

@@ -1,0 +1,25 @@
+\section{Test Lifecycle}
+
+JUnit provides several annotations to manage the lifecycle of tests:
+
+\begin{itemize}
+    \item \code{@BeforeEach}: Executed before each test method in the class.
+    \item \code{@AfterEach}: Executed after each test method.
+    \item \code{@BeforeAll}: Executed once before all test methods in the class (must be static).
+    \item \code{@AfterAll}: Executed once after all test methods.
+\end{itemize}
+
+\begin{javacode}{Lifecycle Example}
+public class MyTest {
+    @BeforeEach
+    void setup() {
+        // Initialize resources
+    }
+
+    @Test
+    void test1() { ... }
+
+    @Test
+    void test2() { ... }
+}
+\end{javacode}

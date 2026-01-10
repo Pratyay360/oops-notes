@@ -1,0 +1,11 @@
+\section{Best Practices for Concurrency}
+
+\begin{bestpractice}
+\begin{itemize}
+    \item Prefer higher-level concurrency utilities (like \code{Executors}, \code{ConcurrentHashMap}, \code{AtomicVariables}) over low-level \code{Thread} and \code{synchronized} blocks.
+    \item Keep synchronized sections as small as possible.
+    \item Use \code{final} and \code{immutable} objects whenever possible to avoid state management issues.
+    \item Always use a \code{try-finally} block with \code{Lock} objects to ensure they are always unlocked.
+    \item Avoid \code{Thread.stop()}, \code{Thread.suspend()}, and \code{Thread.resume()} as they are inherently unsafe and deprecated.
+\end{itemize}
+\end{bestpractice}

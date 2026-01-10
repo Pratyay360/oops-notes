@@ -1,0 +1,36 @@
+\section{Declaring Enums}
+
+You use the \code{enum} keyword to create an enum type. For example, you would specify a days-of-the-week enum type as:
+
+\begin{javacode}{Basic Enum Declaration}
+public enum Day {
+    SUNDAY, MONDAY, TUESDAY, WEDNESDAY,
+    THURSDAY, FRIDAY, SATURDAY
+}
+\end{javacode}
+
+You can use this enum as follows:
+
+\begin{javacode}{Using an Enum}
+Day today = Day.MONDAY;
+
+if (today == Day.MONDAY) {
+    System.out.println("Mondays are tough.");
+}
+\end{javacode}
+
+Enums can also be used in \code{switch} statements:
+
+\begin{javacode}{Enums in Switch}
+switch (today) {
+    case MONDAY:
+        System.out.println("Start of the week.");
+        break;
+    case FRIDAY:
+        System.out.println("Weekend is near!");
+        break;
+    default:
+        System.out.println("Midweek.");
+        break;
+}
+\end{javacode}

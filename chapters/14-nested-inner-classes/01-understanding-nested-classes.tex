@@ -1,0 +1,38 @@
+\section{Understanding Nested Classes}
+
+The Java programming language allows you to define a class within another class. Such a class is called a \term{nested class} and is illustrated here:
+
+\begin{javacode}{Nested Class Syntax}
+class OuterClass {
+    ...
+    class NestedClass {
+        ...
+    }
+}
+\end{javacode}
+
+\concept{Terminology:} Nested classes are divided into two categories: static and non-static. Nested classes that are declared \code{static} are called \term{static nested classes}. Non-static nested classes are called \term{inner classes}.
+
+\begin{javacode}{Static vs Non-static Nested Classes}
+class OuterClass {
+    ...
+    static class StaticNestedClass {
+        ...
+    }
+    class InnerClass {
+        ...
+    }
+}
+\end{javacode}
+
+A nested class is a member of its enclosing class. Inner classes have access to other members of the enclosing class, even if they are declared private. Static nested classes do not have access to other members of the enclosing class. As a member of the \code{OuterClass}, a nested class can be declared \code{private}, \code{public}, \code{protected}, or \code{package private}. (Recall that outer classes can only be declared \code{public} or \code{package private}.)
+
+\subsection{Why Use Nested Classes?}
+
+Compelling reasons for using nested classes include the following:
+
+\begin{itemize}
+    \item \textbf{It is a way of logically grouping classes that are only used in one place:} If a class is useful to only one other class, then it is logical to embed it in that class and keep the two together. Nesting such "helper classes" makes their package more streamlined.
+    \item \textbf{It increases encapsulation:} Consider two top-level classes, A and B, where B needs access to members of A that would otherwise be declared \code{private}. By hiding class B within class A, A's members can be declared private and B can access them. In addition, B itself can be hidden from the outside world.
+    \item \textbf{It can lead to more readable and maintainable code:} Nesting small classes within top-level classes places the code closer to where it is used.
+\end{itemize}

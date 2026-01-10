@@ -1,0 +1,17 @@
+\section{Anonymous Inner Classes}
+
+\term{Anonymous classes} enable you to make your code more concise. They enable you to declare and instantiate a class at the same time. They are like local classes except that they do not have a name. Use them if you need to use a local class only once.
+
+\begin{javacode}{Anonymous Class Example}
+HelloWorld englishGreeting = new HelloWorld() {
+    String name = "world";
+    public void greet() {
+        greetSomeone("world");
+    }
+    public void greetSomeone(String someone) {
+        name = someone;
+        System.out.println("Hello " + name);
+    }
+};
+\end{javacode}
+

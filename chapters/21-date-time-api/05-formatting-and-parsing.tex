@@ -1,0 +1,14 @@
+\section{Formatting and Parsing}
+
+The \code{DateTimeFormatter} class is used for formatting (object to string) and parsing (string to object). It is thread-safe.
+
+\begin{javacode}{Formatting and Parsing}
+LocalDateTime dt = LocalDateTime.now();
+DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+
+// Formatting
+String s = dt.format(fmt);
+
+// Parsing
+LocalDateTime parsed = LocalDateTime.parse("25-12-2023 10:00", fmt);
+\end{javacode}

@@ -1,0 +1,11 @@
+\section{Executors and Thread Pools}
+
+Creating a new thread for every task can be expensive. \term{Executors} and \term{thread pools} allow you to decouple task submission from task execution.
+
+\begin{javacode}{Using ExecutorService}
+ExecutorService executor = Executors.newFixedThreadPool(10);
+executor.execute(new MyRunnable());
+executor.shutdown();
+\end{javacode}
+
+A thread pool contains a set of worker threads that are reused to execute multiple tasks.

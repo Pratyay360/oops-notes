@@ -1,0 +1,24 @@
+\section{Inspecting Classes}
+
+The \code{java.lang.Class} class is the entry point for reflection. You can obtain a \code{Class} object in several ways:
+
+\begin{javacode}{Obtaining Class Objects}
+// Using the .class syntax
+Class<String> c1 = String.class;
+
+// Using the getClass() method
+String s = "Hello";
+Class<? extends String> c2 = s.getClass();
+
+// Using Class.forName()
+Class<?> c3 = Class.forName("java.lang.String");
+\end{javacode}
+
+Once you have a \code{Class} object, you can inspect its fields, methods, and constructors:
+
+\begin{javacode}{Inspecting Fields}
+Field[] fields = c1.getDeclaredFields();
+for (Field f : fields) {
+    System.out.println("Field: " + f.getName());
+}
+\end{javacode}

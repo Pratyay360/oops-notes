@@ -1,0 +1,23 @@
+\section{Inner Classes}
+
+As with instance methods and variables, an inner class is associated with an instance of its enclosing class and has direct access to that object's methods and fields. Also, because an inner class is associated with an instance, it cannot define any static members itself.
+
+Objects that are instances of an inner class exist within an instance of the outer class. Consider the following classes:
+
+\begin{javacode}{Inner Class Example}
+class OuterClass {
+    ...
+    class InnerClass {
+        ...
+    }
+}
+\end{javacode}
+
+An instance of \code{InnerClass} can exist only within an instance of \code{OuterClass} and has direct access to the methods and fields of its enclosing instance.
+
+To instantiate an inner class, you must first instantiate the outer class. Then, create the inner object within the outer object with this syntax:
+
+\begin{javacode}{Instantiating an Inner Class}
+OuterClass outerObject = new OuterClass();
+OuterClass.InnerClass innerObject = outerObject.new InnerClass();
+\end{javacode}

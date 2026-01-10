@@ -1,0 +1,21 @@
+\section{Local Date and Time}
+
+The core classes in the new API are:
+\begin{itemize}
+    \item \code{LocalDate}: Represents a date without a time or time zone (e.g., 2023-10-05).
+    \item \code{LocalTime}: Represents a time without a date or time zone (e.g., 14:30:00).
+    \item \code{LocalDateTime}: Represents a date and time without a time zone.
+\end{itemize}
+
+\begin{javacode}{Creating Dates and Times}
+// Current date and time
+LocalDate today = LocalDate.now();
+LocalTime now = LocalTime.now();
+
+// Specific date and time
+LocalDate birthday = LocalDate.of(1995, Month.MAY, 20);
+LocalTime noon = LocalTime.of(12, 0);
+
+// Combining date and time
+LocalDateTime dt = LocalDateTime.of(birthday, noon);
+\end{javacode}

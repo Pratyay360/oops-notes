@@ -1,0 +1,16 @@
+\section{Built-in Enum Methods}
+
+All enums implicitly extend \code{java.lang.Enum}. They inherit several useful methods:
+
+\begin{itemize}
+    \item \code{values()}: Returns an array containing all of the values of the enum in the order they are declared.
+    \item \code{valueOf(String)}: Returns the enum constant of the specified enum type with the specified name.
+    \item \code{ordinal()}: Returns the ordinal of this enumeration constant (its position in its enum declaration, where the initial constant is assigned an ordinal of zero).
+    \item \code{name()}: Returns the name of this enum constant, exactly as declared in its enum declaration.
+\end{itemize}
+
+\begin{javacode}{Using values() Method}
+for (Day d : Day.values()) {
+    System.out.println(d);
+}
+\end{javacode}

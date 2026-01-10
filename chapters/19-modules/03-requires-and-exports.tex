@@ -1,0 +1,9 @@
+\section{Requires and Exports}
+
+\subsection{The \code{requires} Keyword}
+
+When module A \code{requires} module B, it means module A depends on module B. Module A can access the public types in the packages exported by module B.
+
+\subsection{The \code{exports} Keyword}
+
+The \code{exports} keyword specifies which packages of the current module are accessible to other modules. If a package is not exported, it is hidden from the outside world, even if its classes are public.

@@ -1,0 +1,17 @@
+\section{module-info.java}
+
+A module is defined by a file named \code{module-info.java} located in the root directory of the module's source code.
+
+\begin{javacode}{Example module-info.java}
+module com.example.myapp {
+    requires com.example.lib;
+    exports com.example.myapp.api;
+}
+\end{javacode}
+
+This file specifies:
+\begin{itemize}
+    \item The module's name.
+    \item Other modules it depends on (\code{requires}).
+    \item Packages it makes available to other modules (\code{exports}).
+\end{itemize}

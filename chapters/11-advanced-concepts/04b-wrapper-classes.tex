@@ -1,0 +1,61 @@
+\section{Wrapper Classes and Autoboxing}
+
+Java is an object-oriented language, but for performance reasons, it includes eight \term{primitive types} (such as \code{int}, \code{double}, \code{boolean}) which are not objects. However, there are situations where we need to treat these primitives as objects, most notably when using \concept{Generics} and \concept{Collections}.
+
+\subsection{Wrapper Classes}
+
+For each primitive type, Java provides a corresponding \term{Wrapper Class} in the \code{java.lang} package.
+
+| Primitive Type | Wrapper Class |
+| :--- | :--- |
+| \code{byte} | \code{Byte} |
+| \code{short} | \code{Short} |
+| \code{int} | \code{Integer} |
+| \code{long} | \code{Long} |
+| \code{float} | \code{Float} |
+| \code{double} | \code{Double} |
+| \code{char} | \code{Character} |
+| \code{boolean} | \code{Boolean} |
+
+These classes "wrap" the primitive value in an object.
+
+\begin{javacode}{Creating Wrapper Objects}
+// Deprecated way (since Java 9)
+// Integer i = new Integer(10);
+
+// Preferred way (Factory method)
+Integer a = Integer.valueOf(10);
+Double b = Double.valueOf(3.14);
+\end{javacode}
+
+\subsection{Autoboxing and Unboxing}
+
+\term{Autoboxing} is the automatic conversion that the Java compiler makes between the primitive types and their corresponding object wrapper classes. \term{Unboxing} is the reverse.
+
+\begin{javacode}{Autoboxing and Unboxing}
+// Autoboxing: int to Integer
+Integer num = 100; 
+
+// Unboxing: Integer to int
+int value = num;
+
+// Usage in Collections
+List<Integer> numbers = new ArrayList<>();
+numbers.add(5); // Autoboxing: adds Integer.valueOf(5)
+\end{javacode}
+
+\subsection{Common Pitfalls}
+
+\begin{warning}
+**NullPointerException**: Since wrapper classes are objects, they can be \code{null}. Unboxing a \code{null} reference throws a \code{NullPointerException}.
+\end{warning}
+
+\begin{javacode}{NPE Risk}
+Integer count = null;
+// Throws NullPointerException
+int val = count; 
+\end{javacode}
+
+\begin{warning}
+**Equality Comparison**: Always use \code{.equals()} to compare wrapper objects. Using \code{==} compares object references, not values (though small integers are cached and might appear to work).
+\end{javacode}

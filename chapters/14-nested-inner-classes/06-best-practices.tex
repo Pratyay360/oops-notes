@@ -1,0 +1,10 @@
+\section{Best Practices for Nested Classes}
+
+\begin{bestpractice}
+\begin{itemize}
+    \item Use static nested classes if the nested class does not need access to the outer class's instance members. This reduces the overhead of an extra reference to the outer instance.
+    \item Prefer inner classes when the nested class is logically part of the outer class's state or behavior and needs access to its fields.
+    \item Use anonymous classes for short, one-off implementations of interfaces (though Lambdas are often preferred in modern Java).
+    \item Keep nested classes small. If a nested class becomes too complex, consider moving it to its own top-level class.
+\end{itemize}
+\end{bestpractice}

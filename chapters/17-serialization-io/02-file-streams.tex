@@ -1,0 +1,21 @@
+\section{File Streams}
+
+To read from or write to files, you use specialized stream classes.
+
+\subsection{Reading and Writing Files}
+
+\begin{javacode}{Copying a File with Byte Streams}
+try (FileInputStream in = new FileInputStream("input.txt");
+     FileOutputStream out = new FileOutputStream("output.txt")) {
+    int c;
+    while ((c = in.read()) != -1) {
+        out.write(c);
+    }
+} catch (IOException e) {
+    e.printStackTrace();
+}
+\end{javacode}
+
+\begin{notebox}
+The \term{try-with-resources} statement ensures that each stream is closed at the end of the statement.
+\end{notebox}

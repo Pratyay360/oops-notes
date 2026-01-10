@@ -1,0 +1,21 @@
+\section{Custom Annotations}
+
+You can define your own annotations using the \code{@interface} keyword.
+
+\begin{javacode}{Defining a Custom Annotation}
+import java.lang.annotation.*;
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface MyAnnotation {
+    String value() default "Default Value";
+    int count() default 1;
+}
+\end{javacode}
+
+\begin{itemize}
+    \item \code{@Retention}: Defines how long the annotation is retained (SOURCE, CLASS, or RUNTIME).
+    \item \code{@Target}: Defines where the annotation can be applied (METHOD, FIELD, TYPE, etc.).
+\end{itemize}
+
+You can then process these annotations at runtime using reflection.

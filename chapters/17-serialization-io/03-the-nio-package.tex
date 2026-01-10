@@ -1,0 +1,10 @@
+\section{The NIO Package}
+
+Java NIO (New I/O) was introduced in Java 7 to provide a more efficient and flexible way of handling I/O. It centers around \code{Path}, \code{Paths}, and \code{Files} classes.
+
+\begin{javacode}{Reading all lines with NIO}
+Path path = Paths.get("data.txt");
+List<String> lines = Files.readAllLines(path);
+\end{javacode}
+
+NIO is often faster and easier to use for common file operations.

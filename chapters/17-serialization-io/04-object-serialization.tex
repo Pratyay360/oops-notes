@@ -1,0 +1,28 @@
+\section{Object Serialization}
+
+\term{Serialization} is the process of converting an object's state into a byte stream. \term{Deserialization} is the reverse process, where the byte stream is used to recreate the actual Java object in memory.
+
+To make a class serializable, it must implement the \code{java.io.Serializable} interface.
+
+\begin{javacode}{Serializable Class}
+public class Person implements Serializable {
+    private String name;
+    private int age;
+}
+\end{javacode}
+
+\subsection{Writing and Reading Objects}
+
+\begin{javacode}{Serializing an Object}
+Person p = new Person("Alice", 30);
+try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("person.ser"))) {
+    out.writeObject(p);
+}
+\end{javacode}
+
+\begin{javacode}{Deserializing an Object}
+try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("person.ser"))) {
+    Person p = (Person) in.readObject();
+}
+\end{javacode}
+

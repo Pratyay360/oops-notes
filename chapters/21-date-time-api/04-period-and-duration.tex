@@ -1,0 +1,18 @@
+\section{Period and Duration}
+
+\begin{itemize}
+    \item \code{Period}: Represents a quantity of time in terms of years, months, and days.
+    \item \code{Duration}: Represents a quantity of time in terms of seconds and nanoseconds.
+\end{itemize}
+
+\begin{javacode}{Calculating Differences}
+LocalDate start = LocalDate.of(2020, 1, 1);
+LocalDate end = LocalDate.now();
+Period period = Period.between(start, end);
+System.out.println("Months: " + period.getMonths());
+
+LocalTime t1 = LocalTime.of(10, 0);
+LocalTime t2 = LocalTime.of(12, 30);
+Duration duration = Duration.between(t1, t2);
+System.out.println("Minutes: " + duration.toMinutes());
+\end{javacode}

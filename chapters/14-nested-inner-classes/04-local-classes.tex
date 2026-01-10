@@ -1,0 +1,16 @@
+\section{Local Classes}
+
+\term{Local classes} are classes that are defined in a \concept{block}, which is a group of zero or more statements between balanced braces. You typically find local classes defined in the body of a method.
+
+\begin{javacode}{Local Class Example}
+public void validatePhoneNumber(String number) {
+    class PhoneNumber {
+        String formattedNumber = null;
+        PhoneNumber(String number) {
+            this.formattedNumber = number;
+        }
+    }
+    PhoneNumber myNumber = new PhoneNumber(number);
+}
+\end{javacode}
+

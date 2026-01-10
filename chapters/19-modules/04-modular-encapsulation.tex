@@ -1,0 +1,15 @@
+\section{Modular Encapsulation}
+
+One of the biggest advantages of modules is that \code{public} no longer means "accessible to everyone." A public class is only accessible if:
+\begin{enumerate}
+    \item Its package is exported by its module.
+    \item The module that wants to use it explicitly requires the module containing the package.
+\end{enumerate}
+
+This provides a fourth level of encapsulation above the package level.
+| Level | Scope |
+| --- | --- |
+| \code{private} | Inside the class |
+| \code{package-private} | Inside the package |
+| \code{public} (non-exported) | Inside the module |
+| \code{public} (exported) | Accessible to other modules |

@@ -29,8 +29,13 @@ jobs:
           fi
 
           for id in $runs; do
+            if [ "$id" = "$GITHUB_RUN_ID" ]; then
+              echo "Skipping current workflow run ID $id"
+              continue
+            fi
+
             echo "Deleting workflow run ID $id"
-            gh api -X DELETE /repos/$owner/$repo/actions/runs/$id
+            gh api -X DELETE /repos/$owner/$repo/actions/runs/$id || echo "Skipping run ID $id due to insufficient permissions"
           done
 
           echo "All workflow runs deleted."

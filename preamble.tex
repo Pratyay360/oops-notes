@@ -153,9 +153,11 @@
   listing engine=listings,
   breakable,
   enhanced,
-  verbatim options={
-    fontsize=\footnotesize,
-    % allow extra formatting commands via #1
+  listing options={
+    basicstyle=\ttfamily\footnotesize,
+    columns=fullflexible,
+    keepspaces=true,
+    % allow extra listings options via #1
     #1
   },
   colback=blue!3!white,

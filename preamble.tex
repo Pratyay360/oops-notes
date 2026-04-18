@@ -156,9 +156,7 @@
   listing options={
     basicstyle=\ttfamily\footnotesize,
     columns=fullflexible,
-    keepspaces=true,
-    % allow extra listings options via #1
-    #1
+    keepspaces=true
   },
   colback=blue!3!white,
   colframe=blue!40!black,
@@ -167,7 +165,8 @@
   title={#2},
   fonttitle=\bfseries,
   before skip=10pt,
-  after skip=10pt
+  after skip=10pt,
+  #1
 }
 
 % Alternative code environment with different styling for emphasis

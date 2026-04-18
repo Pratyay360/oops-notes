@@ -146,16 +146,17 @@
   after skip=12pt
 }
 
-% Lightweight verbatim environment for extremely long code (10,000+ lines)
-% Uses verbatim engine to avoid memory issues and to prevent LaTeX from interpreting characters like % or { }.
+% Lightweight listings-based environment for extremely long code (10,000+ lines)
+% Uses listings engine for CI TeX Live compatibility while still supporting long code blocks.
 \newtcblisting{javaverbatim}[2][]{
   listing only,
-  listing engine=verbatim,
+  listing engine=listings,
   breakable,
   enhanced,
-  verbatim options={
-    fontsize=\footnotesize,
-    % allow extra formatting commands via #1
+  listing options={
+    basicstyle=\ttfamily\footnotesize,
+    columns=fullflexible,
+    keepspaces=true,
     #1
   },
   colback=blue!3!white,

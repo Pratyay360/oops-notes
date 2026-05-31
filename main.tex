@@ -1,18 +1,15 @@
 % !TEX program = xelatex
 \documentclass[12pt,a4paper]{book}
 
-% Memory optimization
 \maxdeadcycles=200
 \extrafloats{200}
 
-% Additional memory optimizations for large documents
-\usepackage{etex}
-% \reserveinserts{28}
 
-% Include the preamble with all packages and custom commands
+\usepackage{etex}
+
+
 \input{preamble}
 
-% Document information
 \title{Object-Oriented Programming with Java}
 \author{Author Name}
 \date{\today}
@@ -50,13 +47,9 @@
 \input{chapters/12-best-practices.tex}
 \input{chapters/13-conclusion.tex}
 
-% Back matter
 \backmatter
 
-% Bibliography
 \printbibliography[title={References}]
-
-% Index (if used)
 \printindex
 
 \end{document}

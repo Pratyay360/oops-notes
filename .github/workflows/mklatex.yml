@@ -5,14 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Git repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@main
       - name: Compile LaTeX document
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: main.tex
+          root_file: main.tex  
           latexmk_use_xelatex: true
-      - name: Upload PDF file
-        uses: actions/upload-artifact@v6
+      - name: upload to release
+        uses: softprops/action-gh-release@master
         with:
-          name: PDF
-          path: main.pdf
+          files: *.pdf
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+

@@ -21,7 +21,7 @@ jobs:
       - name: upload to release
         uses: softprops/action-gh-release@master
         with:
-          files: *.pdf
+          files: main.pdf
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

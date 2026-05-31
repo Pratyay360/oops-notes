@@ -22,7 +22,7 @@ jobs:
         uses: softprops/action-gh-release@master
         with:
           files: main.pdf
-          tag: ${{ github.run_number }}
+          tag_name: ${{ github.run_number }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

@@ -1,11 +1,10 @@
-% ==================== BASIC PACKAGES ====================
+
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{geometry}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 
-% ==================== PAGE LAYOUT ====================
 \geometry{
   a4paper,
   left=2.5cm,
@@ -15,7 +14,7 @@
   headheight=15pt
 }
 
-% ==================== HEADER AND FOOTER ====================
+
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE,RO]{\thepage}
@@ -24,7 +23,6 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% ==================== CHAPTER AND SECTION FORMATTING ====================
 \titleformat{\chapter}[display]
 {\normalfont\huge\bfseries\color{blue!70!black}}
 {\chaptertitlename\ \thechapter}{20pt}{\Huge}
@@ -44,16 +42,13 @@
 {\normalfont\normalsize\bfseries\color{blue!40!black}}
 {\thesubsubsection}{1em}{}
 
-% ==================== CODE LISTING PACKAGES ====================
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{capt-of}
 
-% ==================== TIKZ AND TCOLORBOX ====================
 \usepackage[most]{tcolorbox}
 \tcbuselibrary{listings,breakable,skins}
 
-% ==================== JAVA CODE STYLE ====================
 \definecolor{javapurple}{rgb}{0.5,0,0.35}
 \definecolor{javagreen}{rgb}{0.25,0.5,0.35}
 \definecolor{javablue}{rgb}{0.25,0.35,0.75}
@@ -93,10 +88,6 @@
   showstringspaces=false
 }
 
-% ==================== JAVA CODE ENVIRONMENTS ====================
-
-% Primary environment: javacode with title (breakable, for most use cases)
-% Robustified: disable TeX-style comments within listings to prevent '%' from starting LaTeX comments.
 \newtcblisting{javacode}[2][]{
   listing only,
   listing only,

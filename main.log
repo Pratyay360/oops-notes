@@ -1,0 +1,2366 @@
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.24)  25 MAY 2026 14:20
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-06>
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2025/texmf-dist/tex/latex/base/bk12.clo
+File: bk12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count271
+\c@chapter=\count272
+\c@section=\count273
+\c@subsection=\count274
+\c@subsubsection=\count275
+\c@paragraph=\count276
+\c@subparagraph=\count277
+\c@figure=\count278
+\c@table=\count279
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/etex-pkg/etex.sty
+Package: etex 2016/08/01 v2.7 eTeX basic definition package (PEB,DPC)
+
+
+Package etex Warning: Extended allocation already in use.
+(etex)                etex.sty code will not be used.
+(etex)                To force etex package to load, add
+(etex)                \RequirePackage{etex}
+(etex)                at the start of the document.
+
+) (./preamble.tex (/usr/local/texlive/2025/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 116.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count280
+\Gm@cntv=\count281
+\c@Gm@tempcnt=\count282
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks18
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+\f@nch@headwidth=\skip51
+\f@nch@offset@elh=\skip52
+\f@nch@offset@erh=\skip53
+\f@nch@offset@olh=\skip54
+\f@nch@offset@orh=\skip55
+\f@nch@offset@elf=\skip56
+\f@nch@offset@erf=\skip57
+\f@nch@offset@olf=\skip58
+\f@nch@offset@orf=\skip59
+\f@nch@height=\skip60
+\f@nch@footalignment=\skip61
+\f@nch@widthL=\skip62
+\f@nch@widthC=\skip63
+\f@nch@widthR=\skip64
+\@temptokenb=\toks19
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip65
+\aftertitleunit=\skip66
+\ttl@plus=\dimen157
+\ttl@minus=\dimen158
+\ttl@toksa=\toks20
+\titlewidth=\dimen159
+\titlewidthlast=\dimen160
+\titlewidthfirst=\dimen161
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count283
+\lst@gtempboxa=\box54
+\lst@token=\toks21
+\lst@length=\count284
+\lst@currlwidth=\dimen162
+\lst@column=\count285
+\lst@pos=\count286
+\lst@lostspace=\dimen163
+\lst@width=\dimen164
+\lst@newlines=\count287
+\lst@lineno=\count288
+\lst@maxwidth=\dimen165
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count289
+\lst@skipnumbers=\count290
+\lst@framebox=\box55
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: xetex.def on input line 274.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-def/xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/capt-of/capt-of.sty
+Package: capt-of 2009/12/29 v0.2 standard captions outside of floats
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2025/09/09 version 6.8.0 text color boxes
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks22
+\pgfutil@tempdima=\dimen166
+\pgfutil@tempdimb=\dimen167
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box56
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
+)
+\Gin@req@height=\dimen168
+\Gin@req@width=\dimen169
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks23
+\pgfkeys@temptoks=\toks24
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks25
+))
+\pgf@x=\dimen170
+\pgf@y=\dimen171
+\pgf@xa=\dimen172
+\pgf@ya=\dimen173
+\pgf@xb=\dimen174
+\pgf@yb=\dimen175
+\pgf@xc=\dimen176
+\pgf@yc=\dimen177
+\pgf@xd=\dimen178
+\pgf@yd=\dimen179
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count291
+\c@pgf@countb=\count292
+\c@pgf@countc=\count293
+\c@pgf@countd=\count294
+\t@pgf@toka=\toks26
+\t@pgf@tokb=\toks27
+\t@pgf@tokc=\toks28
+\pgf@sys@id@count=\count295
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-xetex.def
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-xetex.def
+File: pgfsys-xetex.def 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)
+\pgfsys@objnum=\count296
+))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count297
+\pgfsyssoftpath@bigbuffer@items=\count298
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen180
+\pgfmath@count=\count299
+\pgfmath@box=\box57
+\pgfmath@toks=\toks29
+\pgfmath@stack@operand=\toks30
+\pgfmath@stack@operation=\toks31
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count300
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen181
+\pgf@picmaxx=\dimen182
+\pgf@picminy=\dimen183
+\pgf@picmaxy=\dimen184
+\pgf@pathminx=\dimen185
+\pgf@pathmaxx=\dimen186
+\pgf@pathminy=\dimen187
+\pgf@pathmaxy=\dimen188
+\pgf@xx=\dimen189
+\pgf@xy=\dimen190
+\pgf@yx=\dimen191
+\pgf@yy=\dimen192
+\pgf@zx=\dimen193
+\pgf@zy=\dimen194
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen195
+\pgf@path@lasty=\dimen196
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen197
+\pgf@shorten@start@additional=\dimen198
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box58
+\pgf@hbox=\box59
+\pgf@layerbox@main=\box60
+\pgf@picture@serial@count=\count301
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen199
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen256
+\pgf@pt@y=\dimen257
+\pgf@pt@temp=\dimen258
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen259
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen260
+\pgf@sys@shading@range@num=\count302
+\pgf@shadingcount=\count303
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box61
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box62
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen261
+\pgf@nodesepend=\dimen262
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen263
+\pgffor@skip=\dimen264
+\pgffor@stack=\toks32
+\pgffor@toks=\toks33
+))
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count304
+\pgfplotmarksize=\dimen265
+)
+\tikz@lastx=\dimen266
+\tikz@lasty=\dimen267
+\tikz@lastxsaved=\dimen268
+\tikz@lastysaved=\dimen269
+\tikz@lastmovetox=\dimen270
+\tikz@lastmovetoy=\dimen271
+\tikzleveldistance=\dimen272
+\tikzsiblingdistance=\dimen273
+\tikz@figbox=\box63
+\tikz@figbox@bg=\box64
+\tikz@tempbox=\box65
+\tikz@tempbox@bg=\box66
+\tikztreelevel=\count305
+\tikznumberofchildren=\count306
+\tikznumberofcurrentchild=\count307
+\tikz@fig@count=\count308
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count309
+\pgfmatrixcurrentcolumn=\count310
+\pgf@matrix@numberofcolumns=\count311
+)
+\tikz@expandcount=\count312
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks34
+\verbatim@line=\toks35
+\verbatim@in@stream=\read3
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+)
+\@envbody=\toks36
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count313
+)
+\tcb@titlebox=\box67
+\tcb@upperbox=\box68
+\tcb@lowerbox=\box69
+\tcb@phantombox=\box70
+\c@tcbbreakpart=\count314
+\c@tcblayer=\count315
+\c@tcolorbox@number=\count316
+\l__tcobox_tmpa_box=\box71
+\l__tcobox_tmpa_dim=\dimen274
+\tcb@temp=\box72
+\tcb@temp=\box73
+\tcb@temp=\box74
+\tcb@temp=\box75
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.8.0'
+\c@tcbrastercolumn=\count317
+\c@tcbrasterrow=\count318
+\c@tcbrasternum=\count319
+\c@tcbraster=\count320
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box76
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.8.0'
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdfcol Info: Interface disabled because of missing PDF mode of pdfTeX.
+)
+Package pdfcol Info: pdfTeX's color stacks are not available.
+\tcb@testbox=\box77
+\tcb@totalupperbox=\box78
+\tcb@totallowerbox=\box79
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.8.0'
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip67
+
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks37
+\ex@=\dimen275
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen276
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count321
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count322
+\leftroot@=\count323
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count324
+\DOTSCASE@=\count325
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box80
+\strutbox@=\box81
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen277
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count326
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count327
+\dotsspace@=\muskip17
+\c@parentequation=\count328
+\dspbrk@lvl=\count329
+\tag@help=\toks38
+\row@=\count330
+\column@=\count331
+\maxfields@=\count332
+\andhelp@=\toks39
+\eqnshift@=\dimen278
+\alignsep@=\dimen279
+\tagshift@=\dimen280
+\tagwidth@=\dimen281
+\totwidth@=\dimen282
+\lineht@=\dimen283
+\@envbody=\toks40
+\multlinegap=\skip68
+\multlinetaggap=\skip69
+\mathdisplay@stack=\toks41
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.8.0'
+\tcbfitdim=\dimen284
+\tcb@lowerfitdim=\dimen285
+\tcb@upperfitdim=\dimen286
+\tcb@cur@hbadness=\count333
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.8.0'
+)
+\c@tcblisting=\count334
+))
+Package tcolorbox Info: Library `listingsutf8' is compatible with pdftex only. Library `listings` is loaded instead. on input line 29.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.8.0'
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.8.0'
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.8.0'
+(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code.tex
+File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.8.0'
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen287
+\pgfarrowlength=\dimen288
+\pgfarrowwidth=\dimen289
+\pgfarrowlinewidth=\dimen290
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box82
+\pgf@layerboxsaved@background=\box83
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/local/texlive/2025/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count335
+\calc@Bcount=\count336
+\calc@Adimen=\dimen291
+\calc@Bdimen=\dimen292
+\calc@Askip=\skip70
+\calc@Bskip=\skip71
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count337
+\calc@Cskip=\skip72
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count338
+\l_MT_multwidth_dim=\dimen293
+\origjot=\skip73
+\l_MT_shortvdotswithinadjustabove_dim=\dimen294
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen295
+\l_MT_above_intertext_sep=\dimen296
+\l_MT_below_intertext_sep=\dimen297
+\l_MT_above_shortintertext_sep=\dimen298
+\l_MT_below_shortintertext_sep=\dimen299
+\xmathstrut@box=\box84
+\xmathstrut@dim=\dimen300
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen301
+\lightrulewidth=\dimen302
+\cmidrulewidth=\dimen303
+\belowrulesep=\dimen304
+\belowbottomsep=\dimen305
+\aboverulesep=\dimen306
+\abovetopsep=\dimen307
+\cmidrulesep=\dimen308
+\cmidrulekern=\dimen309
+\defaultaddspace=\dimen310
+\@cmidla=\count339
+\@cmidlb=\count340
+\@aboverulesep=\dimen311
+\@belowrulesep=\dimen312
+\@thisruleclass=\count341
+\@lastruleclass=\count342
+\@thisrulewidth=\dimen313
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen314
+\ar@mcellbox=\box85
+\extrarowheight=\dimen315
+\NC@list=\toks42
+\extratabsurround=\skip74
+\backup@length=\skip75
+\ar@cellbox=\box86
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip76
+\multirow@cntb=\count343
+\multirow@dima=\skip77
+\bigstrutjot=\dimen316
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip78
+\LTright=\skip79
+\LTpre=\skip80
+\LTpost=\skip81
+\LTchunksize=\count344
+\LTcapwidth=\dimen317
+\LT@head=\box87
+\LT@firsthead=\box88
+\LT@foot=\box89
+\LT@lastfoot=\box90
+\LT@gbox=\box91
+\LT@cols=\count345
+\LT@rows=\count346
+\c@LT@tables=\count347
+\c@LT@chunks=\count348
+\LT@p@ftn=\toks43
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen318
+\captionmargin=\dimen319
+\caption@leftmargin=\dimen320
+\caption@rightmargin=\dimen321
+\caption@width=\dimen322
+\caption@indent=\dimen323
+\caption@parindent=\dimen324
+\caption@hangindent=\dimen325
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count349
+\c@continuedfloat=\count350
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
+\MT@toks=\toks44
+\MT@tempbox=\box92
+\MT@count=\count351
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
+LaTeX Info: Redefining \leftprotrusion on input line 1088.
+\MT@prot@toks=\toks45
+LaTeX Info: Redefining \rightprotrusion on input line 1107.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen326
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count352
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype-xetex.def
+File: microtype-xetex.def 2025/07/09 v3.2b Definitions specific to xetex (RS)
+LaTeX Info: Redefining \lsstyle on input line 443.
+LaTeX Info: Redefining \lslig on input line 451.
+\MT@outer@space=\skip82
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2025/07/09 v3.2b microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/parskip/parskip.sty
+Package: parskip 2021-03-14 v2.0h non-zero parskip adjustments
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))) (/usr/local/texlive/2025/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip83
+\enit@outerparindent=\dimen327
+\enit@toks=\toks46
+\enit@inbox=\box93
+\enit@count@id=\count353
+\enitdp@description=\count354
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count355
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+\c@tabx@nest=\count356
+\c@listtotal=\count357
+\c@listcount=\count358
+\c@liststart=\count359
+\c@liststop=\count360
+\c@citecount=\count361
+\c@citetotal=\count362
+\c@multicitecount=\count363
+\c@multicitetotal=\count364
+\c@instcount=\count365
+\c@maxnames=\count366
+\c@minnames=\count367
+\c@maxitems=\count368
+\c@minitems=\count369
+\c@citecounter=\count370
+\c@maxcitecounter=\count371
+\c@savedcitecounter=\count372
+\c@uniquelist=\count373
+\c@uniquename=\count374
+\c@refsection=\count375
+\c@refsegment=\count376
+\c@maxextratitle=\count377
+\c@maxextratitleyear=\count378
+\c@maxextraname=\count379
+\c@maxextradate=\count380
+\c@maxextraalpha=\count381
+\c@abbrvpenalty=\count382
+\c@highnamepenalty=\count383
+\c@lownamepenalty=\count384
+\c@maxparens=\count385
+\c@parenlevel=\count386
+\blx@tempcnta=\count387
+\blx@tempcntb=\count388
+\blx@tempcntc=\count389
+\c@blx@maxsection=\count390
+\blx@maxsegment@0=\count391
+\blx@notetype=\count392
+\blx@parenlevel@text=\count393
+\blx@parenlevel@foot=\count394
+\blx@sectionciteorder@0=\count395
+\blx@sectionciteorderinternal@0=\count396
+\blx@entrysetcounter=\count397
+\blx@biblioinstance=\count398
+\labelnumberwidth=\skip84
+\labelalphawidth=\skip85
+\biblabelsep=\skip86
+\bibitemsep=\skip87
+\bibnamesep=\skip88
+\bibinitsep=\skip89
+\bibparsep=\skip90
+\bibhang=\skip91
+\blx@bcfin=\read4
+\blx@bcfout=\write4
+\blx@langwohyphens=\language90
+\c@mincomprange=\count399
+\c@maxcomprange=\count400
+\c@mincompwidth=\count401
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2025/07/10 v3.21 biblatex datamodel (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'numeric.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count402
+\c@savedafterword=\count403
+\c@annotator=\count404
+\c@savedannotator=\count405
+\c@author=\count406
+\c@savedauthor=\count407
+\c@bookauthor=\count408
+\c@savedbookauthor=\count409
+\c@commentator=\count410
+\c@savedcommentator=\count411
+\c@editor=\count412
+\c@savededitor=\count413
+\c@editora=\count414
+\c@savededitora=\count415
+\c@editorb=\count416
+\c@savededitorb=\count417
+\c@editorc=\count418
+\c@savededitorc=\count419
+\c@foreword=\count420
+\c@savedforeword=\count421
+\c@holder=\count422
+\c@savedholder=\count423
+\c@introduction=\count424
+\c@savedintroduction=\count425
+\c@namea=\count426
+\c@savednamea=\count427
+\c@nameb=\count428
+\c@savednameb=\count429
+\c@namec=\count430
+\c@savednamec=\count431
+\c@translator=\count432
+\c@savedtranslator=\count433
+\c@shortauthor=\count434
+\c@savedshortauthor=\count435
+\c@shorteditor=\count436
+\c@savedshorteditor=\count437
+\c@labelname=\count438
+\c@savedlabelname=\count439
+\c@institution=\count440
+\c@savedinstitution=\count441
+\c@lista=\count442
+\c@savedlista=\count443
+\c@listb=\count444
+\c@savedlistb=\count445
+\c@listc=\count446
+\c@savedlistc=\count447
+\c@listd=\count448
+\c@savedlistd=\count449
+\c@liste=\count450
+\c@savedliste=\count451
+\c@listf=\count452
+\c@savedlistf=\count453
+\c@location=\count454
+\c@savedlocation=\count455
+\c@organization=\count456
+\c@savedorganization=\count457
+\c@origlocation=\count458
+\c@savedoriglocation=\count459
+\c@origpublisher=\count460
+\c@savedorigpublisher=\count461
+\c@publisher=\count462
+\c@savedpublisher=\count463
+\c@language=\count464
+\c@savedlanguage=\count465
+\c@origlanguage=\count466
+\c@savedoriglanguage=\count467
+\c@pageref=\count468
+\c@savedpageref=\count469
+\shorthandwidth=\skip92
+\shortjournalwidth=\skip93
+\shortserieswidth=\skip94
+\shorttitlewidth=\skip95
+\shortauthorwidth=\skip96
+\shorteditorwidth=\skip97
+\locallabelnumberwidth=\skip98
+\locallabelalphawidth=\skip99
+\localshorthandwidth=\skip100
+\localshortjournalwidth=\skip101
+\localshortserieswidth=\skip102
+\localshorttitlewidth=\skip103
+\localshortauthorwidth=\skip104
+\localshorteditorwidth=\skip105
+Package biblatex Info: Trying to load enhanced support for Unicode engines...
+Package biblatex Info: ... file 'blx-unicode.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-unicode.def)
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+\c@textcitecount=\count470
+\c@textcitetotal=\count471
+\c@textcitemaxnames=\count472
+\c@biburlbigbreakpenalty=\count473
+\c@biburlbreakpenalty=\count474
+\c@biburlnumpenalty=\count475
+\c@biburlucpenalty=\count476
+\c@biburllcpenalty=\count477
+\biburlbigskip=\muskip19
+\biburlnumskip=\muskip20
+\biburlucskip=\muskip21
+\biburllcskip=\muskip22
+\c@smartand=\count478
+)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count479
+\c@bbx:relatedtotal=\count480
+))
+Package biblatex Info: Trying to load citation style 'numeric'...
+Package biblatex Info: ... file 'numeric.cbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx
+File: numeric.cbx 2025/07/10 v3.21 biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: XeTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
+Package biblatex Info: Document encoding is UTF8 ....
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2025-11-06 L3 programming layer (loader) 
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-xetex.def
+File: l3backend-xetex.def 2025-10-09 L3 backend support: XeTeX
+\g__graphics_track_int=\count481
+\g__pdfannot_backend_int=\count482
+\g__pdfannot_backend_link_int=\count483
+))
+Package biblatex Info: ... and expl3
+(biblatex)             2025-11-06 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty (/usr/local/texlive/2025/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
+)) (/usr/local/texlive/2025/texmf-dist/tex/latex/imakeidx/imakeidx.sty
+Package: imakeidx 2016/10/15 v1.3e Package for typesetting indices in a synchronous mode
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/usr/local/texlive/2025/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks47
+\XKV@tempa@toks=\toks48
+\XKV@tempb@toks=\toks49
+)
+\XKV@depth=\count484
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+)) (/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifxetex.sty
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count485
+\mult@box=\box94
+\multicol@leftmargin=\dimen328
+\c@unbalance=\count486
+\c@collectmore=\count487
+\doublecol@number=\count488
+\multicoltolerance=\count489
+\multicolpretolerance=\count490
+\full@width=\dimen329
+\page@free=\dimen330
+\premulticols=\dimen331
+\postmulticols=\dimen332
+\multicolsep=\skip106
+\multicolbaselineskip=\skip107
+\partial@page=\box95
+\last@line=\box96
+\mc@boxedresult=\box97
+\maxbalancingoverflow=\dimen333
+\mult@rightbox=\box98
+\mult@grightbox=\box99
+\mult@firstbox=\box100
+\mult@gfirstbox=\box101
+\@tempa=\box102
+\@tempa=\box103
+\@tempa=\box104
+\@tempa=\box105
+\@tempa=\box106
+\@tempa=\box107
+\@tempa=\box108
+\@tempa=\box109
+\@tempa=\box110
+\@tempa=\box111
+\@tempa=\box112
+\@tempa=\box113
+\@tempa=\box114
+\@tempa=\box115
+\@tempa=\box116
+\@tempa=\box117
+\@tempa=\box118
+\@tempa=\box119
+\@tempa=\box120
+\@tempa=\box121
+\@tempa=\box122
+\@tempa=\box123
+\@tempa=\box124
+\@tempa=\box125
+\@tempa=\box126
+\@tempa=\box127
+\@tempa=\box128
+\@tempa=\box129
+\@tempa=\box130
+\@tempa=\box131
+\@tempa=\box132
+\@tempa=\box133
+\@tempa=\box134
+\@tempa=\box135
+\@tempa=\box136
+\@tempa=\box137
+\c@minrows=\count491
+\c@columnbadness=\count492
+\c@finalcolumnbadness=\count493
+\last@try=\dimen334
+\multicolovershoot=\dimen335
+\multicolundershoot=\dimen336
+\mult@nat@firstbox=\box138
+\colbreak@box=\box139
+\mc@col@check@num=\count494
+\g__mc_curr_col_int=\count495
+))
+\main@idxfile=\write5
+\openout5 = `main.idx'.
+
+
+Writing index file main.idx
+(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/varioref.sty
+Package: varioref 2025/01/14 v1.6g package for extended references (FMi)
+\c@vrcnt=\count496
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count497
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen337
+\Hy@linkcounter=\count498
+\Hy@pagecounter=\count499
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+) (/usr/local/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count500
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count501
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen338
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count502
+\Field@Width=\dimen339
+\Fld@charsize=\dimen340
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count503
+\c@Item=\count504
+\c@Hfootnote=\count505
+)
+Package hyperref Info: Driver (autodetected): hxetex.
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/hyperref/hxetex.def
+File: hxetex.def 2025-07-12 v7.01o Hyperref driver for XeTeX
+\pdfm@box=\box140
+\c@Hy@AnnotLevel=\count506
+\HyField@AnnotCount=\count507
+\Fld@listcount=\count508
+\c@bookmark@seq@number=\count509
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (/usr/local/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip108
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/cleveref/cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+Package cleveref Info: `varioref' support loaded on input line 2605.
+Package cleveref Info: `cleveref' supersedes `varioref's \labelformatcommand on input line 2605.
+LaTeX Info: Redefining \vref on input line 2605.
+LaTeX Info: Redefining \Vref on input line 2605.
+LaTeX Info: Redefining \vrefrange on input line 2605.
+LaTeX Info: Redefining \fullref on input line 2605.
+Package cleveref Info: `listings' support loaded on input line 3131.
+)
+==> First Aid for cleveref.sty applied!
+Package hyperref Info: Option `colorlinks' set `true' on input line 409.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 409.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 409.
+Package caption Info: Option `declare type' requires the `newfloat' package on input line 416.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/newfloat/newfloat.sty
+Package: newfloat 2023/10/01 v1.2 Defining new floating environments (AR)
+Package newfloat Info: Unsupported document class, or \@chapter 
+(newfloat)             was already redefined by another package.
+Package newfloat Info: \@chapter = macro:->\def \Hy@next {\Hy@MakeCurrentHrefAuto {\Hy@chapapp *}\Hy@raisedlink {\hyper@anchorstart {\@currentHref }\hyper@anchorend }}\ifnum \c@secnumdepth >\m@ne \@ifundefined {if@mainmatter}\iftrue {\csname if@mainmatter\endcsname }\let \Hy@next \relax \fi \fi \Hy@next \Hy@org@chapter .
+Package newfloat Info: \Hy@org@chapter = macro:[#1]#2->\NR@gettitle {#1}\NR@chapter [{#1}]{#2}.
+Package newfloat Info: \algocf@original@chapter = undefined.
+)
+Package newfloat Info: New float `listing' with options `' on input line 416.
+\c@listing=\count510
+\newfloat@ftype=\count511
+Package newfloat Info: float type `listing'=8 on input line 416.
+)
+\@quotelevel=\count512
+\@quotereset=\count513
+ (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-36.0119pt
+* \headheight=15.0pt
+* \headsep=19.8738pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=88.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+\c@lstlisting=\count514
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Info: Redefining \microtypecontext on input line 20.
+Package microtype Info: Applying patch `item' on input line 20.
+Package microtype Info: Applying patch `toc' on input line 20.
+Package microtype Info: Applying patch `eqnum' on input line 20.
+Package microtype Info: Applying patch `footnote' on input line 20.
+Package microtype Info: Applying patch `verbatim' on input line 20.
+LaTeX Info: Redefining \microtypesetup on input line 20.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of spacing.
+Package microtype Info: No adjustment of kerning.
+(/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
+)
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+)
+Package biblatex Info: XeTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+\openout4 = `main.bcf'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'main.bbl' found.
+ (./main.bbl)
+Package biblatex Info: Reference section=0 on input line 20.
+Package biblatex Info: Reference segment=0 on input line 20.
+Package hyperref Info: Link coloring ON on input line 20.
+ (./main.out) (./main.out)
+\@outlinefile=\write6
+\openout6 = `main.out'.
+
+Package newfloat Info: Trying Plan B...
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 25.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 25.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 25.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 25.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.4> on input line 25.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 25.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 25.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 25.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 25.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) (/usr/local/texlive/2025/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+) [1
+
+
+
+] (./main.toc
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 2.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 2.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 2.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 30.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [2
+
+] [3] [4] [5] [6] [7])
+\tf@toc=\write7
+\openout7 = `main.toc'.
+
+ [8] (./chapters/01-introduction.tex
+Chapter 1.
+Package newfloat Info: Setting Plan B file extension to `lof'... on input line 1.
+(./chapters/01-introduction/01-what-is-object-oriented-programming.tex
+\g__tcobox_out_iow=\write8
+\openout8 = `main.listing'.
+
+ (./main.listing
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 1.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 2.
+)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [1
+
+
+]) (./chapters/01-introduction/02-historical-context.tex) (./chapters/01-introduction/03-why-use-object-oriented-programming.tex [2]) (./chapters/01-introduction/04-core-principles-of-oop.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [3]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [4]
+\openout8 = `main.listing'.
+
+ (./main.listing) [5]) (./chapters/01-introduction/05-object-oriented-vs-procedural-programming.tex) (./chapters/01-introduction/06-java-as-an-object-oriented-language.tex [6]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/01-introduction/07-oop-in-the-real-world.tex) (./chapters/01-introduction/08-summary.tex [7])) (./chapters/02-classes-objects.tex [8]
+Chapter 2.
+(./chapters/02-classes-objects/01-defining-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [9
+
+]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 1097) has occurred while \output is active []
+
+ [10]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [12]) (./chapters/02-classes-objects/02-understanding-objects.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [13]) (./chapters/02-classes-objects/03-constructors.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [14]
+\openout8 = `main.listing'.
+
+ (./main.listing) [15]) (./chapters/02-classes-objects/04-the-this-keyword.tex
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <17.28> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 1.
+
+\openout8 = `main.listing'.
+
+(./main.listing) [16]) (./chapters/02-classes-objects/05-static-members.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [17]) (./chapters/02-classes-objects/06-object-lifecycle.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [18]) (./chapters/02-classes-objects/07-packages-and-imports.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [19]) (./chapters/02-classes-objects/08-uml-class-diagrams.tex
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 6.
+See the caption package documentation for explanation.
+
+
+Overfull \hbox (0.61754pt too wide) in paragraph at lines 9--23
+ [][][] 
+ []
+
+
+Overfull \hbox (19.67665pt too wide) in paragraph at lines 26--37
+ [][][] 
+ []
+
+
+Overfull \hbox (28.32524pt too wide) in paragraph at lines 40--49
+ [][][] 
+ []
+
+) (./chapters/02-classes-objects/09-best-practices-for-classes-and-objects.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [20]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/02-classes-objects/10-common-pitfalls-and-how-to-avoid-them.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [21]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 4266) has occurred while \output is active []
+
+ [22]) (./chapters/02-classes-objects/11-summary.tex)) (./chapters/03-encapsulation.tex [23]
+Chapter 3.
+(./chapters/03-encapsulation/01-understanding-encapsulation.tex) (./chapters/03-encapsulation/02-access-modifiers-in-java.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [24
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [25]
+\openout8 = `main.listing'.
+
+ (./main.listing) [26]
+\openout8 = `main.listing'.
+
+ (./main.listing) [27]
+\openout8 = `main.listing'.
+
+ (./main.listing) [28]) (./chapters/03-encapsulation/03-access-modifier-summary.tex
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 4.
+See the caption package documentation for explanation.
+
+) (./chapters/03-encapsulation/04-getters-and-setters.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [29]
+\openout8 = `main.listing'.
+
+ (./main.listing) [30]) (./chapters/03-encapsulation/05-immutable-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [31] [32]) (./chapters/03-encapsulation/06-encapsulation-best-practices.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [33]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/03-encapsulation/07-encapsulation-vs-information-hiding.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [34]) (./chapters/03-encapsulation/08-common-encapsulation-pitfalls.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [35] [36]) (./chapters/03-encapsulation/09-encapsulation-in-modern-java.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [37]
+\openout8 = `main.listing'.
+
+ (./main.listing) [38]) (./chapters/03-encapsulation/10-summary.tex)) (./chapters/04-inheritance.tex [39]
+Chapter 4.
+(./chapters/04-inheritance/01-understanding-inheritance.tex) (./chapters/04-inheritance/02-basic-inheritance-syntax.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [40
+
+] [41]) (./chapters/04-inheritance/03-types-of-inheritance.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [42]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [43]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [44]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [45]
+\openout8 = `main.listing'.
+
+ (./main.listing) [46]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [47]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [48]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/04-inheritance/04-the-super-keyword.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [49]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@ifnextchar' on input line 1.
+
+\openout8 = `main.listing'.
+
+(./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 4181) has occurred while \output is active []
+
+ [50]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/04-inheritance/05-method-overriding.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [51]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [52]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [53]) (./chapters/04-inheritance/06-constructor-chaining-and-inheritance.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [54]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [55]) (./chapters/04-inheritance/07-final-classes-and-methods.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [56]) (./chapters/04-inheritance/08-object-class-and-inheritance.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [57]
+\openout8 = `main.listing'.
+
+ (./main.listing) [58]) (./chapters/04-inheritance/09-inheritance-best-practices.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [59]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [60]) (./chapters/04-inheritance/10-common-inheritance-pitfalls.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [61]
+\openout8 = `main.listing'.
+
+ (./main.listing) [62]) (./chapters/04-inheritance/11-summary.tex [63])) (./chapters/05-polymorphism.tex [64]
+Chapter 5.
+(./chapters/05-polymorphism/01-understanding-polymorphism.tex) (./chapters/05-polymorphism/02-compile-time-polymorphism.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [65
+
+] [66]
+\openout8 = `main.listing'.
+
+ (./main.listing) [67] [68]) (./chapters/05-polymorphism/03-runtime-polymorphism.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [69] [70]
+\openout8 = `main.listing'.
+
+ (./main.listing) [71] [72]) (./chapters/05-polymorphism/04-abstract-classes-and-polymorphism.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [73] [74] [75] [76]) (./chapters/05-polymorphism/05-interfaces-and-polymorphism.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [77] [78] [79] [80]) (./chapters/05-polymorphism/06-advanced-polymorphism-concepts.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [81]
+\openout8 = `main.listing'.
+
+ (./main.listing) [82] [83] [84]) (./chapters/05-polymorphism/07-polymorphism-best-practices.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [85]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [86]) (./chapters/05-polymorphism/08-common-polymorphism-pitfalls.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [87] [88]) (./chapters/05-polymorphism/09-summary.tex [89])) (./chapters/06-abstraction.tex [90]
+Chapter 6.
+(./chapters/06-abstraction/01-understanding-abstraction.tex) (./chapters/06-abstraction/02-abstract-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 1043) has occurred while \output is active []
+
+ [91
+
+]
+Underfull \vbox (badness 1552) has occurred while \output is active []
+
+ [92] [93] [94]
+\openout8 = `main.listing'.
+
+ (./main.listing) [95] [96]) (./chapters/06-abstraction/03-interfaces.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [97] [98] [99] [100]
+\openout8 = `main.listing'.
+
+ (./main.listing) [101] [102] [103]) (./chapters/06-abstraction/04-abstract-classes-vs-interfaces.tex
+Underfull \hbox (badness 2393) in paragraph at lines 14--15
+[]|\T1/lmr/m/n/12 Can have ab-stract, de-fault,
+ []
+
+
+Underfull \hbox (badness 3128) in paragraph at lines 18--19
+[]|\T1/lmr/m/n/12 Fields are im-plic-itly pub-lic
+ []
+
+
+Underfull \hbox (badness 6876) in paragraph at lines 20--20
+[]|\T1/lmr/m/n/12 Define com-mon base with
+ []
+
+
+Overfull \hbox (20.33598pt too wide) in paragraph at lines 4--23
+ [] 
+ []
+
+\openout8 = `main.listing'.
+
+(./main.listing) [104] [105] [106]) (./chapters/06-abstraction/05-practical-abstraction-examples.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [107] [108] [109]
+\openout8 = `main.listing'.
+
+ (./main.listing) [110] [111] [112] [113] [114]) (./chapters/06-abstraction/06-abstraction-best-practices.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [115]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [116] [117]) (./chapters/06-abstraction/07-common-abstraction-pitfalls.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [118]
+\openout8 = `main.listing'.
+
+ (./main.listing) [119] [120]) (./chapters/06-abstraction/08-summary.tex [121])) (./chapters/07-solid-principles.tex [122]
+Chapter 7.
+(./chapters/07-solid-principles/01-introduction-to-solid-principles.tex) (./chapters/07-solid-principles/02-single-responsibility-principle-srp.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [123
+
+] [124]
+\openout8 = `main.listing'.
+
+ (./main.listing
+Overfull \hbox (35.21849pt too wide) in paragraph at lines 114--116
+[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][]  
+ []
+
+) [125] [126] [127] [128] [129] [130]) (./chapters/07-solid-principles/03-openclosed-principle-ocp.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [131] [132]
+\openout8 = `main.listing'.
+
+ (./main.listing
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 2.
+) [133] [134] [135] [136]) (./chapters/07-solid-principles/04-liskov-substitution-principle-lsp.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [137] [138]
+\openout8 = `main.listing'.
+
+ (./main.listing) [139] [140] [141] [142] [143] [144]) (./chapters/07-solid-principles/05-interface-segregation-principle-isp.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [145]
+Underfull \vbox (badness 1552) has occurred while \output is active []
+
+ [146] [147]
+\openout8 = `main.listing'.
+
+ (./main.listing) [148] [149] [150] [151] [152] [153] [154]) (./chapters/07-solid-principles/06-dependency-inversion-principle-dip.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [155] [156] [157]
+\openout8 = `main.listing'.
+
+ (./main.listing) [158] [159] [160] [161] [162] [163] [164] [165] [166] [167] [168]) (./chapters/07-solid-principles/07-solid-principles-summary.tex
+Missing character: There is no → ("2192) in font ec-lmr12!
+Missing character: There is no → ("2192) in font ec-lmr12!
+
+Underfull \hbox (badness 5302) in paragraph at lines 22--22
+[]|\T1/lmr/m/n/12 Interface Seg-re-
+ []
+
+
+Underfull \hbox (badness 3199) in paragraph at lines 24--24
+[]|\T1/lmr/m/n/12 Dependency In-
+ []
+
+) (./chapters/07-solid-principles/08-benefits-of-solid-principles.tex [169]) (./chapters/07-solid-principles/09-common-solid-violations-and-solutions.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [170] [171] [172] [173] [174]) (./chapters/07-solid-principles/10-summary.tex [175])) (./chapters/08-design-patterns.tex [176]
+Chapter 8.
+(./chapters/08-design-patterns/01-introduction-to-design-patterns.tex) (./chapters/08-design-patterns/02-creational-design-patterns.tex [177
+
+]
+\openout8 = `main.listing'.
+
+ (./main.listing) [178] [179] [180]
+\openout8 = `main.listing'.
+
+ (./main.listing) [181] [182] [183] [184] [185] [186] [187] [188] [189]
+\openout8 = `main.listing'.
+
+ (./main.listing) [190] [191] [192] [193] [194] [195]) (./chapters/08-design-patterns/03-structural-design-patterns.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [196] [197] [198] [199]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [200]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [201] [202] [203] [204] [205]) (./chapters/08-design-patterns/04-behavioral-design-patterns.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [206]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [207] [208] [209] [210] [211] [212]
+\openout8 = `main.listing'.
+
+ (./main.listing) [213] [214] [215] [216] [217] [218] [219]) (./chapters/08-design-patterns/05-when-to-use-design-patterns.tex
+Underfull \hbox (badness 1590) in paragraph at lines 10--11
+[]|\T1/lmr/m/n/12 Global ac-cess, mem-ory
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+[]|\T1/lmr/m/n/12 Flexibility, loose
+ []
+
+
+Underfull \hbox (badness 1117) in paragraph at lines 18--19
+[]|\T1/lmr/m/n/12 Flexibility, no sub-class-
+ []
+
+) (./chapters/08-design-patterns/06-design-pattern-best-practices.tex [220]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [221] [222]) (./chapters/08-design-patterns/07-common-design-pattern-pitfalls.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [223] [224] [225]) (./chapters/08-design-patterns/08-summary.tex)) (./chapters/09-exception-handling.tex [226]
+Chapter 9.
+
+Overfull \hbox (18.84523pt too wide) in paragraph at lines 1--1
+|\T1/lmr/bx/n/24.88 Exception Han-dling in Object-Oriented
+ []
+
+(./chapters/09-exception-handling/01-understanding-exceptions.tex
+Missing character: There is no → ("2192) in font ec-lmr12!
+Missing character: There is no → ("2192) in font ec-lmr12!
+Missing character: There is no → ("2192) in font ec-lmr12!
+Missing character: There is no → ("2192) in font ec-lmr12!
+) (./chapters/09-exception-handling/02-java-exception-hierarchy.tex
+\openout8 = `main.listing'.
+
+ (./main.listing
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no │ ("2502) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+) [227
+
+]) (./chapters/09-exception-handling/03-creating-custom-exceptions.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [228]
+\openout8 = `main.listing'.
+
+ (./main.listing) [229] [230] [231]) (./chapters/09-exception-handling/04-exception-handling-best-practices.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [232] [233] [234]) (./chapters/09-exception-handling/05-exception-handling-in-oop-context.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [235] [236] [237] [238] [239] [240]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [241] [242] [243] [244] [245] [246]) (./chapters/09-exception-handling/06-advanced-exception-handling-techniques.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [247] [248] [249] [250] [251] [252] [253]) (./chapters/09-exception-handling/07-exception-handling-best-practices-summary.tex
+Overfull \hbox (23.37357pt too wide) in paragraph at lines 6--29
+ [][] 
+ []
+
+) (./chapters/09-exception-handling/08-common-exception-handling-pitfalls.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [254] [255] [256]) (./chapters/09-exception-handling/09-summary.tex [257])) (./chapters/10-collections.tex [258]
+Chapter 10.
+(./chapters/10-collections/01-introduction-to-java-collections-framework.tex) (./chapters/10-collections/02-collections-framework-architecture.tex
+\openout8 = `main.listing'.
+
+ (./main.listing
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ├ ("251C) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no └ ("2514) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+Missing character: There is no ─ ("2500) in font ec-lmtt10!
+) [259
+
+]
+Underfull \vbox (badness 1552) has occurred while \output is active []
+
+ [260]) (./chapters/10-collections/03-list-interface-and-implementations.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [261] [262]
+\openout8 = `main.listing'.
+
+ (./main.listing) [263] [264]) (./chapters/10-collections/04-set-interface-and-implementations.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [265] [266] [267] [268]
+\openout8 = `main.listing'.
+
+ (./main.listing) [269] [270] [271]) (./chapters/10-collections/05-map-interface-and-implementations.tex
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 8.
+ [272]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [273]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [274]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [275]) (./chapters/10-collections/06-collections-and-oop-principles.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [276] [277] [278] [279] [280]
+\openout8 = `main.listing'.
+
+ (./main.listing) [281] [282] [283] [284]) (./chapters/10-collections/07-collections-best-practices.tex
+Overfull \hbox (23.37357pt too wide) in paragraph at lines 6--23
+ [][] 
+ []
+
+) (./chapters/10-collections/08-summary.tex [285])) (./chapters/11-advanced-concepts.tex [286]
+Chapter 11.
+(./chapters/11-advanced-concepts/01-introduction-to-advanced-concepts.tex) (./chapters/11-advanced-concepts/02-generics-in-java.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 1189) has occurred while \output is active []
+
+ [287
+
+] [288] [289]
+\openout8 = `main.listing'.
+
+ (./main.listing) [290] [291] [292]
+\openout8 = `main.listing'.
+
+ (./main.listing) [293] [294] [295] [296]) (./chapters/11-advanced-concepts/03-lambda-expressions.tex [297]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [298]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [299] [300]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [301]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [302]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [303]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [304]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [305]) (./chapters/11-advanced-concepts/04-text-blocks-and-switch-expressions.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [306]
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 50.
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/lm/ts1lmtt.fd
+File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: Character `texttrademark ' is missing
+(microtype)             in font `TS1/lmtt/m/n/12'.
+(microtype)             Ignoring protrusion settings for this character.
+\openout8 = `main.listing'.
+
+ (./main.listing) [307]) (./chapters/11-advanced-concepts/04b-wrapper-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 4467) has occurred while \output is active []
+
+ [308]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/11-advanced-concepts/05-generics-and-lambda-expressions-together.tex [309]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [310]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [311]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [312]
+Overfull \hbox (25.26573pt too wide) in paragraph at lines 229--230
+[][][][][][][][][][][][][][][][][][][]  
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [313]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [314]) (./chapters/11-advanced-concepts/06-best-practices-for-generics-and-lambda-expressions.tex
+Overfull \hbox (23.37357pt too wide) in paragraph at lines 6--23
+ [][] 
+ []
+
+) (./chapters/11-advanced-concepts/07-summary.tex [315])) (./chapters/14-nested-inner-classes.tex [316]
+Chapter 12.
+(./chapters/14-nested-inner-classes/01-understanding-nested-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [317
+
+]) (./chapters/14-nested-inner-classes/02-static-nested-classes.tex
+Underfull \hbox (badness 10000) in paragraph at lines 6--8
+[]\T1/lmr/m/n/12 Static nested classes are ac-cessed us-ing the en-clos-ing class name:
+ []
+
+\openout8 = `main.listing'.
+
+(./main.listing)) (./chapters/14-nested-inner-classes/03-inner-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [318]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/14-nested-inner-classes/04-local-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/14-nested-inner-classes/05-anonymous-inner-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/14-nested-inner-classes/06-best-practices.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [319]) (./chapters/14-nested-inner-classes/07-summary.tex)) (./chapters/15-enums.tex [320]
+Chapter 13.
+(./chapters/15-enums/01-introduction-to-enums.tex) (./chapters/15-enums/02-declaring-enums.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing) [321
+
+]) (./chapters/15-enums/03-enums-with-fields-and-methods.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/15-enums/04-enum-constructors.tex) (./chapters/15-enums/05-built-in-enum-methods.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [322]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/15-enums/06-best-practices.tex) (./chapters/15-enums/07-summary.tex)) (./chapters/16-concurrency.tex [323]
+Chapter 14.
+(./chapters/16-concurrency/01-introduction-to-concurrency.tex) (./chapters/16-concurrency/02-processes-and-threads.tex) (./chapters/16-concurrency/03-creating-threads.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [324
+
+]
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/16-concurrency/04-thread-lifecycle.tex) (./chapters/16-concurrency/05-synchronization.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [325]) (./chapters/16-concurrency/06-locks-and-atomic-variables.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [326]) (./chapters/16-concurrency/07-executors-and-thread-pools.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/16-concurrency/08-best-practices.tex) (./chapters/16-concurrency/09-summary.tex)) (./chapters/17-serialization-io.tex [327] [328]
+Chapter 15.
+(./chapters/17-serialization-io/01-introduction-to-io.tex) (./chapters/17-serialization-io/02-file-streams.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/17-serialization-io/03-the-nio-package.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [329
+
+]) (./chapters/17-serialization-io/04-object-serialization.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/17-serialization-io/05-transient-and-static-fields.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [330]) (./chapters/17-serialization-io/06-best-practices.tex) (./chapters/17-serialization-io/07-summary.tex)) (./chapters/18-reflection-annotations.tex [331]
+Chapter 16.
+(./chapters/18-reflection-annotations/01-understanding-reflection.tex) (./chapters/18-reflection-annotations/02-inspecting-classes.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/18-reflection-annotations/03-manipulating-objects.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [332
+
+]) (./chapters/18-reflection-annotations/04-introduction-to-annotations.tex) (./chapters/18-reflection-annotations/05-custom-annotations.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/18-reflection-annotations/06-best-practices.tex [333]) (./chapters/18-reflection-annotations/07-summary.tex)) (./chapters/19-modules.tex [334]
+Chapter 17.
+(./chapters/19-modules/01-introduction-to-modules.tex) (./chapters/19-modules/02-module-info-java.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/19-modules/03-requires-and-exports.tex
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 3.
+ [335
+
+]) (./chapters/19-modules/04-modular-encapsulation.tex) (./chapters/19-modules/05-best-practices.tex) (./chapters/19-modules/06-summary.tex)) (./chapters/20-unit-testing.tex [336]
+Chapter 18.
+(./chapters/20-unit-testing/01-introduction-to-testing.tex) (./chapters/20-unit-testing/02-setting-up-junit.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/20-unit-testing/03-writing-your-first-test.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [337
+
+]) (./chapters/20-unit-testing/04-assertions.tex) (./chapters/20-unit-testing/05-test-lifecycle.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/20-unit-testing/06-best-practices.tex
+Overfull \hbox (23.01239pt too wide) in paragraph at lines 7--8
+[]\T1/lmr/m/n/12 Test names should be de-scrip-tive (e.g., \T1/lmtt/m/n/12 shouldReturnZeroWhenInputIsNegative\T1/lmr/m/n/12 ). 
+ []
+
+
+Underfull \vbox (badness 1661) has occurred while \output is active []
+
+ [338]) (./chapters/20-unit-testing/07-summary.tex)) (./chapters/21-date-time-api.tex [339]
+Chapter 19.
+(./chapters/21-date-time-api/01-introduction.tex) (./chapters/21-date-time-api/02-local-date-time.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/21-date-time-api/03-zoned-date-time.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [340
+
+]) (./chapters/21-date-time-api/04-period-and-duration.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/21-date-time-api/05-formatting-and-parsing.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)) (./chapters/21-date-time-api/06-best-practices.tex [341]) (./chapters/21-date-time-api/07-summary.tex)) (./chapters/12-best-practices.tex [342]
+Chapter 20.
+(./chapters/12-best-practices/01-introduction-to-oop-best-practices.tex) (./chapters/12-best-practices/02-class-design-best-practices.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [343
+
+] [344] [345] [346] [347]
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [348] [349] [350] [351] [352] [353]) (./chapters/12-best-practices/03-inheritance-best-practices.tex
+\openout8 = `main.listing'.
+
+ (./main.listing)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [354]
+Underfull \vbox (badness 1552) has occurred while \output is active []
+
+ [355] [356] [357] [358] [359] [360]) (./chapters/12-best-practices/04-common-oop-pitfalls.tex
+\openout8 = `main.listing'.
+
+ (./main.listing) [361] [362] [363] [364]) (./chapters/12-best-practices/05-performance-considerations.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [365]
+\openout8 = `main.listing'.
+
+ (./main.listing) [366] [367] [368] [369]) (./chapters/12-best-practices/06-code-quality-and-maintainability.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [370]
+\openout8 = `main.listing'.
+
+ (./main.listing) [371] [372] [373] [374]) (./chapters/12-best-practices/07-summary-of-best-practices.tex
+Overfull \hbox (23.37357pt too wide) in paragraph at lines 6--23
+ [][] 
+ []
+
+) (./chapters/12-best-practices/08-summary.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [375])) (./chapters/13-conclusion.tex [376]
+Chapter 21.
+(./chapters/13-conclusion/01-summary-of-object-oriented-programming.tex) (./chapters/13-conclusion/02-the-future-of-oop.tex) (./chapters/13-conclusion/03-final-project-a-mini-banking-application.tex
+Underfull \hbox (badness 10000) in paragraph at lines 9--10
+[]\T1/lmr/m/n/12 Create a []\T1/lmtt/m/n/12 BankAccount[] \T1/lmr/m/n/12 class with sub-classes for []\T1/lmtt/m/n/12 SavingsAccount[] \T1/lmr/m/n/12 and
+ []
+
+[377
+
+]) (./chapters/13-conclusion/04-further-learning.tex [378])) [379]
+Package microtype Info: Character `029' is missing
+(microtype)             in font `T1/lmr/m/sc/12'.
+(microtype)             Ignoring protrusion settings for this character.
+ [380
+
+
+]
+runsystem(makeindex main.idx)...executed safely (allowed).
+
+ (./main.ind) (./main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-06>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 75FF8B102CA1E68CCF59238BCE7EA24A;63430.
+Package logreq Info: Writing requests to 'main.run.xml'.
+\openout1 = `main.run.xml'.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 47864 strings out of 468179
+ 987149 string characters out of 5433207
+ 3708258 words of memory out of 8000000
+ 75036 multiletter control sequences out of 15000+600000
+ 700016 words of font info for 102 fonts, out of 8000000 for 9000
+ 1348 hyphenation exceptions out of 8191
+ 121i,12n,124p,1193b,4818s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on main.xdv (388 pages, 8319888 bytes).
